@@ -9801,6 +9801,7 @@ GameObject:
   - component: {fileID: 3564299678287800023}
   - component: {fileID: 3675279623073807303}
   - component: {fileID: 4109033376844277116}
+  - component: {fileID: 3148786199624448977}
   m_Layer: 3
   m_Name: AI_Car_10
   m_TagString: Racer
@@ -9909,12 +9910,39 @@ MonoBehaviour:
   enginePowerTemp: 0
   nitro_Mode: 0
   maxSteer: 33
-  maxSpeed: 227
+  maxSpeed: 155
   steerSensibility: 10
+  highSpeedSteerFactor: 0.3
+  steerBySpeed:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 1
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 1
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  steerAssist: 1
+  steerAssistSlip: 1.2
   brakeFriction: 3
   handBrakeFriction: 0.75
-  rollingDrag: 0.0325045
-  limiterDrag: 0.195027
+  rollingDrag: 0.04753509
+  limiterDrag: 0.28521055
   originalMaxSpeed: 74
   throttleInput: 0
   steerInput: 0
@@ -10093,8 +10121,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   delayInterval: 5
-  speedMin: 125
-  speedMax: 204
+  speedMin: 85
+  speedMax: 139
 --- !u!114 &4109033376844277116
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10116,6 +10144,24 @@ MonoBehaviour:
   - {fileID: 5229992679842151372}
   raceIsStarted: 0
   inSpeedLimiter: 0
+--- !u!114 &3148786199624448977
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1492525268734394489}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08006ac4d2bda5e438502cf385f83ffe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bodyRenderers:
+  - {fileID: 7520994933341721114}
+  - {fileID: 7822995593310506176}
+  - {fileID: 4141621901331759629}
+  - {fileID: 3938623383889746835}
+  - {fileID: 705206091928146762}
 --- !u!1 &1809422108078187888
 GameObject:
   m_ObjectHideFlags: 0
@@ -10177,8 +10223,8 @@ WheelCollider:
     m_ExtremumSlip: 0.2
     m_ExtremumValue: 1.05
     m_AsymptoteSlip: 0.5
-    m_AsymptoteValue: 0.8
-    m_Stiffness: 1
+    m_AsymptoteValue: 0.95
+    m_Stiffness: 1.6
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -30046,7 +30092,7 @@ GameObject:
   - component: {fileID: 8309094267031199268}
   - component: {fileID: 6382122608845156094}
   - component: {fileID: 7520994933341721114}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Car_Body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -30491,7 +30537,7 @@ GameObject:
   - component: {fileID: 111548132513018206}
   - component: {fileID: 1991312857528278262}
   - component: {fileID: 3938623383889746835}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: BR
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -35568,8 +35614,8 @@ WheelCollider:
     m_ExtremumSlip: 0.2
     m_ExtremumValue: 1.05
     m_AsymptoteSlip: 0.5
-    m_AsymptoteValue: 0.8
-    m_Stiffness: 1
+    m_AsymptoteValue: 0.95
+    m_Stiffness: 1.6
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -35721,8 +35767,8 @@ WheelCollider:
     m_ExtremumSlip: 0.2
     m_ExtremumValue: 1.05
     m_AsymptoteSlip: 0.5
-    m_AsymptoteValue: 0.8
-    m_Stiffness: 1
+    m_AsymptoteValue: 0.95
+    m_Stiffness: 1.6
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -40876,7 +40922,7 @@ GameObject:
   - component: {fileID: 2771247500985298912}
   - component: {fileID: 7182573502608056686}
   - component: {fileID: 4141621901331759629}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: FL
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -41034,7 +41080,7 @@ GameObject:
   - component: {fileID: 1561830281176741099}
   - component: {fileID: 2465325811364229123}
   - component: {fileID: 705206091928146762}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: BL
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -46311,7 +46357,7 @@ GameObject:
   - component: {fileID: 631583504812640907}
   - component: {fileID: 4736701480410260114}
   - component: {fileID: 7822995593310506176}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: FR
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -46961,8 +47007,8 @@ WheelCollider:
     m_ExtremumSlip: 0.2
     m_ExtremumValue: 1.05
     m_AsymptoteSlip: 0.5
-    m_AsymptoteValue: 0.8
-    m_Stiffness: 1
+    m_AsymptoteValue: 0.95
+    m_Stiffness: 1.6
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0

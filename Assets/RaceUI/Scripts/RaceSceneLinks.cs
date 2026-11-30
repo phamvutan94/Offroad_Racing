@@ -26,6 +26,10 @@ namespace RaceUI
         [SerializeField] private Waypoint_System[] trackLanes;
         [Tooltip("Horizontal distance from the centreline beyond which the player's car counts as off the track")]
         [SerializeField] private float trackLimit = 30f;
+        [Tooltip("Root of the invisible guard walls (TrackGuardWalls). When set, the off-track limit follows the walls at each point of the track; trackLimit is the fallback where there is no wall.")]
+        [SerializeField] private Transform guardWalls;
+        [Tooltip("The map's baked reflection probe (Lighting/Reflection Probe); CarLighting reuses its cubemap on the car")]
+        [SerializeField] private ReflectionProbe environmentProbe;
 
         [Header("Inside the prefab")]
         [SerializeField] private Text[] trackTitleLabels;
@@ -49,6 +53,8 @@ namespace RaceUI
         public Transform FinishCamera => finishCamera;
         public Waypoint_System[] TrackLanes => trackLanes;
         public float TrackLimit => trackLimit;
+        public Transform GuardWalls => guardWalls;
+        public ReflectionProbe EnvironmentProbe => environmentProbe;
 
         private void Start()
         {

@@ -58,8 +58,41 @@ namespace ALIyerEdon
 		public float maxSteer = 43f;
 		public float maxSpeed = 74f;
 		public float steerSensibility = 10f;
+		[Tooltip("Fraction of maxSteer still available at top speed (0.3 = 30%)")]
+		[Range(0.05f, 1f)]
+		public float highSpeedSteerFactor = 0.3f;
+		[Tooltip("How steering shrinks with speed. X = speed / top speed (0..1), Y = 0 (full maxSteer) .. 1 (maxSteer * highSpeedSteerFactor)")]
+		public AnimationCurve steerBySpeed = AnimationCurve.Linear(0f, 0f, 1f, 1f);
+		[Tooltip("Keeps the front tyres near their grip peak: steering further than the path angle + the tyre's peak slip angle only makes them slide wide")]
+		public bool steerAssist = true;
+		[Tooltip("Allowed front slip angle as a multiple of the tyre's peak slip angle (1 = exactly at the peak)")]
+		public float steerAssistSlip = 1.2f;
+
+		[Header("Anti-roll___________________________________________")]
+		[Tooltip("Anti-roll bar stiffness: share of the car's weight pushed per full suspension-travel difference between the left and right wheel of an axle (0 = off)")]
+		public float antiRoll = 0.7f;
+		[Tooltip("Roll angle (degrees) beyond which the upright assist starts pushing the car back level")]
+		public float uprightAngle = 20f;
+		[Tooltip("Upright assist strength (angular acceleration per radian of extra roll); 0 = off")]
+		public float uprightAssist = 6f;
+		[Tooltip("Damping of the roll rate while the upright assist is active")]
+		public float uprightDamping = 2f;
 
 		[Header("Wheels___________________________________________")]
+		[Tooltip("WheelCollider sub-steps above / below 5 m/s. At the 50 Hz physics step a single step makes the tyre forces oscillate (body twitch, lost grip)")]
+		public int substepsFast = 12;
+		public int substepsSlow = 15;
+		[Tooltip("Share of the brake torque on the rear wheels (front gets the full brakePower). Low keeps the rear tyres gripping so the car does not spin when braking in a turn")]
+		[Range(0f, 1f)]
+		public float rearBrakeShare = 0.5f;
+		[Tooltip("Minimum braking deceleration (g) at full brake; the brake torque is raised to reach it when brakePower is lower. 60% front / 40% rear, the anti-lock keeps it at the grip limit")]
+		public float minBrakeDecel = 0.9f;
+		[Tooltip("Anti-lock: a wheel whose forward slip exceeds this ratio of the tyre's peak slip has its brake torque released for the step")]
+		public float absSlip = 1.5f;
+		[Tooltip("Rear brakes release while the car slides sideways more than this (degrees), so braking never adds to a spin")]
+		public float rearBrakeSlipAngle = 8f;
+		[Tooltip("Rear sideways grip as a multiple of the front. Above 1 the car understeers a little instead of spinning when weight moves forward (lift-off, braking in a turn)")]
+		public float rearGripBias = 1.5f;
 		// Wheel colliders settings
 		public float brakeFriction = 4f;
 		public float handBrakeFriction = 0.75f;
@@ -233,7 +266,45 @@ namespace ALIyerEdon
 
 			defaultStiffness_ForwardWheels = Wheel_Colliders[0].forwardFriction.stiffness;
 			defaultStiffness_BackwardWheels = Wheel_Colliders[2].forwardFriction.stiffness;
-			defaultStiffness_Sideways = Wheel_Colliders[2].sidewaysFriction.stiffness;
+			defaultStiffness_Sideways = Wheel_Colliders[2].sidewaysFriction.stiffness * rearGripBias;
+			handBrakeFrictionCurve.stiffness = defaultStiffness_Sideways;
+			Wheel_Colliders[2].sidewaysFriction = handBrakeFrictionCurve;
+			Wheel_Colliders[3].sidewaysFriction = handBrakeFrictionCurve;
+
+			// One call configures every WheelCollider of this rigidbody
+			Wheel_Colliders[0].ConfigureVehicleSubsteps(5f, substepsFast, substepsSlow);
+		}
+
+		// Brake torque for one wheel with anti-lock: released while the tyre is past its grip peak.
+		float BrakeTorque(WheelCollider wheel, float torque)
+		{
+			if (torque <= 0f || absSlip <= 0f) return torque;
+			WheelHit hit;
+			if (wheel.GetGroundHit(out hit) && Mathf.Abs(hit.forwardSlip) > wheel.forwardFriction.extremumSlip * absSlip)
+				return torque * 0.2f;
+			return torque;
+		}
+
+		// Brakes all four wheels: full on the front, rearBrakeShare on the rear, rear released while sliding sideways.
+		void ApplyBrakes(float amount)
+		{
+			// total torque for minBrakeDecel = m * g * decel * wheel radius
+			float needed = rigid.mass * Physics.gravity.magnitude * minBrakeDecel * Wheel_Colliders[0].radius;
+			float front = Mathf.Max(brakePower, needed * 0.3f) * amount;
+			float rear = Mathf.Max(brakePower * rearBrakeShare, needed * 0.2f) * amount;
+			Vector3 v = rigid.linearVelocity; v.y = 0f;
+			if (v.sqrMagnitude > 4f)
+			{
+				Vector3 f = transform.forward; f.y = 0f;
+				float slipAngle = Vector3.Angle(f, reversing ? -v : v);
+				if (slipAngle > rearBrakeSlipAngle) rear = 0f;
+			}
+			// braking against the direction of travel: no reverse engine torque, it would lock the rear wheels
+			for (int w = 0; w < Wheel_Colliders.Length; w++) Wheel_Colliders[w].motorTorque = 0f;
+			Wheel_Colliders[0].brakeTorque = BrakeTorque(Wheel_Colliders[0], front);
+			Wheel_Colliders[1].brakeTorque = BrakeTorque(Wheel_Colliders[1], front);
+			Wheel_Colliders[2].brakeTorque = BrakeTorque(Wheel_Colliders[2], rear);
+			Wheel_Colliders[3].brakeTorque = BrakeTorque(Wheel_Colliders[3], rear);
 		}
 
 		//Since you'll be working with physics (rigidbody's velocity), you'll be using fixedupdate
@@ -258,6 +329,11 @@ namespace ALIyerEdon
 
 			// Ground check for camera shake and car slipping
 			Ground_Check();
+
+			// Anti-roll bars (front axle: FL-FR, rear axle: RL-RR) and the upright assist
+			AntiRollBar(Wheel_Colliders[1], Wheel_Colliders[0]);
+			AntiRollBar(Wheel_Colliders[3], Wheel_Colliders[2]);
+			UprightAssist();
 
 			#region Wheel Effects
 			// Wheel's smoke particle based on the car speed
@@ -379,6 +455,39 @@ namespace ALIyerEdon
 			#endregion
 
 		}
+		// Pushes the more compressed side of an axle up and the other side down, as a real anti-roll bar does,
+		// so the body rolls less and the inner wheel stays loaded.
+		void AntiRollBar(WheelCollider left, WheelCollider right)
+		{
+			if (antiRoll <= 0f) return;
+			WheelHit hit;
+			float travelL = 1f, travelR = 1f;
+			bool groundedL = left.GetGroundHit(out hit);
+			if (groundedL) travelL = (-left.transform.InverseTransformPoint(hit.point).y - left.radius) / left.suspensionDistance;
+			bool groundedR = right.GetGroundHit(out hit);
+			if (groundedR) travelR = (-right.transform.InverseTransformPoint(hit.point).y - right.radius) / right.suspensionDistance;
+			float force = (travelL - travelR) * antiRoll * rigid.mass * Physics.gravity.magnitude * 0.5f;
+			if (groundedL) rigid.AddForceAtPosition(left.transform.up * -force, left.transform.position);
+			if (groundedR) rigid.AddForceAtPosition(right.transform.up * force, right.transform.position);
+		}
+
+		// Past uprightAngle of roll (on the ground or in the air) the car is pushed back level around its own
+		// forward axis only, so climbing and diving on hills (pitch) are not affected.
+		void UprightAssist()
+		{
+			if (uprightAssist <= 0f) return;
+			Vector3 forward = transform.forward;
+			Vector3 levelRight = Vector3.Cross(Vector3.up, forward);
+			if (levelRight.sqrMagnitude < 0.01f) return; // pointing straight up or down
+			levelRight.Normalize();
+			float roll = Vector3.SignedAngle(levelRight, transform.right, forward);
+			float excess = Mathf.Abs(roll) - uprightAngle;
+			if (excess <= 0f || Mathf.Abs(roll) > 150f) return; // level enough, or upside down (PlayerAutoFlip handles that)
+			float rollRate = Vector3.Dot(rigid.angularVelocity, forward);
+			float accel = -Mathf.Sign(roll) * excess * Mathf.Deg2Rad * uprightAssist - rollRate * uprightDamping;
+			rigid.AddTorque(forward * accel, ForceMode.Acceleration);
+		}
+
 		void Ground_Check()
 		{
 			// Ground check (road or ground)
@@ -549,14 +658,34 @@ namespace ALIyerEdon
 				#endregion
 
 				#region Steer
-				Wheel_Colliders[0].steerAngle = Mathf.Lerp(Wheel_Colliders[1].steerAngle,
-					maxSteer * steerInput, Time.deltaTime * steerSensibility);
+				// Speed-sensitive limit: full maxSteer at standstill, maxSteer * highSpeedSteerFactor at top speed.
+				// Top speed ignores Speed_Limiter zones (they lower maxSpeed temporarily).
+				float topSpeed = Mathf.Max(originalMaxSpeed, maxSpeed, 1f);
+				float speedT = steerBySpeed.Evaluate(Mathf.Clamp01(currentSpeed / topSpeed));
+				float steerLimit = maxSteer * Mathf.Lerp(1f, highSpeedSteerFactor, Mathf.Clamp01(speedT));
+				float targetSteer = Mathf.Clamp(maxSteer * steerInput, -steerLimit, steerLimit);
 
-				Wheel_Colliders[1].steerAngle = Mathf.Lerp(Wheel_Colliders[1].steerAngle,
-					maxSteer * steerInput, Time.deltaTime * steerSensibility);
+				// Steer assist: keep the front tyres at most steerAssistSlip x their peak slip angle away from the
+				// direction the front axle is really moving. More lock only scrubs speed. The front axle velocity
+				// includes the body slide, so when the rear steps out the allowed lock shrinks instead of growing
+				// with the yaw rate (which fed a spin). Steering always keeps a small share of the limit, and
+				// counter-steering (against the yaw) is never limited.
+				float forwardSpeed = Vector3.Dot(rigid.linearVelocity, transform.forward);
+				float yawRate = Vector3.Dot(rigid.angularVelocity, transform.up);
+				if (steerAssist && forwardSpeed > 5f && targetSteer * yawRate >= 0f)
+				{
+					Vector3 frontAxle = (Wheel_Colliders[0].transform.position + Wheel_Colliders[1].transform.position) * 0.5f;
+					Vector3 vFront = rigid.GetPointVelocity(frontAxle);
+					float axleAngle = Mathf.Atan2(Vector3.Dot(vFront, transform.right), Mathf.Max(0.1f, Vector3.Dot(vFront, transform.forward))) * Mathf.Rad2Deg;
+					float peakSlip = Mathf.Atan(Wheel_Colliders[0].sidewaysFriction.extremumSlip) * Mathf.Rad2Deg * steerAssistSlip;
+					float floor = peakSlip * 0.5f;
+					if (targetSteer > 0f) targetSteer = Mathf.Min(targetSteer, Mathf.Max(axleAngle + peakSlip, floor));
+					else if (targetSteer < 0f) targetSteer = Mathf.Max(targetSteer, Mathf.Min(axleAngle - peakSlip, -floor));
+				}
 
-				Wheel_Colliders[1].steerAngle = Mathf.Clamp(Wheel_Colliders[1].steerAngle, -(maxSteer / (currentSpeed / 10)), (maxSteer / (currentSpeed / 10)));
-				Wheel_Colliders[0].steerAngle = Mathf.Clamp(Wheel_Colliders[0].steerAngle, -(maxSteer / (currentSpeed / 10)), (maxSteer / (currentSpeed / 10)));
+				float steerAngle = Mathf.Lerp(Wheel_Colliders[0].steerAngle, targetSteer, Time.deltaTime * steerSensibility);
+				Wheel_Colliders[0].steerAngle = steerAngle;
+				Wheel_Colliders[1].steerAngle = steerAngle;
 				#endregion
 
 				#region Brake
@@ -587,10 +716,7 @@ namespace ALIyerEdon
 						Wheel_Colliders[0].forwardFriction = brakeFrictionCurve;
 						Wheel_Colliders[1].forwardFriction = brakeFrictionCurve;
 
-						Wheel_Colliders[0].brakeTorque = brakePower * Mathf.Abs(throttleInput);
-						Wheel_Colliders[1].brakeTorque = brakePower * Mathf.Abs(throttleInput);
-						Wheel_Colliders[2].brakeTorque = brakePower * Mathf.Abs(throttleInput / 2);
-						Wheel_Colliders[3].brakeTorque = brakePower * Mathf.Abs(throttleInput / 2);
+						ApplyBrakes(Mathf.Abs(throttleInput));
 						BrakeLights(1f);
 						BrakeMaterial(maxHDR);
 						ReverseLights(0);
@@ -604,10 +730,7 @@ namespace ALIyerEdon
 						Wheel_Colliders[0].forwardFriction = brakeFrictionCurve;
 						Wheel_Colliders[1].forwardFriction = brakeFrictionCurve;
 
-						Wheel_Colliders[0].brakeTorque = brakePower * Mathf.Abs(throttleInput);
-						Wheel_Colliders[1].brakeTorque = brakePower * Mathf.Abs(throttleInput);
-						Wheel_Colliders[2].brakeTorque = brakePower * Mathf.Abs(throttleInput / 2);
-						Wheel_Colliders[3].brakeTorque = brakePower * Mathf.Abs(throttleInput / 2);
+						ApplyBrakes(Mathf.Abs(throttleInput));
 						BrakeLights(1f);
 						BrakeMaterial(maxHDR);
 						ReverseLights(0);

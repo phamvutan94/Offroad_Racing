@@ -4853,7 +4853,7 @@ GameObject:
   - component: {fileID: 8746819636113019802}
   - component: {fileID: 6640084581692703997}
   - component: {fileID: 3776786504228259475}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: FR
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4906,7 +4906,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 1cc07945eeab04d478a9f8332ccbdacb, type: 2}
+  - {fileID: 2100000, guid: fb744f0d51f0b7b449757416bdc389f7, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -24679,7 +24679,7 @@ GameObject:
   - component: {fileID: 145222624197972542}
   - component: {fileID: 82751362587287816}
   - component: {fileID: 3596438577008685442}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: FL
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24732,7 +24732,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 1cc07945eeab04d478a9f8332ccbdacb, type: 2}
+  - {fileID: 2100000, guid: fb744f0d51f0b7b449757416bdc389f7, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -29776,6 +29776,7 @@ GameObject:
   - component: {fileID: 1500610953965063517}
   - component: {fileID: 94892092155977447}
   - component: {fileID: 7396595884445692337}
+  - component: {fileID: 1114061051136231774}
   m_Layer: 3
   m_Name: Player_12
   m_TagString: Player
@@ -29887,6 +29888,44 @@ MonoBehaviour:
   maxSteer: 31
   maxSpeed: 182
   steerSensibility: 10
+  highSpeedSteerFactor: 0.22
+  steerBySpeed:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 1
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 1
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  steerAssist: 1
+  steerAssistSlip: 1.2
+  antiRoll: 0.7
+  uprightAngle: 20
+  uprightAssist: 6
+  uprightDamping: 2
+  substepsFast: 12
+  substepsSlow: 15
+  rearBrakeShare: 0.5
+  minBrakeDecel: 0.9
+  absSlip: 1.5
+  rearBrakeSlipAngle: 8
+  rearGripBias: 1.5
   brakeFriction: 3
   handBrakeFriction: 0.75
   rollingDrag: 0.07975579
@@ -30120,6 +30159,24 @@ MonoBehaviour:
   distance: 5.246715
   height: 1.3184671
   angle: 7.5
+--- !u!114 &1114061051136231774
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2955039213994686361}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08006ac4d2bda5e438502cf385f83ffe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bodyRenderers:
+  - {fileID: 6680826451611503448}
+  - {fileID: 3776786504228259475}
+  - {fileID: 3596438577008685442}
+  - {fileID: 7134557635196797976}
+  - {fileID: 1521315981352304555}
 --- !u!1 &2955039213994704729
 GameObject:
   m_ObjectHideFlags: 0
@@ -51858,7 +51915,7 @@ GameObject:
   - component: {fileID: 7122831647436641119}
   - component: {fileID: 2466912878378784173}
   - component: {fileID: 1521315981352304555}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: BL
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -51911,7 +51968,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 1cc07945eeab04d478a9f8332ccbdacb, type: 2}
+  - {fileID: 2100000, guid: fb744f0d51f0b7b449757416bdc389f7, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -52839,7 +52896,7 @@ GameObject:
   - component: {fileID: 5102282504874636868}
   - component: {fileID: 3451729061533930396}
   - component: {fileID: 6680826451611503448}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Car_Body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -53136,7 +53193,7 @@ GameObject:
   - component: {fileID: 1496918920381824365}
   - component: {fileID: 8589619147897787597}
   - component: {fileID: 7134557635196797976}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: BR
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -53189,7 +53246,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 1cc07945eeab04d478a9f8332ccbdacb, type: 2}
+  - {fileID: 2100000, guid: fb744f0d51f0b7b449757416bdc389f7, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

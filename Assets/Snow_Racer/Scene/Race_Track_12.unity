@@ -188819,6 +188819,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 5376656501953883155}
     - target: {fileID: 8557540202146803281, guid: d4c1c551ee1cf3b4c9142e2d849c2deb, type: 3}
+      propertyPath: guardWalls
+      value: 
+      objectReference: {fileID: 2098125280}
+    - target: {fileID: 8557540202146803281, guid: d4c1c551ee1cf3b4c9142e2d849c2deb, type: 3}
       propertyPath: trackLimit
       value: 18
       objectReference: {fileID: 0}
@@ -188846,6 +188850,10 @@ PrefabInstance:
       propertyPath: sunShaftEffect
       value: 
       objectReference: {fileID: 3157212839708928129}
+    - target: {fileID: 8557540202146803281, guid: d4c1c551ee1cf3b4c9142e2d849c2deb, type: 3}
+      propertyPath: environmentProbe
+      value: 
+      objectReference: {fileID: 1413866449}
     - target: {fileID: 8557540202146803281, guid: d4c1c551ee1cf3b4c9142e2d849c2deb, type: 3}
       propertyPath: checkpointManager
       value: 

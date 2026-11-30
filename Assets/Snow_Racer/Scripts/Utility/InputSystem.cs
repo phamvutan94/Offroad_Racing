@@ -27,6 +27,14 @@ namespace ALIyerEdon
 		float motorInput, steerInput;
 		bool handBrake;
 
+		[Header("Button / keyboard steering")]
+		[Tooltip("Seconds for an on/off steer input (arrow buttons, keyboard) to reach full lock. A short tap then only turns a little")]
+		public float steerRiseTime = 0.3f;
+		[Tooltip("Seconds for an on/off steer input to return to centre after release")]
+		public float steerReturnTime = 0.1f;
+		// target of the on/off steer inputs (-1, 0, 1); steerInput ramps towards it
+		float digitalSteer;
+
 		[Header("Components")]
 		ALIyerEdon.Joystick vJoystick;
 		bool joystickControl;
@@ -130,7 +138,8 @@ namespace ALIyerEdon
 				// 		
 				if (Input.acceleration.x > 0.2f || Input.acceleration.x < -0.2f)
 				{
-					steerInput = Input.acceleration.x * Time.deltaTime * accelSensibility;
+					// Frame-rate independent (old formula multiplied by deltaTime; /60 keeps the 60 fps feel)
+					steerInput = Mathf.Clamp(Input.acceleration.x * accelSensibility / 60f, -1f, 1f);
 				}
 				else
 				{
@@ -140,7 +149,8 @@ namespace ALIyerEdon
 			}
 
 			if (joystickControl)
-				steerInput = vJoystick.GetHorizontal(0) * Time.deltaTime * 23;
+				// Full -1..1 range; smoothing is done by EasyCarController (steerSensibility)
+				steerInput = Mathf.Clamp(vJoystick.GetHorizontal(0), -1f, 1f);
 
 
 			if (controlType == InputType.Keyboard)
@@ -148,7 +158,8 @@ namespace ALIyerEdon
 
 				motorInput = KeyInput.Vertical();
 
-				steerInput = KeyInput.Horizontal();
+				digitalSteer = KeyInput.Horizontal();
+				RampSteer();
 
 				if (KeyInput.Held(HandBrake))
 					handBrake = true;
@@ -166,6 +177,10 @@ namespace ALIyerEdon
 			if (controlType == InputType.Mobile && Application.isEditor)
 				EditorKeyboardFallback();
 
+			// arrow buttons: ramp towards the pressed direction instead of jumping to full lock
+			if (controlType == InputType.Mobile && !accelInput && !joystickControl && !keyboardSteer)
+				RampSteer();
+
 			controller.Move(motorInput, steerInput, handBrake);
 
 		}
@@ -179,13 +194,21 @@ namespace ALIyerEdon
 			else if (keyboardMotor) { motorInput = 0; keyboardMotor = false; }
 			if (!accelInput && !joystickControl)
 			{
-				if (Mathf.Abs(h) > 0.01f) { steerInput = h; keyboardSteer = true; }
-				else if (keyboardSteer) { steerInput = 0; keyboardSteer = false; }
+				if (Mathf.Abs(h) > 0.01f) { digitalSteer = h; keyboardSteer = true; RampSteer(); }
+				else if (keyboardSteer) { digitalSteer = 0; keyboardSteer = false; }
 			}
 			if (KeyInput.Down(HandBrake)) handBrake = true;
 			if (KeyInput.Up(HandBrake)) handBrake = false;
 			if (KeyInput.Down(CameraSwitch)) Switch_Camera();
 			if (KeyInput.Down(Pause)) Pause_Game();
+		}
+
+		// Moves steerInput towards digitalSteer: slowly away from centre, quickly back to it (or across it)
+		void RampSteer()
+		{
+			bool outward = Mathf.Abs(digitalSteer) > Mathf.Abs(steerInput) && digitalSteer * steerInput >= 0f;
+			float time = outward ? steerRiseTime : steerReturnTime;
+			steerInput = time <= 0f ? digitalSteer : Mathf.MoveTowards(steerInput, digitalSteer, Time.deltaTime / time);
 		}
 
 		public void Throttle()
@@ -202,19 +225,15 @@ namespace ALIyerEdon
 
 		public void Steer(bool state)
 		{
+			// Called once on PointerDown: set the target, Update ramps steerInput towards it
 			if (controlType == InputType.Mobile)
-			{
-				if (state)
-					steerInput = Mathf.Lerp(steerInput, 1f, Time.deltaTime * 25);
-				else
-					steerInput = Mathf.Lerp(steerInput, -1f, Time.deltaTime * 25);
-			}
+				digitalSteer = state ? 1f : -1f;
 		}
 
 		public void SteerRelease()
 		{
 			if (controlType == InputType.Mobile)
-				steerInput = 0;
+				digitalSteer = 0;
 
 		}
 

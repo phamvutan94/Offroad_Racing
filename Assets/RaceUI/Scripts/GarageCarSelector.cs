@@ -38,6 +38,9 @@ namespace RaceUI
         [UnityEngine.Serialization.FormerlySerializedAs("nitroBar")]
         [SerializeField] private StatBar offroadBar;
 
+        [Tooltip("Car-only fill light and reflections of the showroom")]
+        [SerializeField] private CarLighting carLighting;
+
         [Header("Flow")]
         [SerializeField] private UIDialog dialog;
         [SerializeField] private LevelSelector levelSelector;
@@ -112,6 +115,7 @@ namespace RaceUI
                 Rigidbody body = spawnedCar.GetComponent<Rigidbody>();
                 if (body != null)
                     body.constraints = RigidbodyConstraints.FreezePositionX | RigidbodyConstraints.FreezePositionZ | RigidbodyConstraints.FreezeRotationY;
+                if (carLighting != null) carLighting.RegisterCar(spawnedCar);
             }
             if (GameSave.IsCarOwned(index)) GameSave.SelectedCar = index;
             Refresh();
