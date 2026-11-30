@@ -1453,7 +1453,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5556869369832046405}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bb240c33e45a0e9448e4c57d61eaf31c, type: 3}
   m_Name: 
@@ -1467,6 +1467,7 @@ MonoBehaviour:
   notice: {fileID: 0}
   noticeTime: 1.2
   wallMargin: 3
+  laneMatchDistance: 20
 --- !u!1 &7784707733752151774
 GameObject:
   m_ObjectHideFlags: 0
