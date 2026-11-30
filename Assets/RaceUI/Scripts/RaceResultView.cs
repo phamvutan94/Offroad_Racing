@@ -63,6 +63,10 @@ namespace RaceUI
             // the coins are already added; the garage shows the "coins received" popup for them
             GameSave.AddPendingReward(reward, GameSave.Ordinal(place) + " place in " + links.TrackTitle);
             GameSave.RecordRaceResult(place);
+            DailyMissions.Report(MissionType.FinishRaces);
+            if (place == 0) DailyMissions.Report(MissionType.WinRaces);
+            if (place < 3) DailyMissions.Report(MissionType.Podiums);
+            DailyMissions.Report(MissionType.EarnCoins, reward);
 
             for (int i = 0; i < rowNames.Length; i++)
             {

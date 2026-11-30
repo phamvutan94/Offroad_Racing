@@ -135,6 +135,8 @@ namespace ALIyerEdon
                 if (!nitroController.nitroSource.isPlaying)
                     nitroController.nitroSource.Play();
 
+                // one daily-mission count per boost (the frame the nitro starts)
+                if (!carController.nitro_Mode) RaceUI.DailyMissions.Report(RaceUI.MissionType.UseNitro);
                 carController.nitro_Mode = true;
                 screenMud.Apply_Mud(0);
 

@@ -37,6 +37,7 @@ namespace RaceUI
             if (level >= config.MaxLevel) return UpgradeResult.MaxLevel;
             if (!GameSave.TrySpend(price)) return UpgradeResult.NotEnoughCoins;
             SetLevel(car, part.id, level + 1);
+            DailyMissions.Report(MissionType.UpgradeCar);
             return UpgradeResult.Upgraded;
         }
 
