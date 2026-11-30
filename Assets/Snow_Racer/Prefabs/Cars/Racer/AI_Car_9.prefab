@@ -706,7 +706,7 @@ Transform:
   m_GameObject: {fileID: 1232934950078670751}
   serializedVersion: 2
   m_LocalRotation: {x: 0.9774141, y: -0, z: -0, w: -0.21133333}
-  m_LocalPosition: {x: -0.6985969, y: 0.6060459, z: -6.738698}
+  m_LocalPosition: {x: -0.6985969, y: 0.60604584, z: -6.321173}
   m_LocalScale: {x: 1.1839812, y: 1.1839812, z: 1.1839812}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -795,7 +795,7 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0.4
+      scalar: 0.48000002
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -848,7 +848,7 @@ ParticleSystem:
     startSpeed:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 1
+      scalar: 1.6
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -966,7 +966,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0.077
+      scalar: 0.1694
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -1549,7 +1549,7 @@ ParticleSystem:
     rateOverTime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 20
+      scalar: 60
       minScalar: 10
       maxCurve:
         serializedVersion: 2
@@ -5548,7 +5548,7 @@ Transform:
   m_GameObject: {fileID: 1324797831262722819}
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: -0.000000029802322, z: -0.000000029802322, w: 0.7071068}
-  m_LocalPosition: {x: 0.78652453, y: 0.6060459, z: -6.6750503}
+  m_LocalPosition: {x: 0.78652453, y: 0.60604584, z: -6.321173}
   m_LocalScale: {x: 1.6167873, y: 1.6167873, z: 1.6167873}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -10800,7 +10800,7 @@ Transform:
   m_GameObject: {fileID: 2299742420483215608}
   serializedVersion: 2
   m_LocalRotation: {x: 0.97741413, y: -0, z: -0, w: -0.21133305}
-  m_LocalPosition: {x: 0.78652453, y: 0.6060459, z: -6.738698}
+  m_LocalPosition: {x: 0.78652453, y: 0.60604584, z: -6.321173}
   m_LocalScale: {x: 1.1839812, y: 1.1839812, z: 1.1839812}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -10889,7 +10889,7 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0.4
+      scalar: 0.48000002
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -10942,7 +10942,7 @@ ParticleSystem:
     startSpeed:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 1
+      scalar: 1.6
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -11060,7 +11060,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0.077
+      scalar: 0.1694
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -11643,7 +11643,7 @@ ParticleSystem:
     rateOverTime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 20
+      scalar: 60
       minScalar: 10
       maxCurve:
         serializedVersion: 2
@@ -25981,6 +25981,17 @@ MonoBehaviour:
     m_RotationOrder: 4
   steerAssist: 1
   steerAssistSlip: 1.2
+  antiRoll: 0.7
+  uprightAngle: 20
+  uprightAssist: 6
+  uprightDamping: 2
+  substepsFast: 12
+  substepsSlow: 15
+  rearBrakeShare: 0.5
+  minBrakeDecel: 0.9
+  absSlip: 1.5
+  rearBrakeSlipAngle: 8
+  rearGripBias: 1.5
   brakeFriction: 3
   handBrakeFriction: 0.75
   rollingDrag: 0.05794379
@@ -36827,7 +36838,7 @@ Transform:
   m_GameObject: {fileID: 6960121936270145646}
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: -0.6985969, y: 0.6060459, z: -6.6750503}
+  m_LocalPosition: {x: -0.6985969, y: 0.60604584, z: -6.321173}
   m_LocalScale: {x: 1.6167873, y: 1.6167873, z: 1.6167873}
   m_ConstrainProportionsScale: 0
   m_Children: []
