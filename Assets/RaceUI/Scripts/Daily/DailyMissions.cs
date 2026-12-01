@@ -100,6 +100,7 @@ namespace RaceUI
             GameSave.Coins += coins;
             PlayerPrefs.SetInt(K(slot, "Claimed"), 1);
             PlayerStats.Add(PlayerStats.Counter.MissionsDone);
+            SeasonPass.AddXp(SeasonPass.XpMission);
             PlayerPrefs.Save();
             Changed?.Invoke();
             return coins;
@@ -111,6 +112,7 @@ namespace RaceUI
             int coins = BonusReward;
             GameSave.Coins += coins;
             PlayerPrefs.SetInt(BonusKey, 1);
+            SeasonPass.AddXp(SeasonPass.XpMissionsBonus);
             PlayerPrefs.Save();
             Changed?.Invoke();
             return coins;

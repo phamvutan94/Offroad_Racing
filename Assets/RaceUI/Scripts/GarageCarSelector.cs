@@ -47,6 +47,9 @@ namespace RaceUI
         [SerializeField] private Slider shardBar;
         [SerializeField] private Text shardText;
 
+        [Tooltip("Paints from the season pass, shown on the showroom car")]
+        [SerializeField] private PaintConfig paints;
+
         [Tooltip("Car-only fill light and reflections of the showroom")]
         [SerializeField] private CarLighting carLighting;
 
@@ -68,6 +71,8 @@ namespace RaceUI
         public string NameAt(int i) => CarName(i);
         public int PriceAt(int i) => i < carPrices.Length ? carPrices[i] : 0;
         public int[] Prices => carPrices;
+        /// The car shown in the showroom (paint preview).
+        public GameObject SpawnedCar => spawnedCar;
         /// Rare cars unlock with shards only (not sold for coins).
         public bool IsRareAt(int i) => chestConfig != null && chestConfig.IsRare(i);
         public int ShardsNeededAt(int i) => chestConfig != null ? chestConfig.ShardsNeeded(i) : 0;
@@ -136,6 +141,7 @@ namespace RaceUI
                 if (body != null)
                     body.constraints = RigidbodyConstraints.FreezePositionX | RigidbodyConstraints.FreezePositionZ | RigidbodyConstraints.FreezeRotationY;
                 if (carLighting != null) carLighting.RegisterCar(spawnedCar);
+                if (paints != null) CarPaint.ApplySaved(spawnedCar, index, paints);
             }
             if (GameSave.IsCarOwned(index)) GameSave.SelectedCar = index;
             Refresh();

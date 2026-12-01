@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a28b64fb71a499e4880f0ac739e383dd, type: 3}
+  m_Name: PaintConfig
+  m_EditorClassIdentifier: 
+  paints:
+  - name: RACING RED
+    color: {r: 0.9098039, g: 0.2, b: 0.22745098, a: 1}
+  - name: ELECTRIC BLUE
+    color: {r: 0.18039216, g: 0.48235294, b: 1, a: 1}
+  - name: TOXIC LIME
+    color: {r: 0.54901963, g: 0.8784314, b: 0.22745098, a: 1}
+  - name: SUNSET ORANGE
+    color: {r: 1, g: 0.5411765, b: 0.12156863, a: 1}
+  - name: ROYAL PURPLE
+    color: {r: 0.5411765, g: 0.3019608, b: 1, a: 1}
+  - name: HOT PINK
+    color: {r: 1, g: 0.30980393, b: 0.6392157, a: 1}
+  - name: GOLD RUSH
+    color: {r: 0.9490196, g: 0.75686276, b: 0.30588236, a: 1}
+  - name: MIDNIGHT
+    color: {r: 0.2901961, g: 0.33333334, b: 0.47843137, a: 1}
+  bodySlots: ffffffffffffffffffffffffffffffffffffffff02000000ffffffffffffffffffffffffffffffff01000000ffffffffffffffffffffffffffffffff

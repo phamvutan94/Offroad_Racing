@@ -88,6 +88,7 @@ namespace RaceUI
             GameSave.AddPendingReward(total, GameSave.Ordinal(place) + " place in " + links.TrackTitle
                                              + (starCoins > 0 ? " + new stars" : "") + shardNote + eventNote);
             GameSave.RecordRaceResult(place);
+            SeasonPass.AddXp(place == 0 ? SeasonPass.XpWin : place < 3 ? SeasonPass.XpPodium : SeasonPass.XpFinish);
             DailyMissions.Report(MissionType.FinishRaces);
             if (place == 0) DailyMissions.Report(MissionType.WinRaces);
             if (place < 3) DailyMissions.Report(MissionType.Podiums);
@@ -130,6 +131,7 @@ namespace RaceUI
             else rewardText.text = "NO REWARD";
             GameSave.NotifyCoinsChanged();
             DailyMissions.Report(MissionType.FinishRaces);
+            SeasonPass.AddXp(SeasonPass.XpTimeAttack);
 
             string[] lines = { "TIME  " + RaceHUD.FormatTime(time),
                                "RECORD  " + RaceHUD.FormatTime(record ? time : best),

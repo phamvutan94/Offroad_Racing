@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25d0c783c0b85194ca76aa57fd1d087b, type: 3}
+  m_Name: SeasonConfig
+  m_EditorClassIdentifier: 
+  xpPerTier: 400
+  tiers:
+  - type: 0
+    amount: 300
+  - type: 0
+    amount: 350
+  - type: 2
+    amount: 0
+  - type: 0
+    amount: 450
+  - type: 1
+    amount: 2
+  - type: 0
+    amount: 550
+  - type: 2
+    amount: 1
+  - type: 0
+    amount: 650
+  - type: 0
+    amount: 700
+  - type: 1
+    amount: 3
+  - type: 2
+    amount: 2
+  - type: 0
+    amount: 850
+  - type: 1
+    amount: 3
+  - type: 0
+    amount: 950
+  - type: 2
+    amount: 3
+  - type: 0
+    amount: 1050
+  - type: 1
+    amount: 4
+  - type: 0
+    amount: 1150
+  - type: 2
+    amount: 4
+  - type: 0
+    amount: 1250
+  - type: 1
+    amount: 4
+  - type: 0
+    amount: 1350
+  - type: 2
+    amount: 5
+  - type: 0
+    amount: 1450
+  - type: 1
+    amount: 5
+  - type: 0
+    amount: 1550
+  - type: 2
+    amount: 6
+  - type: 0
+    amount: 1650
+  - type: 1
+    amount: 6
+  - type: 2
+    amount: 7
+  paints: {fileID: 11400000, guid: 5b6caa87984bc404aa3cd7f9b2e74aca, type: 2}
+  shardConfig: {fileID: 11400000, guid: 16a115fb4497fe943b28e19397149e92, type: 2}

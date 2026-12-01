@@ -1903,6 +1903,7 @@ MonoBehaviour:
   config: {fileID: 11400000, guid: 7772835a5600ce442b9567b6e6d52aab, type: 2}
   carIndex: 1
   controller: {fileID: 1550756994139557575}
+  paints: {fileID: 11400000, guid: 5b6caa87984bc404aa3cd7f9b2e74aca, type: 2}
 --- !u!114 &7065147244579181993
 MonoBehaviour:
   m_ObjectHideFlags: 0

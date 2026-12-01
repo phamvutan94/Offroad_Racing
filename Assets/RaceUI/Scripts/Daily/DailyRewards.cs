@@ -62,6 +62,7 @@ namespace RaceUI
             PlayerPrefs.SetInt(LastKey, DailyClock.Today);
             PlayerPrefs.SetInt(StreakKey, day + 1);
             PlayerStats.Add(PlayerStats.Counter.DailyClaims);
+            SeasonPass.AddXp(SeasonPass.XpLogin);
             PlayerPrefs.Save();
             Changed?.Invoke();
             return coins;
