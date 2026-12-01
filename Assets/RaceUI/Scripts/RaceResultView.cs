@@ -38,6 +38,9 @@ namespace RaceUI
         [SerializeField] private Color goalDone = RaceUITheme.Gold;
         [SerializeField] private Color goalMissed = RaceUITheme.Muted;
 
+        [Header("Rewarded ad: double the race coins")]
+        [SerializeField] private RewardedAdButton doubleCoins;
+
         [Header("Entrance")]
         [SerializeField] private UISequenceAnimator entrance;
         [Tooltip("Seconds after the screen appears before the player's car brakes to a stop")]
@@ -77,7 +80,8 @@ namespace RaceUI
             captionText.text = place == 0 ? "TRAIL CONQUERED" : place < 3 ? "ON THE PODIUM" : "KEEP PUSHING";
             int starCoins = ShowStars(raceManager, place);
             int total = reward + starCoins;
-            if (total > 0) StartCoroutine(CountUp(total)); else rewardText.text = "NO REWARD";
+            if (total > 0) countUp = StartCoroutine(CountUp(total)); else rewardText.text = "NO REWARD";
+            OfferDouble(total);
             GameSave.NotifyCoinsChanged();
             // before WeekendEvent.TryReport, which ends the event race (the mode parameter reads it)
             GameAnalytics.RaceFinish(place + 1, hud != null ? hud.RaceTime : 0f, total,
@@ -130,10 +134,11 @@ namespace RaceUI
             if (coins > 0)
             {
                 GameSave.Coins += coins;
-                StartCoroutine(CountUp(coins));
+                countUp = StartCoroutine(CountUp(coins));
                 GameSave.AddPendingReward(coins, "New time attack record on " + links.TrackTitle + ": " + RaceHUD.FormatTime(time));
             }
             else rewardText.text = "NO REWARD";
+            OfferDouble(coins);
             GameSave.NotifyCoinsChanged();
             GameAnalytics.RaceFinish(0, time, coins, 0, Crashes(raceManager));
             DailyMissions.Report(MissionType.FinishRaces);
@@ -158,6 +163,32 @@ namespace RaceUI
                 rowBackgrounds[i].color = playerRowColor;
             }
         }
+
+        /// x2 COINS: one rewarded ad pays the race coins again. Not in the guided first race.
+        private void OfferDouble(int coins)
+        {
+            if (doubleCoins == null) return;
+            bool offer = coins > 0 && !RaceTutorial.Running;
+            doubleCoins.gameObject.SetActive(offer);
+            if (!offer) return;
+            doubleCoins.Label = "x2  +" + coins.ToString("N0");
+            doubleCoins.Rewarded -= doubleHandler;
+            doubleHandler = () =>
+            {
+                doubleCoins.gameObject.SetActive(false);
+                GameSave.Coins += coins;
+                string source = GameSave.PendingRewardSource;
+                GameSave.AddPendingReward(coins, source.Length > 0 ? source + "\nDoubled by a video!" : "Doubled race reward");
+                GameAnalytics.EarnCoins(coins, "ad_race_x2");
+                if (countUp != null) StopCoroutine(countUp);
+                rewardText.text = "+" + (coins * 2).ToString("N0") + " COINS";
+                GameSave.NotifyCoinsChanged();
+            };
+            doubleCoins.Rewarded += doubleHandler;
+        }
+
+        private System.Action doubleHandler;
+        private Coroutine countUp;
 
         private static int Crashes(Race_Manager raceManager)
         {

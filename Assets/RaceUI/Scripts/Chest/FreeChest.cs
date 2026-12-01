@@ -47,6 +47,14 @@ namespace RaceUI
 
         public static int Opened => PlayerPrefs.GetInt(OpenedKey, 0);
 
+        /// Rewarded ad: the pack is ready now.
+        public static void SkipWait()
+        {
+            ReadyAt = Now;
+            PlayerPrefs.Save();
+            Changed?.Invoke();
+        }
+
         public static int Shards(int car) => CarShards.Get(car);
 
         /// Opens the pack if it is ready: adds coins or rare car shards and starts the next wait.

@@ -29,6 +29,8 @@ namespace RaceUI
         [SerializeField] private Button openButton;
         [SerializeField] private Text openLabel;
         [SerializeField] private Button closeButton;
+        [Tooltip("Rewarded ad: open the pack now instead of waiting (shown in place of WAIT)")]
+        [SerializeField] private RewardedAdButton openNow;
 
         [Header("Reward")]
         [SerializeField] private RectTransform rewardGroup;
@@ -59,6 +61,7 @@ namespace RaceUI
             listening = true;
             openButton.onClick.AddListener(OnOpenButton);
             closeButton.onClick.AddListener(Close);
+            if (openNow != null) openNow.Rewarded += () => { FreeChest.SkipWait(); OnOpenButton(); };
         }
 
         private void Start() => RefreshTile();
@@ -112,6 +115,9 @@ namespace RaceUI
             bool ready = FreeChest.IsReady(config);
             openButton.interactable = ready;
             openLabel.text = ready ? "OPEN" : "WAIT";
+            // waiting: the ad button takes the place of WAIT
+            if (openNow != null) { openNow.gameObject.SetActive(!ready); openNow.Label = "OPEN NOW"; }
+            openButton.gameObject.SetActive(ready || openNow == null);
             timerText.text = ready ? "You can win coins or car shards" : "Next pack in " + FreeChest.Countdown(config);
             if (countBadge != null) countBadge.text = ready ? "1" : "0";
             if (glow != null) glow.gameObject.SetActive(ready);
@@ -127,6 +133,8 @@ namespace RaceUI
         private IEnumerator OpenChest()
         {
             busy = true;
+            if (openNow != null) openNow.gameObject.SetActive(false);
+            openButton.gameObject.SetActive(true);
             openButton.interactable = false;
             timerText.text = "";
             if (countBadge != null) countBadge.text = "0";

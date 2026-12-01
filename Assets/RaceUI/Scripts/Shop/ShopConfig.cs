@@ -63,6 +63,10 @@ namespace RaceUI
         [Header("Free and pass")]
         [Tooltip("Free gems once a day")]
         public int dailyFreeGems = 10;
+        [Tooltip("Gems for one rewarded ad, after the daily gift is taken")]
+        public int adGems = 5;
+        [Tooltip("Rewarded ads for gems per day")]
+        public int adGemsPerDay = 3;
         [Tooltip("Premium season pass price in gems")]
         public int premiumPassGems = 950;
         [Tooltip("Where rare car shards go (starter pack)")]

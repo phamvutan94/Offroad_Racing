@@ -121,6 +121,16 @@ namespace RaceUI
             Log("shop_purchase", new AnalyticsParam("product", productId), new AnalyticsParam("price", price),
                 new AnalyticsParam("test", test ? 1 : 0));
 
+        // ---- rewarded ads ----
+
+        /// The player tapped a "watch an ad" button; ready = an ad was loaded (else the button just shakes).
+        public static void AdRewardClick(string placement, bool ready) =>
+            Log("ad_reward_click", new AnalyticsParam("placement", placement), new AnalyticsParam("ready", ready ? 1 : 0));
+
+        /// The ad closed; watched = played to the reward.
+        public static void AdRewardResult(string placement, bool watched) =>
+            Log("ad_reward_result", new AnalyticsParam("placement", placement), new AnalyticsParam("watched", watched ? 1 : 0));
+
         // ---- menus ----
 
         /// A garage screen or popup was opened: open_(feature) plus feature_open with the name as a parameter.

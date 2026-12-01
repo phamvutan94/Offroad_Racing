@@ -48,6 +48,20 @@ namespace RaceUI
             return true;
         }
 
+        // ---- gems for rewarded ads (a few per day) ----
+        private const string AdDayKey = "Shop_AdGemsDay", AdCountKey = "Shop_AdGemsCount";
+
+        public static int AdGemsUsedToday => PlayerPrefs.GetInt(AdDayKey, -1) == DailyClock.Today ? PlayerPrefs.GetInt(AdCountKey, 0) : 0;
+        public static int AdGemsLeft(ShopConfig c) => Mathf.Max(0, c.adGemsPerDay - AdGemsUsedToday);
+
+        public static void GrantAdGems(ShopConfig c)
+        {
+            int used = AdGemsUsedToday;
+            PlayerPrefs.SetInt(AdDayKey, DailyClock.Today);
+            PlayerPrefs.SetInt(AdCountKey, used + 1);
+            GrantGems(c.adGems, "ad_shop_free_gems");
+        }
+
         public static bool BuyCoins(ShopConfig.CoinPack pack)
         {
             if (!GameSave.TrySpendGems(pack.gems)) return false;

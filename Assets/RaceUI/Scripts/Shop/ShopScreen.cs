@@ -26,6 +26,8 @@ namespace RaceUI
         [Header("Featured")]
         [SerializeField] private ShopBigCardView starterCard;
         [SerializeField] private ShopItemView dailyCard;
+        [Tooltip("Rewarded ad button on the daily card, shown once the free gift is taken")]
+        [SerializeField] private RewardedAdButton dailyAd;
         [SerializeField] private ShopItemView passShortcut;
 
         [Header("Pages")]
@@ -66,6 +68,11 @@ namespace RaceUI
             if (gemPillButton != null) gemPillButton.onClick.AddListener(() => tabs.Select(TabGems));
             starterCard.Button.onClick.AddListener(BuyStarter);
             dailyCard.Button.onClick.AddListener(ClaimDaily);
+            if (dailyAd != null) dailyAd.Rewarded += () =>
+            {
+                Shop.GrantAdGems(config);
+                rewardPopup.ShowGemsReceived(config.adGems, "Thanks for watching!");
+            };
             passShortcut.Button.onClick.AddListener(() => tabs.Select(TabPass));
             passCard.Button.onClick.AddListener(BuyPass);
             for (int i = 0; i < gemCards.Length; i++) { int k = i; gemCards[i].Button.onClick.AddListener(() => BuyGems(k)); }
@@ -179,10 +186,16 @@ namespace RaceUI
         private void RefreshDaily()
         {
             bool ready = Shop.DailyGemsReady;
+            int adsLeft = Shop.AdGemsLeft(config);
+            bool ad = !ready && adsLeft > 0 && dailyAd != null;
             dailyCard.SetArt(config.gemPacks.Length > 0 ? config.gemPacks[0].art : null);
-            dailyCard.SetText("DAILY GIFT", gemSprite, config.dailyFreeGems.ToString(), ready ? "Free every day" : "Next gift in " + DailyClock.Countdown());
-            dailyCard.SetTags(null, ready ? "FREE" : null, freeRibbon);
+            string line = ready ? "Free every day" : ad ? "Watch a video: " + adsLeft + " left today" : "Next gift in " + DailyClock.Countdown();
+            dailyCard.SetText(ad ? "FREE GEMS" : "DAILY GIFT", gemSprite, (ad ? config.adGems : config.dailyFreeGems).ToString(), line);
+            dailyCard.SetTags(null, ready || ad ? "FREE" : null, freeRibbon);
             dailyCard.SetPrice(ready ? ShopPriceKind.Free : ShopPriceKind.Owned, ready ? "CLAIM" : "CLAIMED");
+            // after the free gift: the ad button takes the place of CLAIMED
+            dailyCard.Button.gameObject.SetActive(!ad);
+            if (dailyAd != null) { dailyAd.gameObject.SetActive(ad); dailyAd.Label = "+" + config.adGems; }
         }
 
         private static readonly Color freeRibbon = new Color32(0x1E, 0xB4, 0xE6, 0xFF);
@@ -246,6 +259,7 @@ namespace RaceUI
         private void ClaimDaily()
         {
             if (!Shop.ClaimDailyGems(config)) return;
+            RefreshDaily();
             rewardPopup.ShowGemsReceived(config.dailyFreeGems, "Your daily gift. Come back tomorrow for more!");
         }
 

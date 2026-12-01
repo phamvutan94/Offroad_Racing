@@ -18,6 +18,8 @@ namespace RaceUI
         [SerializeField] private Text claimLabel;
         [SerializeField] private Button closeButton;
         [SerializeField] private Text timerText;
+        [Tooltip("Rewarded ad: claim today's coins twice (coin days only)")]
+        [SerializeField] private RewardedAdButton claimDouble;
         [Tooltip("Red dot on the garage tile, shown while today's reward is waiting")]
         [SerializeField] private GameObject badge;
 
@@ -39,6 +41,7 @@ namespace RaceUI
             if (listening) return;
             listening = true;
             claimButton.onClick.AddListener(Claim);
+            if (claimDouble != null) claimDouble.Rewarded += ClaimDouble;
             closeButton.onClick.AddListener(Close);
         }
 
@@ -72,9 +75,19 @@ namespace RaceUI
 
         public void Close() => root.SetActive(false);
 
-        private void Claim()
+        private void Claim() => Claim(false);
+
+        private void ClaimDouble() => Claim(true);
+
+        private void Claim(bool doubled)
         {
             int coins = DailyRewards.Claim(config, out int car);
+            if (doubled && coins > 0)
+            {
+                GameSave.Coins += coins;
+                GameAnalytics.EarnCoins(coins, "ad_daily_x2");
+                coins *= 2;
+            }
             Refresh();
             RefreshBadge();
             if (car >= 0)
@@ -110,6 +123,10 @@ namespace RaceUI
             }
             claimButton.interactable = canClaim;
             claimLabel.text = canClaim ? "CLAIM" : "CLAIMED";
+            // x2 next to CLAIM on coin days
+            bool offer = claimDouble != null && canClaim && !config.GivesCar(today);
+            if (claimDouble != null) claimDouble.Label = "CLAIM x2";
+            ButtonRow.Arrange((RectTransform)claimButton.transform, claimDouble != null ? (RectTransform)claimDouble.transform : null, offer, 30f, 36f);
             RefreshTimer();
         }
 
