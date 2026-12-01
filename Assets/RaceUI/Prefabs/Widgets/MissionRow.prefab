@@ -419,7 +419,7 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
-    m_FontSize: 32
+    m_FontSize: 24
     m_FontStyle: 1
     m_BestFit: 0
     m_MinSize: 10
@@ -1080,7 +1080,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.10980392, g: 0.16470589, b: 0.2509804, a: 1}
+  m_Color: {r: 0.05490196, g: 0.09019608, b: 0.14901961, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1117,7 +1117,7 @@ MonoBehaviour:
   claimButton: {fileID: 2051582968647413945}
   claimedMark: {fileID: 3089752987560905725}
   background: {fileID: 1396805388117496804}
-  normalColor: {r: 0.10980392, g: 0.16470589, b: 0.2509804, a: 1}
+  normalColor: {r: 0.05490196, g: 0.09019608, b: 0.14901961, a: 1}
   readyColor: {r: 0.12, g: 0.35, b: 0.22, a: 1}
 --- !u!1001 &987572655490820841
 PrefabInstance:

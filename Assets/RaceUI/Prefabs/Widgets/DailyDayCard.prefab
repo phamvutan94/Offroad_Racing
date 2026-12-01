@@ -68,7 +68,7 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
-    m_FontSize: 32
+    m_FontSize: 28
     m_FontStyle: 1
     m_BestFit: 0
     m_MinSize: 10
@@ -405,7 +405,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.10980392, g: 0.16470589, b: 0.2509804, a: 1}
+  m_Color: {r: 0.05490196, g: 0.09019608, b: 0.14901961, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -440,7 +440,7 @@ MonoBehaviour:
   amount: {fileID: 7073566892621936684}
   claimedMark: {fileID: 2985799406669466980}
   todayFrame: {fileID: 8077533522310055821}
-  upcomingColor: {r: 0.10980392, g: 0.16470589, b: 0.2509804, a: 1}
+  upcomingColor: {r: 0.05490196, g: 0.09019608, b: 0.14901961, a: 1}
   todayColor: {r: 1, g: 0.1764706, b: 0.43529412, a: 1}
   claimedColor: {r: 0.12, g: 0.35, b: 0.22, a: 1}
 --- !u!1 &7334312052776505730

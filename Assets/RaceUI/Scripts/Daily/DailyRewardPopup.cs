@@ -76,7 +76,7 @@ namespace RaceUI
             if (coins <= 0) return;
             Close();
             if (rewardPopup != null)
-                rewardPopup.ShowCoinsReceived(coins, "Daily reward, day " + (DailyRewards.CurrentDay(config.Days) + 1) + ". Come back tomorrow for more!");
+                rewardPopup.ShowCoinsReceived(coins, "Day " + (DailyRewards.CurrentDay(config.Days) + 1) + " reward. Come back tomorrow!");
         }
 
         private void Refresh()
