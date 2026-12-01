@@ -68,6 +68,9 @@ namespace RaceUI
         public string NameAt(int i) => CarName(i);
         public int PriceAt(int i) => i < carPrices.Length ? carPrices[i] : 0;
         public int[] Prices => carPrices;
+        /// Rare cars unlock with shards only (not sold for coins).
+        public bool IsRareAt(int i) => chestConfig != null && chestConfig.IsRare(i);
+        public int ShardsNeededAt(int i) => chestConfig != null ? chestConfig.ShardsNeeded(i) : 0;
         public Sprite TitleAt(int i) => i < carTitles.Length ? carTitles[i] : null;
         /// Raised after the view refreshed (car switched, bought, save data changed).
         public event System.Action Changed;
@@ -85,8 +88,8 @@ namespace RaceUI
             ShowCar();
         }
 
-        private void OnEnable() { CarTuning.Changed += OnTuningChanged; FreeChest.Changed += Refresh; }
-        private void OnDisable() { CarTuning.Changed -= OnTuningChanged; FreeChest.Changed -= Refresh; }
+        private void OnEnable() { CarTuning.Changed += OnTuningChanged; FreeChest.Changed += Refresh; CarShards.Changed += Refresh; }
+        private void OnDisable() { CarTuning.Changed -= OnTuningChanged; FreeChest.Changed -= Refresh; CarShards.Changed -= Refresh; }
 
         private void OnTuningChanged(int car)
         {
@@ -99,6 +102,12 @@ namespace RaceUI
         public void Buy()
         {
             if (GameSave.IsCarOwned(index)) return;
+            if (IsRareAt(index))
+            {
+                dialog.ShowInfo("RARE CAR", CarName(index) + " can't be bought with coins. Collect " + ShardsNeededAt(index)
+                                + " shards from free packs, daily missions and race wins to unlock it.");
+                return;
+            }
             int price = carPrices[index];
             dialog.Show("BUY " + CarName(index), "Unlock this car for " + price.ToString("N0") + " coins?", "BUY", () =>
             {
@@ -134,15 +143,16 @@ namespace RaceUI
         private void Refresh()
         {
             bool owned = GameSave.IsCarOwned(index);
-            string price = carPrices[index].ToString("N0") + " COINS";
+            bool rare = IsRareAt(index);
+            string price = rare ? CarShards.Get(index) + " / " + ShardsNeededAt(index) + " SHARDS" : carPrices[index].ToString("N0") + " COINS";
             foreach (Text t in nameLabels) if (t != null) t.text = CarName(index);
-            foreach (Text t in statusLabels) if (t != null) t.text = owned ? "OWNED" : price;
+            foreach (Text t in statusLabels) if (t != null) t.text = owned ? "OWNED" : rare ? "RARE CAR" : price;
             if (classLabels != null && tuning != null)
                 foreach (Text t in classLabels) if (t != null) t.text = "CLASS " + tuning.ClassOf(index);
             if (counterLabel != null) counterLabel.text = (index + 1).ToString("00") + " / " + carPrefabs.Length.ToString("00");
             if (priceLabel != null) priceLabel.text = price;
             if (priceGroup != null) priceGroup.SetActive(!owned);
-            if (buyButton != null) buyButton.SetActive(!owned);
+            if (buyButton != null) buyButton.SetActive(!owned && !rare);
             RefreshShards(owned);
             RefreshStats();
             Changed?.Invoke();
@@ -151,11 +161,11 @@ namespace RaceUI
         private void RefreshShards(bool owned)
         {
             if (shardGroup == null || chestConfig == null) return;
-            int shards = FreeChest.Shards(index);
-            bool show = !owned && shards > 0;
+            int shards = CarShards.Get(index);
+            bool show = !owned && chestConfig.IsRare(index);
             shardGroup.SetActive(show);
             if (!show) return;
-            int needed = chestConfig.ShardsToUnlock(carPrices[index]);
+            int needed = Mathf.Max(1, chestConfig.ShardsNeeded(index));
             if (shardBar != null) shardBar.value = Mathf.Clamp01(shards / (float)needed);
             if (shardText != null) shardText.text = shards + " / " + needed;
         }

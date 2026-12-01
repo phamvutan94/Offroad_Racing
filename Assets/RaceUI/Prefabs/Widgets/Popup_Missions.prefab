@@ -2164,6 +2164,9 @@ MonoBehaviour:
   timerText: {fileID: 6868951630935142610}
   badge: {fileID: 0}
   rewardPopup: {fileID: 0}
+  shardConfig: {fileID: 11400000, guid: 16a115fb4497fe943b28e19397149e92, type: 2}
+  cars: {fileID: 0}
+  bonusShardsText: {fileID: 3425009983922612173}
 --- !u!1 &8264001026804108882
 GameObject:
   m_ObjectHideFlags: 0

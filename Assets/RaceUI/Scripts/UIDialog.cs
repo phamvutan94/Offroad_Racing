@@ -35,7 +35,8 @@ namespace RaceUI
             message.text = body;
             confirmLabel.text = confirmText;
             onConfirm = confirmAction;
-            cancelButton.gameObject.SetActive(showCancel);
+            // one button: centred; confirm + cancel: side by side, centred
+            ButtonRow.Arrange((RectTransform)confirmButton.transform, (RectTransform)cancelButton.transform, showCancel, 36f);
             root.SetActive(true);
         }
 

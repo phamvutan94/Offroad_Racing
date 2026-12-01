@@ -34,6 +34,7 @@ namespace RaceUI
 
         private Action onPrimary, onSecondary;
         private bool listening;
+        private Vector2 iconSize;
 
         private void Awake() => Listen();
 
@@ -60,6 +61,10 @@ namespace RaceUI
         {
             Listen();
             icon.sprite = iconSprite; icon.enabled = iconSprite != null;
+            // wide art (car pictures) gets a wider icon box, same height
+            if (iconSize == Vector2.zero) iconSize = icon.rectTransform.sizeDelta;
+            float aspect = iconSprite != null ? iconSprite.rect.width / iconSprite.rect.height : 1f;
+            icon.rectTransform.sizeDelta = new Vector2(iconSize.y * Mathf.Max(1f, aspect), iconSize.y);
             if (glow != null) glow.color = new Color(accent.r, accent.g, accent.b, glow.color.a);
             title.text = heading;
             if (tintTitle) title.color = accent;
@@ -67,7 +72,8 @@ namespace RaceUI
             amountGroup.SetActive(!string.IsNullOrEmpty(amountText));
             if (amountText != null) amount.text = amountText;
             primaryLabel.text = primaryText; onPrimary = primaryAction;
-            secondaryButton.gameObject.SetActive(!string.IsNullOrEmpty(secondaryText));
+            ButtonRow.Arrange((RectTransform)primaryButton.transform, (RectTransform)secondaryButton.transform,
+                              !string.IsNullOrEmpty(secondaryText), 36f);
             if (secondaryText != null) secondaryLabel.text = secondaryText;
             onSecondary = secondaryAction;
             root.SetActive(true);

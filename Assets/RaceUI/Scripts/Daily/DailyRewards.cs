@@ -40,12 +40,25 @@ namespace RaceUI
         }
 
         /// Claims today's coins; returns the amount (0 if already claimed).
-        public static int Claim(DailyRewardConfig config)
+        public static int Claim(DailyRewardConfig config) => Claim(config, out _);
+
+        /// Claims today's reward: coins, or the car of the car day (car = its index, else -1; coins are 0 then).
+        public static int Claim(DailyRewardConfig config, out int car)
         {
+            car = -1;
             if (!CanClaim || config == null) return 0;
             int day = CurrentDay(config.Days);
-            int coins = config.CoinsFor(day);
-            GameSave.Coins += coins;
+            int coins = 0;
+            if (config.GivesCar(day))
+            {
+                car = config.carIndex;
+                GameSave.SetCarOwned(car);
+            }
+            else
+            {
+                coins = config.CoinsFor(day);
+                GameSave.Coins += coins;
+            }
             PlayerPrefs.SetInt(LastKey, DailyClock.Today);
             PlayerPrefs.SetInt(StreakKey, day + 1);
             PlayerStats.Add(PlayerStats.Counter.DailyClaims);

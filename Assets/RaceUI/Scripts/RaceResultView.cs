@@ -27,6 +27,8 @@ namespace RaceUI
 
         [Header("Stars (win, under the target time, no crashes)")]
         [SerializeField] private TrackStarsConfig starsConfig;
+        [Tooltip("Rare car shards for a win")]
+        [SerializeField] private ChestConfig shardConfig;
         [SerializeField] private Image[] starIcons;
         [SerializeField] private Text[] starGoals;
         [SerializeField] private Color starOn = RaceUITheme.Gold;
@@ -72,8 +74,14 @@ namespace RaceUI
             if (total > 0) StartCoroutine(CountUp(total)); else rewardText.text = "NO REWARD";
             GameSave.NotifyCoinsChanged();
             // the coins are already added; the garage shows the "coins received" popup for them
+            string shardNote = "";
+            if (place == 0 && shardConfig != null && shardConfig.raceWinShards > 0)
+            {
+                ShardGain gain = CarShards.Add(shardConfig, shardConfig.raceWinShards);
+                if (gain.car >= 0) shardNote = gain.unlocked ? "\nA rare car is unlocked!" : "\n+" + gain.added + " rare car shard (" + gain.total + " / " + gain.needed + ")";
+            }
             GameSave.AddPendingReward(total, GameSave.Ordinal(place) + " place in " + links.TrackTitle
-                                             + (starCoins > 0 ? " + new stars" : ""));
+                                             + (starCoins > 0 ? " + new stars" : "") + shardNote);
             GameSave.RecordRaceResult(place);
             DailyMissions.Report(MissionType.FinishRaces);
             if (place == 0) DailyMissions.Report(MissionType.WinRaces);

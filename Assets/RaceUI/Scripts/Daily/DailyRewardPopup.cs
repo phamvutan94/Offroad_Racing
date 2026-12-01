@@ -26,6 +26,8 @@ namespace RaceUI
         [Tooltip("Wait until this popup (coins received) is closed before opening")]
         [SerializeField] private GameObject waitWhileActive;
         [SerializeField] private UIPopup rewardPopup;
+        [Tooltip("Car names / art for the car day, and to show the new car")]
+        [SerializeField] private GarageCarSelector cars;
 
         private bool listening;
         private float nextTick;
@@ -70,9 +72,19 @@ namespace RaceUI
 
         private void Claim()
         {
-            int coins = DailyRewards.Claim(config);
+            int coins = DailyRewards.Claim(config, out int car);
             Refresh();
             RefreshBadge();
+            if (car >= 0)
+            {
+                Close();
+                if (cars != null) cars.RefreshView();
+                if (rewardPopup != null)
+                    rewardPopup.Show(cars != null ? cars.TitleAt(car) : null, RaceUITheme.Accent, "NEW CAR UNLOCKED",
+                                     (cars != null ? cars.NameAt(car) : "A new car") + " is yours! Thanks for playing 7 days in a row.",
+                                     null, "SEE CAR", () => { if (cars != null) cars.ShowCarAt(car); }, null, null);
+                return;
+            }
             if (coins <= 0) return;
             Close();
             if (rewardPopup != null)
@@ -89,7 +101,10 @@ namespace RaceUI
             {
                 DailyDayCard.State state = i < claimed ? DailyDayCard.State.Claimed
                     : (i == today && canClaim) ? DailyDayCard.State.Today : DailyDayCard.State.Upcoming;
-                days[i].Set(i, config.CoinsFor(i), state, i - today);
+                bool carDay = cars != null && i == config.carDay && config.carIndex >= 0
+                              && (config.GivesCar(i) || state == DailyDayCard.State.Claimed);
+                days[i].Set(i, config.CoinsFor(i), state, i - today,
+                            carDay ? cars.TitleAt(config.carIndex) : null, carDay ? cars.NameAt(config.carIndex) : null);
             }
             claimButton.interactable = canClaim;
             claimLabel.text = canClaim ? "CLAIM" : "CLAIMED";
@@ -99,7 +114,9 @@ namespace RaceUI
         private void RefreshTimer()
         {
             if (timerText != null)
-                timerText.text = DailyRewards.CanClaim ? "Log in every day. Missing a day restarts at day 1."
+                timerText.text = DailyRewards.CanClaim
+                    ? (cars != null && config.GivesCar(config.carDay) ? "Log in 7 days in a row to win " + cars.NameAt(config.carIndex) + "!"
+                                                                       : "Log in every day. Missing a day restarts at day 1.")
                                                         : "Come back tomorrow! Next reward in " + DailyClock.Countdown();
             // the day can change while the popup is open
             if (claimButton.interactable != DailyRewards.CanClaim) Refresh();

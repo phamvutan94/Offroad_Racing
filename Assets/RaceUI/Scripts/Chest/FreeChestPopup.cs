@@ -100,7 +100,7 @@ namespace RaceUI
         {
             if (busy) return;
             if (opened) { Close(); return; }
-            if (!FreeChest.TryOpen(config, cars != null ? cars.Prices : null, out last)) { RefreshWaiting(); return; }
+            if (!FreeChest.TryOpen(config, out last)) { RefreshWaiting(); return; }
             if (last.unlocked && cars != null) cars.RefreshView();
             RefreshTile();
             StartCoroutine(OpenChest());

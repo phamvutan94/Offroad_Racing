@@ -31,6 +31,12 @@ namespace RaceUI
         [Tooltip("Red dot on the garage tile, shown while a reward is ready to claim")]
         [SerializeField] private GameObject badge;
         [SerializeField] private UIPopup rewardPopup;
+        [Header("Rare car shards (bonus)")]
+        [SerializeField] private ChestConfig shardConfig;
+        [Tooltip("Car names for the reward message")]
+        [SerializeField] private GarageCarSelector cars;
+        [Tooltip("Bonus card line telling the shards it gives")]
+        [SerializeField] private Text bonusShardsText;
 
         private bool listening;
         private float nextTick;
@@ -97,7 +103,14 @@ namespace RaceUI
         private void ClaimBonus()
         {
             int coins = DailyMissions.ClaimBonus();
-            if (coins > 0 && rewardPopup != null) rewardPopup.ShowCoinsReceived(coins, "All daily missions complete!");
+            if (coins <= 0) return;
+            string extra = "";
+            if (shardConfig != null && shardConfig.missionBonusShards > 0)
+            {
+                ShardGain gain = CarShards.Add(shardConfig, shardConfig.missionBonusShards);
+                if (gain.car >= 0) extra = "\n" + CarShards.Describe(gain, cars != null ? cars.NameAt(gain.car) : "Rare car");
+            }
+            if (rewardPopup != null) rewardPopup.ShowCoinsReceived(coins, "All daily missions complete!" + extra);
         }
 
         private void Refresh()
@@ -115,6 +128,9 @@ namespace RaceUI
             int claimed = DailyMissions.ClaimedCount;
             bonusText.text = claimed + " / " + count;
             bonusReward.text = "+" + DailyMissions.BonusReward.ToString("N0");
+            if (bonusShardsText != null)
+                bonusShardsText.text = shardConfig != null && CarShards.Target(shardConfig) >= 0
+                    ? "+" + shardConfig.missionBonusShards + " rare car shards" : "Complete today's missions";
             bonusProgress.value = count > 0 ? claimed / (float)count : 0f;
             bonusButton.gameObject.SetActive(DailyMissions.CanClaimBonus);
             bonusClaimedMark.SetActive(DailyMissions.BonusClaimed);

@@ -395,6 +395,14 @@ MonoBehaviour:
   - {fileID: 3932905205363195282}
   playerRowColor: {r: 1, g: 0.1764706, b: 0.43529412, a: 1}
   otherRowColor: {r: 0.16470589, g: 0.22745098, b: 0.33333334, a: 1}
+  starsConfig: {fileID: 0}
+  shardConfig: {fileID: 11400000, guid: 16a115fb4497fe943b28e19397149e92, type: 2}
+  starIcons: []
+  starGoals: []
+  starOn: {r: 1, g: 0.78431374, b: 0.22745098, a: 1}
+  starOff: {r: 1, g: 1, b: 1, a: 0.18}
+  goalDone: {r: 1, g: 0.78431374, b: 0.22745098, a: 1}
+  goalMissed: {r: 0.6039216, g: 0.6509804, b: 0.72156864, a: 1}
   entrance: {fileID: 3576145141350798263}
   stopCarDelay: 0.4
   stopCarDamping: 2.5

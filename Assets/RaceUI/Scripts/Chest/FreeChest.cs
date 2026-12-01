@@ -22,7 +22,6 @@ namespace RaceUI
     {
         private const string ReadyKey = "Chest_ReadyAt";    // unix seconds (UTC) when the next chest opens
         private const string OpenedKey = "Chest_Opened";    // chests opened (lifetime)
-        private static string ShardKey(int car) => "Shards_Car" + car;
 
         public static event Action Changed;
 
@@ -48,28 +47,25 @@ namespace RaceUI
 
         public static int Opened => PlayerPrefs.GetInt(OpenedKey, 0);
 
-        public static int Shards(int car) => PlayerPrefs.GetInt(ShardKey(car), 0);
+        public static int Shards(int car) => CarShards.Get(car);
 
-        /// Opens the chest if it is ready: adds the coins or shards and starts the next wait.
-        /// carPrices: price of every car (index = car), used for the shard count and to know which cars exist.
-        public static bool TryOpen(ChestConfig config, int[] carPrices, out ChestReward reward)
+        /// Opens the pack if it is ready: adds coins or rare car shards and starts the next wait.
+        public static bool TryOpen(ChestConfig config, out ChestReward reward)
         {
             reward = new ChestReward { car = -1 };
             if (!IsReady(config)) return false;
 
-            int car = carPrices != null && UnityEngine.Random.value < config.shardChance ? PickCar(carPrices.Length) : -1;
-            if (car >= 0)
+            ShardGain gain = default;
+            gain.car = -1;
+            if (CarShards.Target(config) >= 0 && UnityEngine.Random.value < config.shardChance)
+                gain = CarShards.Add(config, UnityEngine.Random.Range(config.shardsMin, config.shardsMax + 1));
+            if (gain.car >= 0)
             {
-                reward.car = car;
-                reward.shards = UnityEngine.Random.Range(config.shardsMin, config.shardsMax + 1);
-                reward.needed = config.ShardsToUnlock(carPrices[car]);
-                reward.total = Mathf.Min(reward.needed, Shards(car) + reward.shards);
-                PlayerPrefs.SetInt(ShardKey(car), reward.total);
-                if (reward.total >= reward.needed)
-                {
-                    reward.unlocked = true;
-                    GameSave.SetCarOwned(car);
-                }
+                reward.car = gain.car;
+                reward.shards = gain.added;
+                reward.needed = gain.needed;
+                reward.total = gain.total;
+                reward.unlocked = gain.unlocked;
             }
             else
             {
@@ -83,24 +79,6 @@ namespace RaceUI
             PlayerPrefs.Save();
             Changed?.Invoke();
             return true;
-        }
-
-        /// The car the shards go to: the one with most shards, otherwise a random car not owned yet (-1 = all owned).
-        private static int PickCar(int carCount)
-        {
-            int best = -1, bestShards = 0, notOwned = 0;
-            for (int i = 0; i < carCount; i++)
-            {
-                if (GameSave.IsCarOwned(i)) continue;
-                notOwned++;
-                int s = Shards(i);
-                if (s > bestShards) { best = i; bestShards = s; }
-            }
-            if (best >= 0 || notOwned == 0) return best;
-            int pick = UnityEngine.Random.Range(0, notOwned);
-            for (int i = 0; i < carCount; i++)
-                if (!GameSave.IsCarOwned(i) && pick-- == 0) return i;
-            return -1;
         }
     }
 }

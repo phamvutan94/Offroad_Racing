@@ -60,7 +60,9 @@ namespace RaceUI
             if (carArt != null) { carArt.sprite = art; carArt.enabled = art != null; }
             if (silhouette != null) silhouette.SetActive(art == null);
             if (nameLabel != null) nameLabel.text = cars.NameAt(shown);
-            if (priceLabel != null) priceLabel.text = cars.PriceAt(shown).ToString("N0") + " COINS";
+            if (priceLabel != null)
+                priceLabel.text = cars.IsRareAt(shown) ? "RARE  /  " + CarShards.Get(shown) + " / " + cars.ShardsNeededAt(shown) + " SHARDS"
+                                                       : cars.PriceAt(shown).ToString("N0") + " COINS";
             if (cars.Tuning != null)
             {
                 CarClass cls = cars.Tuning.ClassOf(shown);

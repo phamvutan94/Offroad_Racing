@@ -19,6 +19,16 @@ MonoBehaviour:
   shardChance: 0.4
   shardsMin: 2
   shardsMax: 4
-  coinsPerShard: 2500
-  minShardsToUnlock: 10
-  maxShardsToUnlock: 25
+  rareCars:
+  - car: 14
+    shards: 14
+  - car: 8
+    shards: 15
+  - car: 5
+    shards: 18
+  - car: 9
+    shards: 20
+  - car: 7
+    shards: 20
+  missionBonusShards: 3
+  raceWinShards: 1

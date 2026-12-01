@@ -75,7 +75,8 @@ namespace RaceUI
                 cards[i].gameObject.SetActive(used);
                 if (!used) continue;
                 int car = shown[i];
-                cards[i].Set(cars.NameAt(car), cls, cars.TitleAt(car), cars.PriceAt(car), GameSave.IsCarOwned(car), car == cars.Index);
+                cards[i].Set(cars.NameAt(car), cls, cars.TitleAt(car), cars.PriceAt(car), GameSave.IsCarOwned(car), car == cars.Index,
+                             CarShards.Get(car), cars.IsRareAt(car) ? cars.ShardsNeededAt(car) : 0);
             }
             for (int i = 0; i < classTabs.Length; i++)
             {

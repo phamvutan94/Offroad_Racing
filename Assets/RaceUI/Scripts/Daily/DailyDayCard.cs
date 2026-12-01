@@ -17,6 +17,8 @@ namespace RaceUI
         [SerializeField] private GameObject lockIcon;
         [SerializeField] private Image footer;
         [SerializeField] private Text footerText;
+        [Tooltip("Wide car art shown instead of the coin on the car day")]
+        [SerializeField] private Image carImage;
 
         [Header("Looks")]
         [SerializeField] private Color cardColor = new Color32(0xF2, 0xF5, 0xFA, 0xFF);
@@ -26,10 +28,21 @@ namespace RaceUI
         [SerializeField] private Color claimedFooter = RaceUITheme.Green;
 
         /// daysAhead: days until an upcoming card can be claimed (1 = tomorrow).
-        public void Set(int day, int coins, State state, int daysAhead)
+        public void Set(int day, int coins, State state, int daysAhead) => Set(day, coins, state, daysAhead, null, null);
+
+        /// carArt / carName: the car given on this day (null = coins).
+        public void Set(int day, int coins, State state, int daysAhead, Sprite carArt, string carName)
         {
+            bool car = carArt != null;
             dayLabel.text = "DAY " + (day + 1);
-            amount.text = coins.ToString("N0");
+            amount.text = car ? carName : coins.ToString("N0");
+            icon.gameObject.SetActive(!car);
+            if (carImage != null)
+            {
+                carImage.gameObject.SetActive(car);
+                carImage.sprite = carArt;
+                Color ct = carImage.color; ct.a = state == State.Claimed ? 0.6f : 1f; carImage.color = ct;
+            }
             background.color = state == State.Claimed ? claimedCardColor : cardColor;
             claimedMark.SetActive(state == State.Claimed);
             if (todayFrame != null) todayFrame.SetActive(state == State.Today);
