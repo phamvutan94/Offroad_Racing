@@ -121,15 +121,22 @@ namespace Core.Services.IAP
 
         // ---- buying ----
 
-        /// Starts buying a product by short id; false when the store is not ready or the product is unknown.
+        /// Calls the store's purchase API for a product by short id, which opens the system purchase sheet. No ready
+        /// check: whatever the store answers comes back through OnPurchasePending / OnPurchaseFailed.
+        /// False only when the store controller was never created.
         public bool BuyProduct(string productId)
         {
-            if (!IsReady) return false;
+            if (store == null) { Debug.LogWarning("[IAP] Store not started, cannot buy " + productId); return false; }
+            Debug.Log("[IAP] PurchaseProduct " + StoreId(productId) + " (ready=" + IsReady + ")");
+            PurchaseStarted?.Invoke(productId);
             Product product = FindProduct(productId);
-            if (product == null) { Debug.LogWarning("[IAP] Unknown product: " + productId); return false; }
-            store.PurchaseProduct(product);
+            if (product != null) store.PurchaseProduct(product);
+            else store.PurchaseProduct(StoreId(productId)); // products not fetched yet: by store id
             return true;
         }
+
+        /// The purchase API was called (the system purchase sheet should open).
+        public event Action<string> PurchaseStarted;
 
         private Product FindProduct(string productId) =>
             store?.GetProducts().FirstOrDefault(p => p.definition.id == StoreId(productId));

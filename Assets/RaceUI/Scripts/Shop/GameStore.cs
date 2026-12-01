@@ -30,6 +30,7 @@ namespace RaceUI
             IAPManager.Deliver = Deliver;
             IAPManager.Restored = Restore;
             iap.OnPurchaseFailedEvent += (id, reason) => { if (id == waitingProduct) Finish(false, reason); };
+            iap.PurchaseStarted += id => GameAnalytics.PurchaseStart(id, iap.IsReady);
             SceneManager.sceneLoaded += (scene, mode) => iap.RetryDeferred();
         }
 
@@ -50,16 +51,18 @@ namespace RaceUI
         public static string Price(string productId, string fallback) =>
             instance != null ? instance.iap.PriceOr(productId, fallback) : fallback;
 
-        /// One purchase at a time. done(true) when paid; the shop then gives the rewards itself.
-        /// done(false, reason): store not ready, cancelled or failed.
+        /// Always calls the store's purchase API (opens the system purchase sheet). done(true) when paid; the shop then
+        /// gives the rewards itself. done(false, reason): cancelled or failed, as the store reports it.
         public static void Buy(string productId, Action<bool, string> done)
         {
             GameStore s = instance;
-            if (s == null || s.waitingDone != null || !s.iap.IsReady) { done(false, "NotReady"); return; }
+            if (s == null) { done(false, "NoStoreObject"); return; }
+            // a purchase the store never answered does not block a new one
+            if (s.waitingDone != null) s.Finish(false, "Superseded");
             s.waitingProduct = productId;
             s.waitingDone = ok => done(ok, s.lastReason);
             s.lastReason = null;
-            if (!s.iap.BuyProduct(productId)) s.Finish(false, "UnknownProduct");
+            if (!s.iap.BuyProduct(productId)) s.Finish(false, "StoreNotStarted");
         }
 
         private string lastReason;
