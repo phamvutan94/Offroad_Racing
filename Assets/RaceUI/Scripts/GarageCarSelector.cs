@@ -38,6 +38,13 @@ namespace RaceUI
         [UnityEngine.Serialization.FormerlySerializedAs("nitroBar")]
         [SerializeField] private StatBar offroadBar;
 
+        [Header("Car shards (free chest)")]
+        [SerializeField] private ChestConfig chestConfig;
+        [Tooltip("Shown for a car not owned yet once it has shards")]
+        [SerializeField] private GameObject shardGroup;
+        [SerializeField] private Slider shardBar;
+        [SerializeField] private Text shardText;
+
         [Tooltip("Car-only fill light and reflections of the showroom")]
         [SerializeField] private CarLighting carLighting;
 
@@ -58,6 +65,7 @@ namespace RaceUI
         public TuningConfig Tuning => tuning;
         public string NameAt(int i) => CarName(i);
         public int PriceAt(int i) => i < carPrices.Length ? carPrices[i] : 0;
+        public int[] Prices => carPrices;
         public Sprite TitleAt(int i) => i < carTitles.Length ? carTitles[i] : null;
         /// Raised after the view refreshed (car switched, bought, save data changed).
         public event System.Action Changed;
@@ -75,8 +83,8 @@ namespace RaceUI
             ShowCar();
         }
 
-        private void OnEnable() => CarTuning.Changed += OnTuningChanged;
-        private void OnDisable() => CarTuning.Changed -= OnTuningChanged;
+        private void OnEnable() { CarTuning.Changed += OnTuningChanged; FreeChest.Changed += Refresh; }
+        private void OnDisable() { CarTuning.Changed -= OnTuningChanged; FreeChest.Changed -= Refresh; }
 
         private void OnTuningChanged(int car)
         {
@@ -131,8 +139,21 @@ namespace RaceUI
             if (priceLabel != null) priceLabel.text = price;
             if (priceGroup != null) priceGroup.SetActive(!owned);
             if (buyButton != null) buyButton.SetActive(!owned);
+            RefreshShards(owned);
             RefreshStats();
             Changed?.Invoke();
+        }
+
+        private void RefreshShards(bool owned)
+        {
+            if (shardGroup == null || chestConfig == null) return;
+            int shards = FreeChest.Shards(index);
+            bool show = !owned && shards > 0;
+            shardGroup.SetActive(show);
+            if (!show) return;
+            int needed = chestConfig.ShardsToUnlock(carPrices[index]);
+            if (shardBar != null) shardBar.value = Mathf.Clamp01(shards / (float)needed);
+            if (shardText != null) shardText.text = shards + " / " + needed;
         }
 
         private void RefreshStats()
