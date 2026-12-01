@@ -22,8 +22,8 @@ namespace RaceUI
         [Header("Performance bars (stats from the tuning config, upgrades included)")]
         [SerializeField] private TuningConfig tuning;
         [Tooltip("Stat value (0..10) shown as an empty / full bar; a narrow range makes the differences between cars visible")]
-        [SerializeField] private float statEmpty = 3f;
-        [SerializeField] private float statFull = 9f;
+        [SerializeField] private float statEmpty = 1f;
+        [SerializeField] private float statFull = 10f;
 
         [Header("UI")]
         [SerializeField] private Text[] nameLabels;
@@ -132,7 +132,9 @@ namespace RaceUI
 
         private void ShowCar()
         {
-            if (spawnedCar != null) Destroy(spawnedCar);
+            // hide the old car at once: Destroy waits for the end of the frame, and both cars overlapping
+            // for a physics step can push the new one over
+            if (spawnedCar != null) { spawnedCar.SetActive(false); Destroy(spawnedCar); }
             if (spawnPoint != null && carPrefabs[index] != null)
             {
                 spawnedCar = Instantiate(carPrefabs[index], spawnPoint.position, spawnPoint.rotation);
