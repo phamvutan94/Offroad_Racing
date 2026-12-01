@@ -54,6 +54,7 @@ namespace RaceUI
         {
             if (!CanClaim(config, a)) return 0;
             GameSave.Coins += a.reward;
+            GameAnalytics.EarnCoins(a.reward, "achievement");
             PlayerPrefs.SetInt(Key(a), 1);
             PlayerPrefs.Save();
             Changed?.Invoke();

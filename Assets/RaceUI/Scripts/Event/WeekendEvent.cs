@@ -62,6 +62,7 @@ namespace RaceUI
             if (!CanClaim(c, goal)) return 0;
             var g = c.goals[goal];
             GameSave.Coins += g.coins;
+            GameAnalytics.EarnCoins(g.coins, "weekend_event");
             PlayerPrefs.SetInt(K("Claimed" + goal), 1);
             SeasonPass.AddXp(SeasonPass.XpEventGoal);
             if (g.shards > 0 && c.shardConfig != null) shards = CarShards.Add(c.shardConfig, g.shards);

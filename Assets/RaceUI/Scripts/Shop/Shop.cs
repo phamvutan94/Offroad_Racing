@@ -77,7 +77,7 @@ namespace RaceUI
             if (GameSave.IsCarOwned(offer.car) || !GameSave.TrySpendGems(offer.gems)) return false;
             GameSave.SetCarOwned(offer.car);
             PlayerPrefs.Save();
-            GameAnalytics.SpendGems(offer.gems, "car_" + offer.car);
+            GameAnalytics.CarBuy(offer.car, offer.gems, "gems");
             Changed?.Invoke();
             return true;
         }

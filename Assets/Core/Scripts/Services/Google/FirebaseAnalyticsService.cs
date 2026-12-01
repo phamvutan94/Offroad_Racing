@@ -178,6 +178,12 @@ namespace Core.Services.Google
             string eventName,
             AnalyticsParam[] parameters)
         {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            // Offroad Racing: every event sent to Firebase (game and Core's ad events) shows in the console while testing
+            var line = new System.Text.StringBuilder("[Firebase event] ").Append(eventName);
+            if (parameters != null) foreach (AnalyticsParam p in parameters) line.Append(' ').Append(p.Name).Append('=').Append(p.Value);
+            Debug.Log(line.ToString());
+#endif
             try
             {
                 if (parameters == null ||

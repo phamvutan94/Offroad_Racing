@@ -58,6 +58,7 @@ namespace RaceUI
             {
                 coins = config.CoinsFor(day);
                 GameSave.Coins += coins;
+                GameAnalytics.EarnCoins(coins, "daily_login");
             }
             PlayerPrefs.SetInt(LastKey, DailyClock.Today);
             PlayerPrefs.SetInt(StreakKey, day + 1);

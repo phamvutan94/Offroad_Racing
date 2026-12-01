@@ -104,7 +104,7 @@ namespace RaceUI
             ShardGain shards = default; shards.car = -1;
             switch (t.type)
             {
-                case SeasonRewardType.Coins: GameSave.Coins += t.amount; break;
+                case SeasonRewardType.Coins: GameSave.Coins += t.amount; GameAnalytics.EarnCoins(t.amount, "season_pass"); break;
                 case SeasonRewardType.Gems: GameSave.Gems += t.amount; GameAnalytics.EarnGems(t.amount, "season_pass"); break;
                 case SeasonRewardType.Shards: if (c.shardConfig != null) shards = CarShards.Add(c.shardConfig, t.amount); break;
                 case SeasonRewardType.Paint: CarPaint.Unlock(t.amount); break;

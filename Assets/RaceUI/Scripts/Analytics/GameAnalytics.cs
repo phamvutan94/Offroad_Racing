@@ -10,16 +10,9 @@ namespace RaceUI
     /// </summary>
     public static class GameAnalytics
     {
-        private static void Log(string name, params AnalyticsParam[] parameters)
-        {
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-            // Core does not print events; this shows them in the console while testing
-            var sb = new System.Text.StringBuilder("[GameAnalytics] ").Append(name);
-            foreach (AnalyticsParam p in parameters) sb.Append(' ').Append(p.Name).Append('=').Append(p.Value);
-            Debug.Log(sb.ToString());
-#endif
+        // Editor / development builds print every event as "[Firebase event] ..." (FirebaseAnalyticsService.SendEvent)
+        private static void Log(string name, params AnalyticsParam[] parameters) =>
             GoogleServicesManager.Instance?.Analytics?.LogEvent(name, parameters);
-        }
 
         // ---- race ----
 
@@ -80,10 +73,12 @@ namespace RaceUI
 
         // ---- economy ----
 
-        public static void CarBuy(int car, int price)
+        /// currency: "coins" (garage) or "gems" (shop rare cars).
+        public static void CarBuy(int car, int price, string currency = "coins")
         {
-            Log("car_buy", new AnalyticsParam("car", car), new AnalyticsParam("price", price));
-            SpendCoins(price, "car_" + car);
+            Log("car_buy", new AnalyticsParam("car", car), new AnalyticsParam("price", price), new AnalyticsParam("currency", currency));
+            if (currency == "gems") SpendGems(price, "car_" + car);
+            else SpendCoins(price, "car_" + car);
         }
 
         public static void CarUpgrade(int car, string part, int level, int price)

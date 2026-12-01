@@ -98,6 +98,7 @@ namespace RaceUI
             if (!CanClaim(slot)) return 0;
             int coins = Reward(slot);
             GameSave.Coins += coins;
+            GameAnalytics.EarnCoins(coins, "missions");
             PlayerPrefs.SetInt(K(slot, "Claimed"), 1);
             PlayerStats.Add(PlayerStats.Counter.MissionsDone);
             SeasonPass.AddXp(SeasonPass.XpMission);
@@ -111,6 +112,7 @@ namespace RaceUI
             if (!CanClaimBonus) return 0;
             int coins = BonusReward;
             GameSave.Coins += coins;
+            GameAnalytics.EarnCoins(coins, "missions");
             PlayerPrefs.SetInt(BonusKey, 1);
             SeasonPass.AddXp(SeasonPass.XpMissionsBonus);
             PlayerPrefs.Save();

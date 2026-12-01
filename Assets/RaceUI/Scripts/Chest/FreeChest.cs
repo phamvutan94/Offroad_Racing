@@ -80,6 +80,7 @@ namespace RaceUI
                 int steps = Mathf.Max(0, (config.coinsMax - config.coinsMin) / config.coinsStep);
                 reward.coins = config.coinsMin + UnityEngine.Random.Range(0, steps + 1) * config.coinsStep;
                 GameSave.Coins += reward.coins;
+                GameAnalytics.EarnCoins(reward.coins, "free_pack");
             }
 
             ReadyAt = Now + config.IntervalSeconds;
