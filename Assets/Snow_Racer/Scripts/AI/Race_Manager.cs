@@ -34,6 +34,9 @@ namespace ALIyerEdon
         public float startDelay = 1f;
         int counterNumbers = 3;
         public int totalLaps = 3;
+
+        // Time attack: only the player's car is spawned and no place award is paid (set before loading the scene)
+        public static bool SoloRace;
         [HideInInspector] public GameObject startCounter;
 
         [Header("User Interface ____________________________________________________" +
@@ -120,6 +123,7 @@ namespace ALIyerEdon
 
             // First racer is the player's prefab
             racerPrefabs[0] = playerPrefabs[PlayerPrefs.GetInt("CarID")];
+            if (SoloRace) racerPrefabs = new[] { racerPrefabs[0] };
 
             // Initial info
             carPositions = new Car_Position[racerPrefabs.Length];
@@ -320,7 +324,8 @@ namespace ALIyerEdon
              Update_Positions_Display();
 
              // Update award icons (gold , bronze silver) at race finish menu
-             if (sortedPositions[0].Name == playerName)
+             if (SoloRace) { }
+             else if (sortedPositions[0].Name == playerName)
                  FindFirstObjectByType<Start_Finish_UI>().Update_Award(0, levelID);
              else if (sortedPositions[1].Name == playerName)
                  FindFirstObjectByType<Start_Finish_UI>().Update_Award(1, levelID);

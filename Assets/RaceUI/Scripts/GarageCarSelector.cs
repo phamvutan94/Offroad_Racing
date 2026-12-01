@@ -84,6 +84,7 @@ namespace RaceUI
 
         private void Start()
         {
+            TimeAttack.Active = false; // back in the garage: the next race is a normal one unless time attack starts it
             index = Mathf.Clamp(GameSave.SelectedCar, 0, carPrefabs.Length - 1);
             ShowCar();
         }

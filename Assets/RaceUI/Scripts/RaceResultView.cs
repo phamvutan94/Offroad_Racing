@@ -27,6 +27,8 @@ namespace RaceUI
 
         [Header("Stars (win, under the target time, no crashes)")]
         [SerializeField] private TrackStarsConfig starsConfig;
+        [Tooltip("Time attack: records the run and replays the best one")]
+        [SerializeField] private TimeAttackGhost timeAttack;
         [Tooltip("Rare car shards for a win")]
         [SerializeField] private ChestConfig shardConfig;
         [SerializeField] private Image[] starIcons;
@@ -65,6 +67,8 @@ namespace RaceUI
             Car_Position player = raceManager.PlayerPosition;
             if (player == null) yield break;
 
+            if (TimeAttack.Active) { ShowTimeAttack(raceManager); yield break; }
+
             int place = player.currentPosition;
             int reward = place == 0 ? startFinish.goldAward : place == 1 ? startFinish.bronzeAward : place == 2 ? startFinish.silverAward : 0;
             positionText.text = GameSave.Ordinal(place);
@@ -100,6 +104,50 @@ namespace RaceUI
                 rowNames[i].text = racer.ToUpperInvariant();
                 rowTimes[i].text = isPlayer && hud != null ? RaceHUD.FormatTime(hud.RaceTime) : "RACING";
                 rowBackgrounds[i].color = isPlayer ? playerRowColor : otherRowColor;
+            }
+        }
+
+        /// Time attack result: the time, the record and the gap; a new record is saved with its ghost and paid.
+        private void ShowTimeAttack(Race_Manager raceManager)
+        {
+            float time = hud != null ? hud.RaceTime : 0f;
+            string scene = gameObject.scene.name;
+            float best = TimeAttack.Best(scene);
+            GhostRun run = timeAttack != null ? timeAttack.Finish(time, GameSave.SelectedCar) : null;
+            if (run == null) run = new GhostRun { car = GameSave.SelectedCar, time = time };
+            bool record = TimeAttack.Submit(scene, run);
+
+            positionText.text = RaceHUD.FormatTime(time);
+            captionText.text = record ? (best > 0f ? "NEW RECORD!  " + TimeAttack.Delta(time - best) : "FIRST RECORD!")
+                                      : "BEST " + RaceHUD.FormatTime(best) + "  " + TimeAttack.Delta(time - best);
+            int coins = record ? TimeAttack.RecordReward : 0;
+            if (coins > 0)
+            {
+                GameSave.Coins += coins;
+                StartCoroutine(CountUp(coins));
+                GameSave.AddPendingReward(coins, "New time attack record on " + links.TrackTitle + ": " + RaceHUD.FormatTime(time));
+            }
+            else rewardText.text = "NO REWARD";
+            GameSave.NotifyCoinsChanged();
+            DailyMissions.Report(MissionType.FinishRaces);
+
+            string[] lines = { "TIME  " + RaceHUD.FormatTime(time),
+                               "RECORD  " + RaceHUD.FormatTime(record ? time : best),
+                               record ? "+" + TimeAttack.RecordReward + " COINS FOR THE RECORD" : "BEAT YOUR GHOST TO SET A RECORD" };
+            for (int i = 0; i < starGoals.Length; i++)
+            {
+                if (i < starIcons.Length) starIcons[i].enabled = false; // no stars in time attack
+                starGoals[i].text = i < lines.Length ? lines[i] : "";
+                starGoals[i].color = i == 2 && !record ? goalMissed : goalDone;
+            }
+            for (int i = 0; i < rowNames.Length; i++)
+            {
+                rowBackgrounds[i].gameObject.SetActive(i == 0);
+                if (i != 0) continue;
+                rowPositions[i].text = "01";
+                rowNames[i].text = raceManager.PlayerName.ToUpperInvariant();
+                rowTimes[i].text = RaceHUD.FormatTime(time);
+                rowBackgrounds[i].color = playerRowColor;
             }
         }
 

@@ -1390,6 +1390,7 @@ GameObject:
   - component: {fileID: 3486861435433103424}
   - component: {fileID: 4692247773752285112}
   - component: {fileID: 8557540202146803281}
+  - component: {fileID: 5074829839419748574}
   m_Layer: 5
   m_Name: RaceUI_RaceCanvas
   m_TagString: Untagged
@@ -1520,6 +1521,21 @@ MonoBehaviour:
   autoStart: 1
   raceMenus: {fileID: 5895829487863669311}
   resultScreen: {fileID: 6142797042605983389}
+--- !u!114 &5074829839419748574
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4535791939888351315}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f40ce9bbafc4454db5e155712fe8e50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  links: {fileID: 8557540202146803281}
+  ghostMaterial: {fileID: 2100000, guid: 1cd0fccbc6fdb384d9a08bb73b794642, type: 2}
+  sampleInterval: 0.05
 --- !u!1 &4717640872640898217
 GameObject:
   m_ObjectHideFlags: 0
@@ -2487,6 +2503,10 @@ PrefabInstance:
       propertyPath: links
       value: 
       objectReference: {fileID: 8557540202146803281}
+    - target: {fileID: 2360648452153114411, guid: 0f3b944cd70f2604589db099f910ac82, type: 3}
+      propertyPath: timeAttack
+      value: 
+      objectReference: {fileID: 5074829839419748574}
     - target: {fileID: 2360648452153114411, guid: 0f3b944cd70f2604589db099f910ac82, type: 3}
       propertyPath: starsConfig
       value: 

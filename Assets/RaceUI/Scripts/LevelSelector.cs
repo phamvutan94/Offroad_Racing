@@ -26,6 +26,9 @@ namespace RaceUI
         [SerializeField] private Text detailSubtitle;
         [SerializeField] private Text[] rewardLabels;
         [SerializeField] private Text startLabel;
+        [Header("Time attack")]
+        [SerializeField] private Button timeAttackButton;
+        [SerializeField] private Text timeAttackLabel;
         [Tooltip("Total stars earned over all tracks, e.g. \"12 / 51\"")]
         [SerializeField] private Text totalStarsLabel;
 
@@ -43,6 +46,7 @@ namespace RaceUI
 
         private void Start()
         {
+            if (timeAttackButton != null) timeAttackButton.onClick.AddListener(StartTimeAttack);
             selected = Mathf.Clamp(GameSave.SelectedLevel, 0, sceneNames.Length - 1);
             for (int i = 0; i < cards.Length; i++) cards[i].Setup(i, titles[i], subtitles[i], thumbnails[i]);
             for (int i = 0; i < rewardLabels.Length && i < podiumRewards.Length; i++) rewardLabels[i].text = podiumRewards[i].ToString("N0");
@@ -87,6 +91,14 @@ namespace RaceUI
             });
         }
 
+        /// TIME ATTACK button: solo run on the selected track with the selected car (unlock first if needed).
+        public void StartTimeAttack()
+        {
+            if (!GameSave.IsLevelUnlocked(selected)) { Continue(); return; }
+            GameSave.SelectedLevel = selected;
+            TimeAttack.Start(sceneNames[selected], thumbnails[selected], titles[selected] + "  /  TIME ATTACK", SelectedTitleArt);
+        }
+
         private void Refresh()
         {
             for (int i = 0; i < cards.Length; i++)
@@ -102,6 +114,11 @@ namespace RaceUI
             detailTitle.text = titles[selected];
             detailSubtitle.text = subtitles[selected];
             startLabel.text = GameSave.IsLevelUnlocked(selected) ? "SELECT CAR" : "UNLOCK";
+            if (timeAttackLabel != null)
+            {
+                float best = TimeAttack.Best(sceneNames[selected]);
+                timeAttackLabel.text = "TIME ATTACK  " + (best > 0f ? RaceHUD.FormatTime(best) : "/  NO RECORD");
+            }
         }
     }
 }

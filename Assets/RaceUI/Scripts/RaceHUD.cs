@@ -62,7 +62,7 @@ namespace RaceUI
             int lap = Mathf.Clamp(position.currentLap, 1, laps);
             lapText.text = "LAP " + lap + "/" + laps;
             timeText.text = FormatTime(RaceTime);
-            positionText.text = (position.currentPosition + 1) + "/" + Mathf.Max(1, raceManager.RacerCount);
+            positionText.text = TimeAttack.Active ? "SOLO" : (position.currentPosition + 1) + "/" + Mathf.Max(1, raceManager.RacerCount);
 
             int checkpoints = checkpointManager != null ? Mathf.Max(1, checkpointManager.checkpoints.Count) : 1;
             float done = (Mathf.Max(0, position.currentLap - 1) * checkpoints + position.currentCheckpoint) / (float)(laps * checkpoints);
@@ -73,6 +73,12 @@ namespace RaceUI
                 string racer = raceManager.GetRacerNameAtPosition(i);
                 standingRows[i].gameObject.SetActive(racer.Length > 0);
                 standingRows[i].text = (i + 1) + "  " + racer.ToUpperInvariant();
+                if (TimeAttack.Active)
+                {
+                    float best = TimeAttack.Best(gameObject.scene.name);
+                    standingRows[i].gameObject.SetActive(i == 0);
+                    standingRows[i].text = best > 0f ? "RECORD  " + FormatTime(best) : "NO RECORD YET";
+                }
                 standingRows[i].color = racer == raceManager.PlayerName ? playerRowColor : otherRowColor;
             }
         }
