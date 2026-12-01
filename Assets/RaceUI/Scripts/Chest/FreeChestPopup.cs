@@ -24,6 +24,8 @@ namespace RaceUI
         [Tooltip("Golden glow behind the chest, pulsing while it is ready / open")]
         [SerializeField] private RectTransform glow;
         [SerializeField] private Text timerText;
+        [Tooltip("Number in the circle above the pack card: packs ready to open (1 / 0)")]
+        [SerializeField] private Text countBadge;
         [SerializeField] private Button openButton;
         [SerializeField] private Text openLabel;
         [SerializeField] private Button closeButton;
@@ -109,7 +111,8 @@ namespace RaceUI
             bool ready = FreeChest.IsReady(config);
             openButton.interactable = ready;
             openLabel.text = ready ? "OPEN" : "WAIT";
-            timerText.text = ready ? "Coins or car shards inside!" : "Next pack in " + FreeChest.Countdown(config);
+            timerText.text = ready ? "You can win coins or car shards" : "Next pack in " + FreeChest.Countdown(config);
+            if (countBadge != null) countBadge.text = ready ? "1" : "0";
             if (glow != null) glow.gameObject.SetActive(ready);
         }
 
@@ -125,6 +128,7 @@ namespace RaceUI
             busy = true;
             openButton.interactable = false;
             timerText.text = "";
+            if (countBadge != null) countBadge.text = "0";
             // shake, faster and faster
             for (float t = 0f; t < 0.7f; t += Time.unscaledDeltaTime)
             {

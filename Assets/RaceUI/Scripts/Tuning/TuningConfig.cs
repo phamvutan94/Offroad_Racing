@@ -5,6 +5,9 @@ namespace RaceUI
     /// <summary>Performance stats shown on the tuning radar (0..10).</summary>
     public enum TuningStat { Acceleration = 0, Speed = 1, Handling = 2, Braking = 3, Drifting = 4, Offroad = 5 }
 
+    /// <summary>Fixed class of a car (by stock performance): C = starter, B = mid, A = top.</summary>
+    public enum CarClass { C = 0, B = 1, A = 2 }
+
     /// <summary>
     /// All tuning data in one asset: upgrade prices, what every part level adds to the radar stats,
     /// and how much it changes the car physics in the race.
@@ -52,7 +55,10 @@ namespace RaceUI
         public sealed class CarStats
         {
             public float[] stats = { 6.1f, 5.5f, 6.1f, 5.7f, 5.8f, 5.1f };
+            public CarClass carClass = CarClass.C;
         }
+
+        public CarClass ClassOf(int car) => car >= 0 && car < cars.Length ? cars[car].carClass : CarClass.C;
 
         public int MaxLevel => levelPrices.Length;
 

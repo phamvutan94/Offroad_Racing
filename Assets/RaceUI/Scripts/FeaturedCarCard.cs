@@ -22,6 +22,10 @@ namespace RaceUI
         [SerializeField] private GameObject silhouette;
         [SerializeField] private Text nameLabel;
         [SerializeField] private Text priceLabel;
+        [SerializeField] private Image classBadge;
+        [SerializeField] private Text classLetter;
+        [Tooltip("Badge colour per class: C, B, A")]
+        [SerializeField] private Color[] classColors = { RaceUITheme.ClassC, RaceUITheme.ClassB, RaceUITheme.ClassA };
 
         private int shown = -1;
 
@@ -57,6 +61,12 @@ namespace RaceUI
             if (silhouette != null) silhouette.SetActive(art == null);
             if (nameLabel != null) nameLabel.text = cars.NameAt(shown);
             if (priceLabel != null) priceLabel.text = cars.PriceAt(shown).ToString("N0") + " COINS";
+            if (cars.Tuning != null)
+            {
+                CarClass cls = cars.Tuning.ClassOf(shown);
+                if (classLetter != null) classLetter.text = cls.ToString();
+                if (classBadge != null) classBadge.color = CarCardView.ClassColor(classColors, cls);
+            }
         }
 
         private int Pick()

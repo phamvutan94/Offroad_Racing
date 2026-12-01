@@ -28,6 +28,8 @@ namespace RaceUI
         [Header("UI")]
         [SerializeField] private Text[] nameLabels;
         [SerializeField] private Text[] statusLabels;
+        [Tooltip("Shows \"CLASS A\" etc. for the shown car")]
+        [SerializeField] private Text[] classLabels;
         [SerializeField] private Text counterLabel;
         [SerializeField] private Text priceLabel;
         [SerializeField] private GameObject priceGroup;
@@ -135,6 +137,8 @@ namespace RaceUI
             string price = carPrices[index].ToString("N0") + " COINS";
             foreach (Text t in nameLabels) if (t != null) t.text = CarName(index);
             foreach (Text t in statusLabels) if (t != null) t.text = owned ? "OWNED" : price;
+            if (classLabels != null && tuning != null)
+                foreach (Text t in classLabels) if (t != null) t.text = "CLASS " + tuning.ClassOf(index);
             if (counterLabel != null) counterLabel.text = (index + 1).ToString("00") + " / " + carPrefabs.Length.ToString("00");
             if (priceLabel != null) priceLabel.text = price;
             if (priceGroup != null) priceGroup.SetActive(!owned);

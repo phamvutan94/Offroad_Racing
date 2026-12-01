@@ -2930,6 +2930,17 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 426391899}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &429939741 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 106951309553206095, guid: a64e8390d9aa5d54ab37276d2652b3a5, type: 3}
+  m_PrefabInstance: {fileID: 1241602404}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &442727793
 GameObject:
   m_ObjectHideFlags: 0
@@ -4930,6 +4941,8 @@ MonoBehaviour:
   statusLabels:
   - {fileID: 984929356}
   - {fileID: 1241602407}
+  classLabels:
+  - {fileID: 429939741}
   counterLabel: {fileID: 1241602415}
   priceLabel: {fileID: 1241602408}
   priceGroup: {fileID: 1241602409}
@@ -8460,6 +8473,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 217941953}
     m_Modifications:
+    - target: {fileID: 6294253856286460, guid: a64e8390d9aa5d54ab37276d2652b3a5, type: 3}
+      propertyPath: cars
+      value: 
+      objectReference: {fileID: 741232364}
     - target: {fileID: 1809854466494978703, guid: a64e8390d9aa5d54ab37276d2652b3a5, type: 3}
       propertyPath: m_Name
       value: Screen_CarSelect

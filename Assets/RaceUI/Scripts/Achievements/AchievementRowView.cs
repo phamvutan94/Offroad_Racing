@@ -3,7 +3,7 @@ using UnityEngine.UI;
 
 namespace RaceUI
 {
-    /// <summary>One achievement in the list: icon, title, description, progress, reward, claim button / done mark.</summary>
+    /// <summary>One achievement card: icon, title, description, progress pill / claim button (with reward) / done mark.</summary>
     public sealed class AchievementRowView : MonoBehaviour
     {
         [SerializeField] private Image background;
@@ -15,9 +15,12 @@ namespace RaceUI
         [SerializeField] private Text reward;
         [SerializeField] private Button claimButton;
         [SerializeField] private GameObject claimedMark;
-        [SerializeField] private Color normalColor = new Color32(0x0E, 0x17, 0x26, 0xFF);
-        [SerializeField] private Color readyColor = new Color(0.12f, 0.35f, 0.22f, 1f);
-        [SerializeField] private Color claimedColor = new Color32(0x16, 0x22, 0x36, 0xFF);
+        [Tooltip("Pill with the progress text, shown while the achievement is not done")]
+        [SerializeField] private GameObject progressPill;
+        [Tooltip("Pink frame shown while the reward is ready to claim")]
+        [SerializeField] private GameObject readyFrame;
+        [SerializeField] private Color normalColor = new Color32(0xF2, 0xF5, 0xFA, 0xFF);
+        [SerializeField] private Color claimedColor = new Color32(0xD9, 0xDF, 0xE8, 0xFF);
 
         public Button ClaimButton => claimButton;
 
@@ -27,12 +30,14 @@ namespace RaceUI
             icon.sprite = iconSprite;
             title.text = heading;
             description.text = text;
-            progress.value = target > 0 ? Mathf.Clamp01(value / (float)target) : 0f;
+            if (progress != null) progress.value = target > 0 ? Mathf.Clamp01(value / (float)target) : 0f;
             progressText.text = Mathf.Min(value, target).ToString("N0") + " / " + target.ToString("N0");
             reward.text = coins.ToString("N0");
             claimButton.gameObject.SetActive(done && !claimed);
             claimedMark.SetActive(claimed);
-            background.color = claimed ? claimedColor : done ? readyColor : normalColor;
+            if (progressPill != null) progressPill.SetActive(!done && !claimed);
+            if (readyFrame != null) readyFrame.SetActive(done && !claimed);
+            background.color = claimed ? claimedColor : normalColor;
             Color c = icon.color; c.a = claimed ? 0.5f : 1f; icon.color = c;
         }
     }

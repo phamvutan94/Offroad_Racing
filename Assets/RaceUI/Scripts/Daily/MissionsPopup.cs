@@ -23,6 +23,8 @@ namespace RaceUI
         [SerializeField] private Slider bonusProgress;
         [SerializeField] private Button bonusButton;
         [SerializeField] private GameObject bonusClaimedMark;
+        [Tooltip("Pill with the bonus progress, shown until the bonus can be claimed")]
+        [SerializeField] private GameObject bonusProgressPill;
 
         [SerializeField] private Button closeButton;
         [SerializeField] private Text timerText;
@@ -63,8 +65,10 @@ namespace RaceUI
             nextTick = Time.unscaledTime + 1f;
             if (!DailyMissions.IsToday) { DailyMissions.EnsureToday(config); if (root.activeSelf) Refresh(); }
             RefreshBadge();
-            if (root.activeSelf && timerText != null) timerText.text = "New missions in " + DailyClock.Countdown();
+            if (root.activeSelf && timerText != null) timerText.text = TimerText;
         }
+
+        private static string TimerText => "Claim rewards for completed missions. New in " + DailyClock.Countdown();
 
         private void OnChanged()
         {
@@ -109,12 +113,13 @@ namespace RaceUI
                             DailyMissions.Target(i), DailyMissions.Reward(i), DailyMissions.IsDone(i), DailyMissions.IsClaimed(i));
             }
             int claimed = DailyMissions.ClaimedCount;
-            bonusText.text = "COMPLETE ALL MISSIONS  " + claimed + " / " + count;
-            bonusReward.text = DailyMissions.BonusReward.ToString("N0");
+            bonusText.text = claimed + " / " + count;
+            bonusReward.text = "+" + DailyMissions.BonusReward.ToString("N0");
             bonusProgress.value = count > 0 ? claimed / (float)count : 0f;
             bonusButton.gameObject.SetActive(DailyMissions.CanClaimBonus);
             bonusClaimedMark.SetActive(DailyMissions.BonusClaimed);
-            if (timerText != null) timerText.text = "New missions in " + DailyClock.Countdown();
+            if (bonusProgressPill != null) bonusProgressPill.SetActive(!DailyMissions.CanClaimBonus && !DailyMissions.BonusClaimed);
+            if (timerText != null) timerText.text = TimerText;
         }
 
         private void RefreshBadge()

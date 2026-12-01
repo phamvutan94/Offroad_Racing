@@ -131,7 +131,7 @@ namespace RaceUI
             var levels = CarTuning.Levels(config, car);
             var stats = config.Stats(car, levels);
             int pi = config.PerformanceIndex(stats);
-            string cls = config.ClassLetter(pi);
+            string cls = config.ClassOf(car).ToString();
 
             carName.text = cars != null ? cars.CarDisplayName : "CAR";
             if (carThumb != null && cars != null && cars.CarTitle != null) carThumb.sprite = cars.CarTitle;

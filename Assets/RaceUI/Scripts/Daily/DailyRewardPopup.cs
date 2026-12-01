@@ -89,7 +89,7 @@ namespace RaceUI
             {
                 DailyDayCard.State state = i < claimed ? DailyDayCard.State.Claimed
                     : (i == today && canClaim) ? DailyDayCard.State.Today : DailyDayCard.State.Upcoming;
-                days[i].Set(i, config.CoinsFor(i), state);
+                days[i].Set(i, config.CoinsFor(i), state, i - today);
             }
             claimButton.interactable = canClaim;
             claimLabel.text = canClaim ? "CLAIM" : "CLAIMED";
@@ -99,8 +99,8 @@ namespace RaceUI
         private void RefreshTimer()
         {
             if (timerText != null)
-                timerText.text = DailyRewards.CanClaim ? "Missing a day starts again at day 1"
-                                                        : "Next reward in " + DailyClock.Countdown();
+                timerText.text = DailyRewards.CanClaim ? "Log in every day. Missing a day restarts at day 1."
+                                                        : "Come back tomorrow! Next reward in " + DailyClock.Countdown();
             // the day can change while the popup is open
             if (claimButton.interactable != DailyRewards.CanClaim) Refresh();
         }

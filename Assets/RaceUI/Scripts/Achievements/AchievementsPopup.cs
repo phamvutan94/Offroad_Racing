@@ -103,7 +103,7 @@ namespace RaceUI
                 AchievementDef a = list[order[r]];
                 rows[r].Set(a.icon, a.title, a.Describe(), Achievements.Value(config, a.stat), a.target, a.reward, Achievements.IsClaimed(a));
             }
-            if (countText != null) countText.text = Achievements.ClaimedCount(config) + " / " + list.Length + " UNLOCKED";
+            if (countText != null) countText.text = Achievements.ClaimedCount(config) + " / " + list.Length + " unlocked. Complete them to claim rewards.";
         }
 
         private void RefreshBadges()

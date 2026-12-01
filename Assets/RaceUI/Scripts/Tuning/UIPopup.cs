@@ -29,6 +29,8 @@ namespace RaceUI
         [SerializeField] private Color successColor = RaceUITheme.Green;
         [SerializeField] private Color warningColor = RaceUITheme.Accent;
         [SerializeField] private Color rewardColor = RaceUITheme.Gold;
+        [Tooltip("Colour the title with the accent (off on the light card: the accent only tints the glow)")]
+        [SerializeField] private bool tintTitle = true;
 
         private Action onPrimary, onSecondary;
         private bool listening;
@@ -59,7 +61,8 @@ namespace RaceUI
             Listen();
             icon.sprite = iconSprite; icon.enabled = iconSprite != null;
             if (glow != null) glow.color = new Color(accent.r, accent.g, accent.b, glow.color.a);
-            title.text = heading; title.color = accent;
+            title.text = heading;
+            if (tintTitle) title.color = accent;
             message.text = body;
             amountGroup.SetActive(!string.IsNullOrEmpty(amountText));
             if (amountText != null) amount.text = amountText;
