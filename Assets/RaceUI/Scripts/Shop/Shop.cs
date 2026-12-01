@@ -26,6 +26,15 @@ namespace RaceUI
             Changed?.Invoke();
         }
 
+        /// Starter pack restored from the store (already bought on another install): sold out, no rewards again.
+        public static void MarkStarterBought()
+        {
+            if (StarterBought) return;
+            PlayerPrefs.SetInt(StarterKey, 1);
+            PlayerPrefs.Save();
+            Changed?.Invoke();
+        }
+
         public static ShardGain GrantStarter(ShopConfig c)
         {
             PlayerPrefs.SetInt(StarterKey, 1);

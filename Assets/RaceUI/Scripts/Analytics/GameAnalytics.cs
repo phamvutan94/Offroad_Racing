@@ -116,6 +116,9 @@ namespace RaceUI
             Log("shop_purchase", new AnalyticsParam("product", productId), new AnalyticsParam("price", price),
                 new AnalyticsParam("test", test ? 1 : 0));
 
+        public static void PurchaseFailed(string productId, string reason) =>
+            Log("shop_purchase_failed", new AnalyticsParam("product", productId), new AnalyticsParam("reason", reason));
+
         // ---- rewarded ads ----
 
         /// The player tapped a "watch an ad" button; ready = an ad was loaded (else the button just shakes).

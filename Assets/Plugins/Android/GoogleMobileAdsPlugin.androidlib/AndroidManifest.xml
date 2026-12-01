@@ -4,7 +4,7 @@
   <uses-permission android:name="android.permission.INTERNET" />
   <application>
     <uses-library android:required="false" android:name="org.apache.http.legacy" />
-    <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-8631355813688480~9220059981" />
-    <meta-data android:name="com.google.unity.ads.UNITY_VERSION" android:value="6000.0.68f1" />
+    <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-8631355813688480~9329077444" />
+    <meta-data android:name="com.google.unity.ads.UNITY_VERSION" android:value="6000.0.76f1" />
   </application>
 </manifest>

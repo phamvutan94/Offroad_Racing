@@ -125,7 +125,7 @@ namespace RaceUI
             starterCard.SetItem(0, gemSprite, config.starterGems.ToString("N0"));
             starterCard.SetItem(1, coinSprite, config.starterCoins.ToString("N0"));
             starterCard.SetItem(2, shardSprite, config.starterShards > 0 ? "+" + config.starterShards : null);
-            starterCard.SetButton(Shop.StarterBought ? ownedColor : moneyColor, null, Shop.StarterBought ? "PURCHASED" : config.starterPrice, !Shop.StarterBought);
+            starterCard.SetButton(Shop.StarterBought ? ownedColor : moneyColor, null, Shop.StarterBought ? "PURCHASED" : GameStore.Price(config.starterProductId, config.starterPrice), !Shop.StarterBought);
 
             RefreshDaily();
 
@@ -144,7 +144,7 @@ namespace RaceUI
                 gemCards[i].SetArt(p.art);
                 gemCards[i].SetText(null, gemSprite, p.gems.ToString("N0"), "GEMS");
                 gemCards[i].SetTags(p.bonus, p.ribbon, RibbonColor(p.ribbon));
-                gemCards[i].SetPrice(ShopPriceKind.Money, p.price);
+                gemCards[i].SetPrice(ShopPriceKind.Money, GameStore.Price(p.productId, p.price));
             }
 
             for (int i = 0; i < coinCards.Length; i++)
@@ -235,7 +235,7 @@ namespace RaceUI
         private void BuyGems(int i)
         {
             var p = config.gemPacks[i];
-            StorePurchase.Buy(dialog, p.productId, p.gems.ToString("N0") + " gems", p.price, ok =>
+            StorePurchase.Buy(dialog, p.productId, p.gems.ToString("N0") + " gems", GameStore.Price(p.productId, p.price), ok =>
             {
                 if (!ok) return;
                 Shop.GrantGems(p.gems, "shop_" + p.productId);
@@ -246,7 +246,7 @@ namespace RaceUI
         private void BuyStarter()
         {
             if (Shop.StarterBought) return;
-            StorePurchase.Buy(dialog, config.starterProductId, "Starter pack", config.starterPrice, ok =>
+            StorePurchase.Buy(dialog, config.starterProductId, "Starter pack", GameStore.Price(config.starterProductId, config.starterPrice), ok =>
             {
                 if (!ok) return;
                 ShardGain shards = Shop.GrantStarter(config);
