@@ -40,6 +40,13 @@ namespace ALIyerEdon
 
 			Application.targetFrameRate = targetFPS;
 
+			ApplyFirstRunDefaults(defaultQualityLevel, startingScore);
+		}
+
+		/// First launch defaults (owned car, settings, starting coins). Also called from the Boot scene
+		/// (RaceUI.GameBoot), since a new player starts with the tutorial race instead of the garage.
+		public static void ApplyFirstRunDefaults(Quality_Level defaultQualityLevel, int startingScore)
+		{
 			// Is game first run?   3 & 1 => true    0 => false
 			if (PlayerPrefs.GetInt("FirstRun") != 3)
 			{

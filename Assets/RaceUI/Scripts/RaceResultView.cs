@@ -55,6 +55,7 @@ namespace RaceUI
         private void OnEnable()
         {
             if (hud != null) hud.MarkFinished();
+            Tutorial.FinishRace(); // the guided first race is over: the garage tour comes next
             StartCoroutine(FillNextFrame());
             PlayConfetti();
             StartCoroutine(StopPlayerCar());
@@ -166,7 +167,8 @@ namespace RaceUI
 
             int mask = 0;
             if (place == 0) mask |= TrackStars.Win;
-            if (target > 0f && time <= target) mask |= TrackStars.Time;
+            // the guided race is shorter than the track's target, so it cannot earn the time star
+            if (target > 0f && time <= target && !RaceTutorial.Running) mask |= TrackStars.Time;
             if (impacts != null && impacts.Crashes == 0) mask |= TrackStars.Clean;
             int added = TrackStars.Earn(level, mask);
             int coins = TrackStars.Count(added) * starsConfig.coinsPerStar;

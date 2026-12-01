@@ -27,6 +27,11 @@ namespace ALIyerEdon
 		float motorInput, steerInput;
 		bool handBrake;
 
+		// read by the tutorial (RaceUI.RaceTutorial): what the player is pressing, keyboard or touch
+		public float MotorInput => motorInput;
+		public float SteerInput => steerInput;
+		public bool HandBrakeHeld => handBrake;
+
 		[Header("Button / keyboard steering")]
 		[Tooltip("Seconds for an on/off steer input (arrow buttons, keyboard) to reach full lock. A short tap then only turns a little")]
 		public float steerRiseTime = 0.3f;

@@ -45,7 +45,8 @@ namespace RaceUI
         private IEnumerator Start()
         {
             RefreshBadge();
-            if (!openWhenClaimable || !DailyRewards.CanClaim) yield break;
+            // not over the tutorial's garage tour; it opens on the next garage visit
+            if (!openWhenClaimable || !DailyRewards.CanClaim || Tutorial.GarageTourPending) yield break;
             yield return null; // let the garage show its own popups first
             while (waitWhileActive != null && waitWhileActive.activeInHierarchy) yield return null;
             if (DailyRewards.CanClaim) Open();
