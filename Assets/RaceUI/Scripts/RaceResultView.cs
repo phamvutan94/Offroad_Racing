@@ -80,8 +80,9 @@ namespace RaceUI
                 ShardGain gain = CarShards.Add(shardConfig, shardConfig.raceWinShards);
                 if (gain.car >= 0) shardNote = gain.unlocked ? "\nA rare car is unlocked!" : "\n+" + gain.added + " rare car shard (" + gain.total + " / " + gain.needed + ")";
             }
+            string eventNote = WeekendEvent.TryReport(place) ? "\nWeekend event race counted!" : "";
             GameSave.AddPendingReward(total, GameSave.Ordinal(place) + " place in " + links.TrackTitle
-                                             + (starCoins > 0 ? " + new stars" : "") + shardNote);
+                                             + (starCoins > 0 ? " + new stars" : "") + shardNote + eventNote);
             GameSave.RecordRaceResult(place);
             DailyMissions.Report(MissionType.FinishRaces);
             if (place == 0) DailyMissions.Report(MissionType.WinRaces);

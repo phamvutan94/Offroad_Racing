@@ -17,7 +17,8 @@ namespace RaceUI
             set => PlayerPrefs.SetInt(OffsetKey, value);
         }
 
-        private static DateTime Now => DateTime.Now.AddDays(DebugDayOffset);
+        /// Local time, shifted by the debug day offset.
+        public static DateTime Now => DateTime.Now.AddDays(DebugDayOffset);
 
         /// Days since 2000-01-01 of the current local day.
         public static int Today => (int)(Now.Date - new DateTime(2000, 1, 1)).TotalDays;

@@ -58,6 +58,9 @@ namespace RaceUI
         public int TrackCount => sceneNames.Length;
         public string SceneNameAt(int index) => sceneNames[Mathf.Clamp(index, 0, sceneNames.Length - 1)];
         public string TitleAt(int index) => titles[Mathf.Clamp(index, 0, titles.Length - 1)];
+        public string SubtitleAt(int index) => subtitles != null && index >= 0 && index < subtitles.Length ? subtitles[index] : "";
+        public Sprite ThumbnailAt(int index) => thumbnails != null && index >= 0 && index < thumbnails.Length ? thumbnails[index] : null;
+        public Sprite TitleArtAt(int index) => titleArts != null && index >= 0 && index < titleArts.Length ? titleArts[index] : null;
         /// Re-reads unlocks after save data changed outside the World Tour UI (test menu).
         public void RefreshView() { if (cards != null && cards.Length > 0 && cards[0] != null) Refresh(); }
 
