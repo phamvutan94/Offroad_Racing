@@ -4676,6 +4676,7 @@ MonoBehaviour:
   - {fileID: 178088684}
   - {fileID: 178088683}
   startLabel: {fileID: 178088682}
+  totalStarsLabel: {fileID: 909530713}
   dialog: {fileID: 166278828}
   manager: {fileID: 217941954}
   carSelectScreen: {fileID: 1241602416}
@@ -5508,6 +5509,17 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 889493675}
   m_Mesh: {fileID: 4300000, guid: 02f91bff207b17f46b30c58b0440a1c4, type: 2}
+--- !u!114 &909530713 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 965555796167340689, guid: ebd460860e7235b479c324b3276c6230, type: 3}
+  m_PrefabInstance: {fileID: 178088680}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &934386539
 GameObject:
   m_ObjectHideFlags: 0

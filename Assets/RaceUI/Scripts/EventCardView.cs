@@ -45,6 +45,21 @@ namespace RaceUI
             footerIcon.color = finishColors[i];
         }
 
+        [Header("Stars (win, target time, no crashes)")]
+        [SerializeField] private GameObject starsGroup;
+        [SerializeField] private Image[] stars;
+        [SerializeField] private Color starOn = RaceUITheme.Gold;
+        [SerializeField] private Color starOff = new Color(1f, 1f, 1f, 0.22f);
+
+        /// Shows the stars earned on this track (hidden while the track is locked).
+        public void SetStars(int mask, bool visible)
+        {
+            if (starsGroup != null) starsGroup.SetActive(visible);
+            if (!visible || stars == null) return;
+            for (int i = 0; i < stars.Length; i++)
+                if (stars[i] != null) stars[i].color = (mask & (1 << i)) != 0 ? starOn : starOff;
+        }
+
         public void SetSelected(bool selected) => selectedOutline.SetActive(selected);
     }
 }

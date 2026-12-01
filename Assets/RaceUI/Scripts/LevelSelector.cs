@@ -26,6 +26,8 @@ namespace RaceUI
         [SerializeField] private Text detailSubtitle;
         [SerializeField] private Text[] rewardLabels;
         [SerializeField] private Text startLabel;
+        [Tooltip("Total stars earned over all tracks, e.g. \"12 / 51\"")]
+        [SerializeField] private Text totalStarsLabel;
 
         [Header("Flow")]
         [SerializeField] private UIDialog dialog;
@@ -86,9 +88,13 @@ namespace RaceUI
         {
             for (int i = 0; i < cards.Length; i++)
             {
-                cards[i].SetState(GameSave.IsLevelUnlocked(i), prices[i], GameSave.GetBestFinish(i));
+                bool unlocked = GameSave.IsLevelUnlocked(i);
+                cards[i].SetState(unlocked, prices[i], GameSave.GetBestFinish(i));
+                cards[i].SetStars(TrackStars.Get(i), unlocked);
                 cards[i].SetSelected(i == selected);
             }
+            if (totalStarsLabel != null)
+                totalStarsLabel.text = TrackStars.Total(cards.Length) + " / " + cards.Length * TrackStars.PerTrack;
             detailNumber.text = (selected + 1).ToString();
             detailTitle.text = titles[selected];
             detailSubtitle.text = subtitles[selected];

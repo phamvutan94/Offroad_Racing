@@ -53,5 +53,9 @@ MonoBehaviour:
     target: 2
     reward: 1000
     text: UPGRADE {0} CAR PARTS
+  - type: 6
+    target: 2
+    reward: 1200
+    text: EARN {0} NEW STARS
   missionsPerDay: 3
   bonusReward: 2500

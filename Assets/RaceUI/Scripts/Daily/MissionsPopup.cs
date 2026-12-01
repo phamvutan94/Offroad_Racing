@@ -14,7 +14,7 @@ namespace RaceUI
         [SerializeField] private GameObject root;
         [SerializeField] private RectTransform panel;
         [SerializeField] private MissionRowView[] rows;
-        [Tooltip("Icon per MissionType, in enum order: FinishRaces, WinRaces, Podiums, UseNitro, EarnCoins, UpgradeCar")]
+        [Tooltip("Icon per MissionType, in enum order: FinishRaces, WinRaces, Podiums, UseNitro, EarnCoins, UpgradeCar, EarnStars")]
         [SerializeField] private Sprite[] typeIcons;
 
         [Header("Bonus")]

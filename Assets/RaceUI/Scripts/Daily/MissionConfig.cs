@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace RaceUI
 {
-    public enum MissionType { FinishRaces, WinRaces, Podiums, UseNitro, EarnCoins, UpgradeCar }
+    public enum MissionType { FinishRaces, WinRaces, Podiums, UseNitro, EarnCoins, UpgradeCar, EarnStars }
 
     [Serializable]
     public sealed class MissionDef

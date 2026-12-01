@@ -1719,6 +1719,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 1e74f5218155b8147b4070142ad4be77, type: 3}
   - {fileID: 21300000, guid: d255e08da6b3baf43b57dbbc45910a3b, type: 3}
   - {fileID: 21300000, guid: 596bd228571ccc242baaebd2a7ddfcc3, type: 3}
+  - {fileID: 21300000, guid: a020819e7eedd244c8efe23c9910883b, type: 3}
   bonusText: {fileID: 4014035904900959847}
   bonusReward: {fileID: 687951512595041311}
   bonusProgress: {fileID: 1045590266876161635}

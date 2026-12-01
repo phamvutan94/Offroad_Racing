@@ -25,6 +25,15 @@ namespace RaceUI
         [SerializeField] private Color playerRowColor = RaceUITheme.Accent;
         [SerializeField] private Color otherRowColor = RaceUITheme.Row;
 
+        [Header("Stars (win, under the target time, no crashes)")]
+        [SerializeField] private TrackStarsConfig starsConfig;
+        [SerializeField] private Image[] starIcons;
+        [SerializeField] private Text[] starGoals;
+        [SerializeField] private Color starOn = RaceUITheme.Gold;
+        [SerializeField] private Color starOff = new Color(1f, 1f, 1f, 0.18f);
+        [SerializeField] private Color goalDone = RaceUITheme.Gold;
+        [SerializeField] private Color goalMissed = RaceUITheme.Muted;
+
         [Header("Entrance")]
         [SerializeField] private UISequenceAnimator entrance;
         [Tooltip("Seconds after the screen appears before the player's car brakes to a stop")]
@@ -58,10 +67,13 @@ namespace RaceUI
             int reward = place == 0 ? startFinish.goldAward : place == 1 ? startFinish.bronzeAward : place == 2 ? startFinish.silverAward : 0;
             positionText.text = GameSave.Ordinal(place);
             captionText.text = place == 0 ? "TRAIL CONQUERED" : place < 3 ? "ON THE PODIUM" : "KEEP PUSHING";
-            if (reward > 0) StartCoroutine(CountUp(reward)); else rewardText.text = "NO REWARD";
+            int starCoins = ShowStars(raceManager, place);
+            int total = reward + starCoins;
+            if (total > 0) StartCoroutine(CountUp(total)); else rewardText.text = "NO REWARD";
             GameSave.NotifyCoinsChanged();
             // the coins are already added; the garage shows the "coins received" popup for them
-            GameSave.AddPendingReward(reward, GameSave.Ordinal(place) + " place in " + links.TrackTitle);
+            GameSave.AddPendingReward(total, GameSave.Ordinal(place) + " place in " + links.TrackTitle
+                                             + (starCoins > 0 ? " + new stars" : ""));
             GameSave.RecordRaceResult(place);
             DailyMissions.Report(MissionType.FinishRaces);
             if (place == 0) DailyMissions.Report(MissionType.WinRaces);
@@ -80,6 +92,58 @@ namespace RaceUI
                 rowTimes[i].text = isPlayer && hud != null ? RaceHUD.FormatTime(hud.RaceTime) : "RACING";
                 rowBackgrounds[i].color = isPlayer ? playerRowColor : otherRowColor;
             }
+        }
+
+        /// Grades this race against the track's 3 goals, saves new stars, pays their coins and fills the star row.
+        /// Returns the coins paid for new stars.
+        private int ShowStars(Race_Manager raceManager, int place)
+        {
+            if (starsConfig == null || starIcons == null || starIcons.Length < TrackStars.PerTrack) return 0;
+            int level = raceManager.levelID;
+            float target = starsConfig.TargetFor(level);
+            float time = hud != null ? hud.RaceTime : float.MaxValue;
+            EasyCarController car = raceManager.PlayerCar;
+            CarImpactCounter impacts = car != null ? car.GetComponent<CarImpactCounter>() : null;
+
+            int mask = 0;
+            if (place == 0) mask |= TrackStars.Win;
+            if (target > 0f && time <= target) mask |= TrackStars.Time;
+            if (impacts != null && impacts.Crashes == 0) mask |= TrackStars.Clean;
+            int added = TrackStars.Earn(level, mask);
+            int coins = TrackStars.Count(added) * starsConfig.coinsPerStar;
+            if (coins > 0) GameSave.Coins += coins;
+
+            int best = TrackStars.Get(level);
+            string[] goals = { "WIN THE RACE", "FINISH UNDER " + (int)(target / 60f) + ":" + ((int)target % 60).ToString("00"), "NO CRASHES" };
+            for (int i = 0; i < TrackStars.PerTrack; i++)
+            {
+                int bit = 1 << i;
+                starIcons[i].color = (best & bit) != 0 ? starOn : starOff;
+                if (starGoals != null && i < starGoals.Length && starGoals[i] != null)
+                {
+                    starGoals[i].text = goals[i] + ((added & bit) != 0 ? "   +" + starsConfig.coinsPerStar.ToString("N0") : "");
+                    starGoals[i].color = (mask & bit) != 0 ? goalDone : goalMissed;
+                }
+                if ((added & bit) != 0) StartCoroutine(PopStar(starIcons[i].rectTransform, 0.6f + 0.25f * i));
+            }
+            if (added != 0) DailyMissions.Report(MissionType.EarnStars, TrackStars.Count(added));
+            return coins;
+        }
+
+        private IEnumerator PopStar(RectTransform star, float delay)
+        {
+            star.localScale = Vector3.zero;
+            float wait = (entrance != null ? entrance.Duration - 0.5f : 0f) + delay;
+            float start = Time.realtimeSinceStartup + wait;
+            while (Time.realtimeSinceStartup < start) yield return null;
+            const float duration = 0.35f;
+            for (float t = 0; t < duration; t = Time.realtimeSinceStartup - start)
+            {
+                float k = t / duration;
+                star.localScale = Vector3.one * (1f + 0.45f * Mathf.Sin(k * Mathf.PI) * (1f - k * 0.5f)) * Mathf.Min(1f, k * 3f);
+                yield return null;
+            }
+            star.localScale = Vector3.one;
         }
 
         private IEnumerator CountUp(int reward)

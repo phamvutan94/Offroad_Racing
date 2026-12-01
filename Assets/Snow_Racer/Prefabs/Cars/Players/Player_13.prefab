@@ -29779,6 +29779,7 @@ GameObject:
   - component: {fileID: 94892092155977447}
   - component: {fileID: 2951267184876411366}
   - component: {fileID: 5754874875417665399}
+  - component: {fileID: 8577514020592302197}
   m_Layer: 3
   m_Name: Player_13
   m_TagString: Player
@@ -30179,6 +30180,20 @@ MonoBehaviour:
   distance: 5.7
   height: 1.5
   angle: 7.5
+--- !u!114 &8577514020592302197
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2955039213994686361}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f694c9feceb43964d934b27039dd081d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  minImpactKmh: 30
+  maxNormalUp: 0.6
 --- !u!1 &2955039213994704729
 GameObject:
   m_ObjectHideFlags: 0
