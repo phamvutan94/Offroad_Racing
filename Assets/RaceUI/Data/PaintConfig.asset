@@ -29,4 +29,12 @@ MonoBehaviour:
     color: {r: 0.9490196, g: 0.75686276, b: 0.30588236, a: 1}
   - name: MIDNIGHT
     color: {r: 0.2901961, g: 0.33333334, b: 0.47843137, a: 1}
+  - name: PEARL WHITE
+    color: {r: 0.95, g: 0.95, b: 0.97, a: 1}
+  - name: CARBON BLACK
+    color: {r: 0.09, g: 0.09, b: 0.11, a: 1}
+  - name: ICE CYAN
+    color: {r: 0.35, g: 0.92, b: 1, a: 1}
+  - name: LAVA RED
+    color: {r: 0.72, g: 0.04, b: 0.06, a: 1}
   bodySlots: ffffffffffffffffffffffffffffffffffffffff02000000ffffffffffffffffffffffffffffffff01000000ffffffffffffffffffffffffffffffff

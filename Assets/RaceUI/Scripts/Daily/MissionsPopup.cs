@@ -84,6 +84,7 @@ namespace RaceUI
 
         public void Open()
         {
+            GameAnalytics.FeatureOpen("missions");
             Listen();
             DailyMissions.EnsureToday(config);
             Refresh();

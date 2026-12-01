@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e40ed833fb36d5e4fb4d94120c1f7985, type: 3}
+  m_Name: GoogleAdsSettings
+  m_EditorClassIdentifier: 
+  autoInitializeSdkOnStart: 1
+  useTestAds: 1
+  bannerAutoPreloadIntervalSeconds: 45
+  nativeOverlayAutoReloadIntervalSeconds: 45
+  interstitialCooldownSeconds: 30
+  enableBanner: 1
+  enableInterstitial: 0
+  enableRewarded: 1
+  enableAppOpen: 0
+  enableNativeOverlay: 1
+  nativeBannerPortrait: 0
+  androidBannerAdUnitId: ca-app-pub-8631355813688480/4813575379
+  androidInterstitialAdUnitId: 
+  androidRewardedAdUnitId: ca-app-pub-8631355813688480/8752820381
+  androidAppOpenAdUnitId: 
+  androidNativeOverlayAdUnitId: ca-app-pub-8631355813688480/3021534443
+  iosBannerAdUnitId: 
+  iosInterstitialAdUnitId: 
+  iosRewardedAdUnitId: 
+  iosAppOpenAdUnitId: 
+  iosNativeOverlayAdUnitId: 

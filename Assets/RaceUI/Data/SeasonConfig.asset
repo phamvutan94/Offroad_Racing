@@ -74,5 +74,66 @@ MonoBehaviour:
     amount: 6
   - type: 2
     amount: 7
+  premiumTiers:
+  - type: 3
+    amount: 60
+  - type: 0
+    amount: 1000
+  - type: 1
+    amount: 3
+  - type: 3
+    amount: 60
+  - type: 2
+    amount: 8
+  - type: 0
+    amount: 1250
+  - type: 3
+    amount: 60
+  - type: 0
+    amount: 1500
+  - type: 1
+    amount: 3
+  - type: 3
+    amount: 60
+  - type: 0
+    amount: 1750
+  - type: 2
+    amount: 9
+  - type: 3
+    amount: 60
+  - type: 0
+    amount: 2000
+  - type: 1
+    amount: 4
+  - type: 3
+    amount: 60
+  - type: 0
+    amount: 2250
+  - type: 0
+    amount: 2500
+  - type: 3
+    amount: 60
+  - type: 2
+    amount: 10
+  - type: 1
+    amount: 4
+  - type: 3
+    amount: 60
+  - type: 0
+    amount: 2750
+  - type: 0
+    amount: 3000
+  - type: 3
+    amount: 60
+  - type: 0
+    amount: 3250
+  - type: 1
+    amount: 5
+  - type: 3
+    amount: 60
+  - type: 0
+    amount: 3500
+  - type: 2
+    amount: 11
   paints: {fileID: 11400000, guid: 5b6caa87984bc404aa3cd7f9b2e74aca, type: 2}
   shardConfig: {fileID: 11400000, guid: 16a115fb4497fe943b28e19397149e92, type: 2}

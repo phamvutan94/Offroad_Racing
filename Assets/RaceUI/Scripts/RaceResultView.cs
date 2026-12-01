@@ -56,6 +56,7 @@ namespace RaceUI
         {
             if (hud != null) hud.MarkFinished();
             Tutorial.FinishRace(); // the guided first race is over: the garage tour comes next
+            GameAds.HideBanner();  // the banner is for driving only
             StartCoroutine(FillNextFrame());
             PlayConfetti();
             StartCoroutine(StopPlayerCar());
@@ -78,6 +79,9 @@ namespace RaceUI
             int total = reward + starCoins;
             if (total > 0) StartCoroutine(CountUp(total)); else rewardText.text = "NO REWARD";
             GameSave.NotifyCoinsChanged();
+            // before WeekendEvent.TryReport, which ends the event race (the mode parameter reads it)
+            GameAnalytics.RaceFinish(place + 1, hud != null ? hud.RaceTime : 0f, total,
+                starsConfig != null && starsConfig.coinsPerStar > 0 ? starCoins / starsConfig.coinsPerStar : 0, Crashes(raceManager));
             // the coins are already added; the garage shows the "coins received" popup for them
             string shardNote = "";
             if (place == 0 && shardConfig != null && shardConfig.raceWinShards > 0)
@@ -131,6 +135,7 @@ namespace RaceUI
             }
             else rewardText.text = "NO REWARD";
             GameSave.NotifyCoinsChanged();
+            GameAnalytics.RaceFinish(0, time, coins, 0, Crashes(raceManager));
             DailyMissions.Report(MissionType.FinishRaces);
             SeasonPass.AddXp(SeasonPass.XpTimeAttack);
 
@@ -152,6 +157,13 @@ namespace RaceUI
                 rowTimes[i].text = RaceHUD.FormatTime(time);
                 rowBackgrounds[i].color = playerRowColor;
             }
+        }
+
+        private static int Crashes(Race_Manager raceManager)
+        {
+            EasyCarController car = raceManager.PlayerCar;
+            CarImpactCounter impacts = car != null ? car.GetComponent<CarImpactCounter>() : null;
+            return impacts != null ? impacts.Crashes : 0;
         }
 
         /// Grades this race against the track's 3 goals, saves new stars, pays their coins and fills the star row.

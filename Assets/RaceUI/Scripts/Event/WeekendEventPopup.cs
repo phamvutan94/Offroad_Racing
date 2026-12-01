@@ -98,6 +98,7 @@ namespace RaceUI
 
         public void Open()
         {
+            GameAnalytics.FeatureOpen("weekend_event");
             Listen();
             BuildCarList();
             Refresh();

@@ -1,0 +1,6 @@
+{
+  "Remote_config": {
+    "inter_start_race": 3,
+    "interstitialCooldown": 90
+  }
+}

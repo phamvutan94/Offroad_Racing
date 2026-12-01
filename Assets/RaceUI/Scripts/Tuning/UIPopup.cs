@@ -19,6 +19,8 @@ namespace RaceUI
         [SerializeField] private Text message;
         [SerializeField] private GameObject amountGroup;
         [SerializeField] private Text amount;
+        [Tooltip("Currency icon next to the amount (coin by default, gem for gems)")]
+        [SerializeField] private Image amountIcon;
         [SerializeField] private Button primaryButton;
         [SerializeField] private Text primaryLabel;
         [SerializeField] private Button secondaryButton;
@@ -26,6 +28,8 @@ namespace RaceUI
 
         [Header("Looks")]
         [SerializeField] private Sprite coinSprite;
+        [SerializeField] private Sprite gemSprite;
+        [SerializeField] private Color gemColor = new Color32(0x8B, 0x5C, 0xF6, 0xFF);
         [SerializeField] private Color successColor = RaceUITheme.Green;
         [SerializeField] private Color warningColor = RaceUITheme.Accent;
         [SerializeField] private Color rewardColor = RaceUITheme.Gold;
@@ -56,10 +60,15 @@ namespace RaceUI
         public void ShowCoinsReceived(int coins, string body) =>
             Show(coinSprite, rewardColor, "COINS RECEIVED", body, "+" + coins.ToString("N0"), "COLLECT", null, null, null);
 
+        public void ShowGemsReceived(int gems, string body, Sprite art = null) =>
+            Show(art != null ? art : gemSprite, gemColor, "GEMS RECEIVED", body, "+" + gems.ToString("N0"), "COLLECT", null, null, null, gemSprite);
+
+        /// amountSprite: icon next to the amount (null = coin).
         public void Show(Sprite iconSprite, Color accent, string heading, string body, string amountText,
-                         string primaryText, Action primaryAction, string secondaryText, Action secondaryAction)
+                         string primaryText, Action primaryAction, string secondaryText, Action secondaryAction, Sprite amountSprite = null)
         {
             Listen();
+            if (amountIcon != null) amountIcon.sprite = amountSprite != null ? amountSprite : coinSprite;
             icon.sprite = iconSprite; icon.enabled = iconSprite != null;
             // wide art (car pictures) gets a wider icon box, same height
             if (iconSize == Vector2.zero) iconSize = icon.rectTransform.sizeDelta;

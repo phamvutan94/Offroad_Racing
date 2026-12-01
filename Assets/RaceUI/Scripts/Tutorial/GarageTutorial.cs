@@ -68,9 +68,10 @@ namespace RaceUI
             for (int i = ResumeIndex(); i < steps.Length && running; i++)
             {
                 Tutorial.GarageStep = i;
+                GameAnalytics.TutorialStep("garage", i + 1, steps[i].highlight != null ? steps[i].highlight.name : "info");
                 yield return Run(steps[i]);
             }
-            if (running) Finish();
+            if (running) { Finish(); GameAnalytics.TutorialComplete(); }
         }
 
         private int ResumeIndex()
@@ -129,6 +130,7 @@ namespace RaceUI
         {
             if (!running) return;
             running = false;
+            GameAnalytics.TutorialSkip("garage", Tutorial.GarageStep + 1);
             Finish();
         }
 

@@ -61,6 +61,7 @@ namespace RaceUI
 
         public void Open()
         {
+            GameAnalytics.FeatureOpen("achievements");
             Listen();
             Refresh(true);
             root.SetActive(true);

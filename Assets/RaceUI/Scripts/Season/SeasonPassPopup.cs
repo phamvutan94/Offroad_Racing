@@ -27,6 +27,15 @@ namespace RaceUI
         [SerializeField] private UIPopup rewardPopup;
         [SerializeField] private GarageCarSelector cars;
 
+        [Header("Premium pass")]
+        [Tooltip("Premium reward card under each free tier card (same index)")]
+        [SerializeField] private SeasonTierView[] premiumTiers;
+        [SerializeField] private Button unlockButton;
+        [SerializeField] private ShopConfig shop;
+        [SerializeField] private ShopScreen shopScreen;
+        [SerializeField] private UIDialog dialog;
+        [SerializeField] private Sprite crownSprite;
+
         [Header("Garage button")]
         [SerializeField] private Text buttonLabel;
         [SerializeField] private GameObject badge;
@@ -48,6 +57,12 @@ namespace RaceUI
                 int t = i;
                 tiers[i].ClaimButton.onClick.AddListener(() => Claim(t));
             }
+            for (int i = 0; i < premiumTiers.Length; i++)
+            {
+                int t = i;
+                premiumTiers[i].ClaimButton.onClick.AddListener(() => ClaimPremium(t));
+            }
+            if (unlockButton != null) unlockButton.onClick.AddListener(Unlock);
         }
 
         private void OnEnable() => SeasonPass.Changed += OnChanged;
@@ -71,6 +86,7 @@ namespace RaceUI
 
         public void Open()
         {
+            GameAnalytics.FeatureOpen("season_pass");
             Listen();
             Refresh();
             root.SetActive(true);
@@ -95,6 +111,14 @@ namespace RaceUI
                 tiers[i].gameObject.SetActive(used);
                 if (used) tiers[i].Set(i, config.tiers[i], config.paints, i < reached, SeasonPass.IsClaimed(i));
             }
+            bool premium = SeasonPass.IsPremium;
+            for (int i = 0; i < premiumTiers.Length; i++)
+            {
+                bool used = i < config.premiumTiers.Length;
+                premiumTiers[i].gameObject.SetActive(used);
+                if (used) premiumTiers[i].Set(i, config.premiumTiers[i], config.paints, i < reached, SeasonPass.IsPremiumClaimed(i), premium);
+            }
+            if (unlockButton != null) unlockButton.gameObject.SetActive(!premium);
             claimAllButton.interactable = SeasonPass.ClaimableCount(config) > 0;
             RefreshTip();
         }
@@ -119,29 +143,60 @@ namespace RaceUI
 
         private void ClaimAll()
         {
-            int coins = 0, count = 0, paintsGot = 0;
+            int coins = 0, count = 0, paintsGot = 0, gems = 0;
             int shardTotal = 0;
             for (int i = 0; i < config.tiers.Length; i++)
             {
-                if (!SeasonPass.CanClaim(config, i)) continue;
-                var t = config.tiers[i];
-                if (!SeasonPass.Claim(config, i, out ShardGain s)) continue;
-                count++;
-                if (t.type == SeasonRewardType.Coins) coins += t.amount;
-                if (t.type == SeasonRewardType.Paint) paintsGot++;
-                if (s.car >= 0) shardTotal += s.added;
+                for (int row = 0; row < 2; row++)
+                {
+                    bool prem = row == 1;
+                    if (prem ? !SeasonPass.CanClaimPremium(config, i) : !SeasonPass.CanClaim(config, i)) continue;
+                    var t = prem ? config.premiumTiers[i] : config.tiers[i];
+                    ShardGain s;
+                    if (!(prem ? SeasonPass.ClaimPremium(config, i, out s) : SeasonPass.Claim(config, i, out s))) continue;
+                    count++;
+                    if (t.type == SeasonRewardType.Coins) coins += t.amount;
+                    if (t.type == SeasonRewardType.Gems) gems += t.amount;
+                    if (t.type == SeasonRewardType.Paint) paintsGot++;
+                    if (s.car >= 0) shardTotal += s.added;
+                }
             }
             if (count == 0 || rewardPopup == null) return;
             string text = count + " season rewards claimed!";
+            if (gems > 0) text += "\n+" + gems.ToString("N0") + " gems";
             if (shardTotal > 0) text += "\n+" + shardTotal + " rare car shards";
             if (paintsGot > 0) text += "\n" + paintsGot + " new paint" + (paintsGot > 1 ? "s" : "") + " unlocked";
             if (coins > 0) rewardPopup.ShowCoinsReceived(coins, text);
             else rewardPopup.Show(null, RaceUITheme.Accent, "REWARDS CLAIMED", text, null, "GREAT", null, null, null);
         }
 
+        private void ClaimPremium(int tier)
+        {
+            if (!SeasonPass.ClaimPremium(config, tier, out ShardGain shards)) return;
+            ShowReward(config.premiumTiers[tier], shards);
+        }
+
+        /// UNLOCK PREMIUM: buy the premium pass with gems (or go to the gem packs when short).
+        private void Unlock()
+        {
+            if (SeasonPass.IsPremium || shop == null) return;
+            int price = shop.premiumPassGems;
+            if (GameSave.Gems < price)
+            {
+                if (shopScreen != null) { Close(); shopScreen.NotEnoughGems(price, "the premium pass"); }
+                return;
+            }
+            dialog.Show("PREMIUM PASS", "Unlock the season " + SeasonPass.DisplayNumber + " premium pass for " + price.ToString("N0") + " gems?", "UNLOCK", () =>
+            {
+                if (SeasonPass.BuyPremium(price) && rewardPopup != null)
+                    rewardPopup.Show(crownSprite, RaceUITheme.Gold, "PREMIUM PASS", "Premium rewards are unlocked. Claim the ones you already reached!", null, "GREAT", null, null, null);
+            });
+        }
+
         private void ShowReward(SeasonConfig.Tier t, ShardGain shards)
         {
             if (rewardPopup == null) return;
+            if (t.type == SeasonRewardType.Gems) { rewardPopup.ShowGemsReceived(t.amount, "Premium pass reward!"); return; }
             if (t.type == SeasonRewardType.Coins) { rewardPopup.ShowCoinsReceived(t.amount, "Season pass reward!"); return; }
             if (t.type == SeasonRewardType.Paint)
             {

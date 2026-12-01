@@ -117,7 +117,7 @@ namespace RaceUI
             int price = carPrices[index];
             dialog.Show("BUY " + CarName(index), "Unlock this car for " + price.ToString("N0") + " coins?", "BUY", () =>
             {
-                if (GameSave.TrySpend(price)) { GameSave.SetCarOwned(index); GameSave.SelectedCar = index; Refresh(); }
+                if (GameSave.TrySpend(price)) { GameSave.SetCarOwned(index); GameSave.SelectedCar = index; Refresh(); GameAnalytics.CarBuy(index, price); }
                 else dialog.ShowInfo("NOT ENOUGH COINS", "You need " + (price - GameSave.Coins).ToString("N0") + " more coins. Win races to earn more.");
             });
         }

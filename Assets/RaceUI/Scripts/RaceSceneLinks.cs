@@ -40,8 +40,10 @@ namespace RaceUI
         [SerializeField] private bool autoStart = true;
         [SerializeField] private GameObject raceMenus;   // Race_Manager.startUI / raceFinishUI
         [SerializeField] private GameObject resultScreen;
+        [Tooltip("Race time for the quit / restart analytics events")]
+        [SerializeField] private RaceHUD hud;
 
-        private bool autoStarted;
+        private bool autoStarted, startLogged;
 
         public Race_Manager RaceManager => raceManager;
         public Pause_Menu PauseMenu => pauseMenu;
@@ -70,16 +72,52 @@ namespace RaceUI
             if (raceMenus.activeInHierarchy && !resultScreen.activeSelf)
             {
                 autoStarted = true;
-                raceManager.StartRace_Button();
+                StartRace();
             }
         }
 
         // ---- menu proxies (buttons) ----
-        public void StartRace() => raceManager.StartRace_Button();
+        public void StartRace()
+        {
+            raceManager.StartRace_Button();
+            if (startLogged) return;
+            startLogged = true;
+            GameAnalytics.RaceStart(raceManager.totalLaps);
+            GameAds.ShowBanner(); // the HUD's AdBannerSpace pushes the controls above it
+        }
+
         public void Pause() => pauseMenu.Pause();
         public void Resume() => pauseMenu.Resume();
-        public void Restart() => SceneNavigation.ReloadActive(null, trackTitle);
-        public void ExitToGarage() => SceneNavigation.Load(SceneNavigation.GarageScene, null, "GARAGE");
+
+        public void Restart()
+        {
+            LogLeft(true);
+            SceneNavigation.ReloadActive(null, trackTitle);
+        }
+
+        public void ExitToGarage()
+        {
+            LogLeft(false);
+            SceneNavigation.Load(SceneNavigation.GarageScene, null, "GARAGE");
+        }
+
+        /// Leaving before the finish line (the result screen's buttons use the same proxies, after the finish).
+        private void LogLeft(bool restart)
+        {
+            if (!startLogged || resultScreen.activeInHierarchy) return;
+            GameAnalytics.RaceLeft(restart, ProgressPercent(), hud != null ? hud.RaceTime : 0f);
+        }
+
+        /// Same progress as the HUD: checkpoints passed over all laps.
+        private int ProgressPercent()
+        {
+            Car_Position position = raceManager != null ? raceManager.PlayerPosition : null;
+            if (position == null) return 0;
+            int laps = Mathf.Max(1, raceManager.totalLaps);
+            int checkpoints = checkpointManager != null ? Mathf.Max(1, checkpointManager.checkpoints.Count) : 1;
+            float done = (Mathf.Max(0, position.currentLap - 1) * checkpoints + position.currentCheckpoint) / (float)(laps * checkpoints);
+            return Mathf.RoundToInt(Mathf.Clamp01(done) * 100f);
+        }
         public void SwitchCamera() => inputSystem.Switch_Camera();
 
         // ---- driving proxies (EventTriggers on the touch controls) ----

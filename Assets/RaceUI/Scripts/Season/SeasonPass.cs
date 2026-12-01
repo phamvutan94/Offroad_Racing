@@ -49,10 +49,11 @@ namespace RaceUI
         public static bool IsClaimed(int tier) => PlayerPrefs.GetInt(K("Claimed" + tier), 0) == 1;
         public static bool CanClaim(SeasonConfig c, int tier) => c != null && tier < TierReached(c) && !IsClaimed(tier);
 
+        /// Free and premium rewards ready to claim.
         public static int ClaimableCount(SeasonConfig c)
         {
             int n = 0;
-            if (c != null) for (int i = 0; i < c.tiers.Length; i++) if (CanClaim(c, i)) n++;
+            if (c != null) for (int i = 0; i < c.tiers.Length; i++) { if (CanClaim(c, i)) n++; if (CanClaimPremium(c, i)) n++; }
             return n;
         }
 
@@ -61,17 +62,54 @@ namespace RaceUI
         {
             shards = default; shards.car = -1;
             if (!CanClaim(c, tier)) return false;
-            var t = c.tiers[tier];
-            switch (t.type)
-            {
-                case SeasonRewardType.Coins: GameSave.Coins += t.amount; break;
-                case SeasonRewardType.Shards: if (c.shardConfig != null) shards = CarShards.Add(c.shardConfig, t.amount); break;
-                case SeasonRewardType.Paint: CarPaint.Unlock(t.amount); break;
-            }
+            shards = Pay(c, c.tiers[tier]);
             PlayerPrefs.SetInt(K("Claimed" + tier), 1);
             PlayerPrefs.Save();
             Changed?.Invoke();
             return true;
+        }
+
+        // ---- premium pass (one season; bought with gems) ----
+
+        public static bool IsPremium => PlayerPrefs.GetInt(K("Premium"), 0) == 1;
+
+        public static bool BuyPremium(int gems)
+        {
+            if (IsPremium || !GameSave.TrySpendGems(gems)) return false;
+            PlayerPrefs.SetInt(K("Premium"), 1);
+            PlayerPrefs.Save();
+            GameAnalytics.SpendGems(gems, "premium_pass");
+            Changed?.Invoke();
+            return true;
+        }
+
+        public static bool IsPremiumClaimed(int tier) => PlayerPrefs.GetInt(K("PClaimed" + tier), 0) == 1;
+
+        public static bool CanClaimPremium(SeasonConfig c, int tier) =>
+            IsPremium && c != null && c.premiumTiers != null && tier < c.premiumTiers.Length && tier < TierReached(c) && !IsPremiumClaimed(tier);
+
+        public static bool ClaimPremium(SeasonConfig c, int tier, out ShardGain shards)
+        {
+            shards = default; shards.car = -1;
+            if (!CanClaimPremium(c, tier)) return false;
+            shards = Pay(c, c.premiumTiers[tier]);
+            PlayerPrefs.SetInt(K("PClaimed" + tier), 1);
+            PlayerPrefs.Save();
+            Changed?.Invoke();
+            return true;
+        }
+
+        private static ShardGain Pay(SeasonConfig c, SeasonConfig.Tier t)
+        {
+            ShardGain shards = default; shards.car = -1;
+            switch (t.type)
+            {
+                case SeasonRewardType.Coins: GameSave.Coins += t.amount; break;
+                case SeasonRewardType.Gems: GameSave.Gems += t.amount; GameAnalytics.EarnGems(t.amount, "season_pass"); break;
+                case SeasonRewardType.Shards: if (c.shardConfig != null) shards = CarShards.Add(c.shardConfig, t.amount); break;
+                case SeasonRewardType.Paint: CarPaint.Unlock(t.amount); break;
+            }
+            return shards;
         }
     }
 }

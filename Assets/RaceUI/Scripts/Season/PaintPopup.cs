@@ -40,6 +40,7 @@ namespace RaceUI
 
         public void Open()
         {
+            GameAnalytics.FeatureOpen("paint");
             Listen();
             Refresh(null);
             root.SetActive(true);
@@ -70,8 +71,11 @@ namespace RaceUI
         {
             if (paint >= 0 && !CarPaint.IsUnlocked(paint))
             {
-                int tier = TierOf(paint);
-                Refresh(paints.At(paint).name + " unlocks at season tier " + (tier >= 0 ? (tier + 1).ToString() : "?") + ".");
+                int tier = TierOf(paint, season != null ? season.tiers : null);
+                int premiumTier = TierOf(paint, season != null ? season.premiumTiers : null);
+                string where = tier >= 0 ? "season tier " + (tier + 1)
+                             : premiumTier >= 0 ? "premium pass tier " + (premiumTier + 1) : "season tier ?";
+                Refresh(paints.At(paint).name + " unlocks at " + where + ".");
                 return;
             }
             int car = cars != null ? cars.Index : 0;
@@ -80,11 +84,11 @@ namespace RaceUI
             Refresh(paint < 0 ? "Original colours." : paints.At(paint).name + " applied.");
         }
 
-        private int TierOf(int paint)
+        private static int TierOf(int paint, SeasonConfig.Tier[] list)
         {
-            if (season == null) return -1;
-            for (int i = 0; i < season.tiers.Length; i++)
-                if (season.tiers[i].type == SeasonRewardType.Paint && season.tiers[i].amount == paint) return i;
+            if (list == null) return -1;
+            for (int i = 0; i < list.Length; i++)
+                if (list[i].type == SeasonRewardType.Paint && list[i].amount == paint) return i;
             return -1;
         }
     }

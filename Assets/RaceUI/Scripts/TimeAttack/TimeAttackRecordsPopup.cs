@@ -37,6 +37,7 @@ namespace RaceUI
 
         public void Open()
         {
+            GameAnalytics.FeatureOpen("time_attack_records");
             Listen();
             Refresh();
             root.SetActive(true);

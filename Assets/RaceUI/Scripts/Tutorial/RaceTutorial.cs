@@ -62,6 +62,7 @@ namespace RaceUI
         public static bool Running { get; private set; }
 
         private bool active, skipped, tapped;
+        private int step;
         private float normalTimeScale = 1f, normalFixedDelta = 0.02f, lastHint;
         private readonly List<Vector3> lane = new List<Vector3>();
         private int nearest;
@@ -95,12 +96,15 @@ namespace RaceUI
 
         private void OnTapped() => tapped = true;
 
+        private void LogStep(string name) => GameAnalytics.TutorialStep("race", ++step, name);
+
         private void Skip()
         {
             skipped = true;
             overlay.Hide();
             RestoreTime();
             Tutorial.Complete();
+            GameAnalytics.TutorialSkip("race", step);
             StopAllCoroutines();
         }
 
@@ -120,6 +124,7 @@ namespace RaceUI
             // welcome: everything frozen until the player taps
             Time.timeScale = 0f;
             tapped = false;
+            LogStep("welcome");
             overlay.Show(welcomeText, (RectTransform)null, true);
             while (!tapped) yield return null;
             overlay.Hide();
@@ -129,20 +134,20 @@ namespace RaceUI
             InputSystem input = links.InputSystem;
             while (!links.PauseMenu.raceIsStarted) yield return null;
 
-            yield return Hint(throttleText, throttle, () => input.MotorInput > 0.5f, 0.3f);
+            yield return Hint("throttle", throttleText, throttle, () => input.MotorInput > 0.5f, 0.3f);
             yield return WaitFor(() => CurveAhead(car) > curveAngle, car);
-            yield return Hint(steerText, steering, () => Mathf.Abs(input.SteerInput) > 0.4f, 0.25f);
+            yield return Hint("steer", steerText, steering, () => Mathf.Abs(input.SteerInput) > 0.4f, 0.25f);
             yield return WaitFor(() => CurveAhead(car) > sharpAngle && car.currentSpeed > minSpeed * 2f, car);
-            yield return Hint(brakeText, brake, () => input.MotorInput < -0.5f, 0.2f);
+            yield return Hint("brake", brakeText, brake, () => input.MotorInput < -0.5f, 0.2f);
             yield return WaitFor(() => StraightAhead(car), car);
             Nitro_Feature tank = car.GetComponent<Nitro_Feature>();
             if (tank != null && tank.enableNitro)
             {
                 tank.Amount = 100f; // full tank for the lesson
-                yield return Hint(nitroText, nitro, () => car.nitro_Mode, 0.15f);
+                yield return Hint("nitro", nitroText, nitro, () => car.nitro_Mode, 0.15f);
             }
             yield return WaitFor(() => CurveAhead(car) > curveAngle, car);
-            yield return Hint(handbrakeText, handbrake, () => input.HandBrakeHeld, 0.2f);
+            yield return Hint("handbrake", handbrakeText, handbrake, () => input.HandBrakeHeld, 0.2f);
         }
 
         private void SlowAi(Race_Manager race)
@@ -171,11 +176,12 @@ namespace RaceUI
         }
 
         /// Slow motion + highlight until done() holds for holdSeconds (real time), or the hint times out.
-        private IEnumerator Hint(string text, RectTransform target, Func<bool> done, float holdSeconds) =>
-            Hint(text, new[] { target }, done, holdSeconds);
+        private IEnumerator Hint(string name, string text, RectTransform target, Func<bool> done, float holdSeconds) =>
+            Hint(name, text, new[] { target }, done, holdSeconds);
 
-        private IEnumerator Hint(string text, RectTransform[] targets, Func<bool> done, float holdSeconds)
+        private IEnumerator Hint(string name, string text, RectTransform[] targets, Func<bool> done, float holdSeconds)
         {
+            LogStep(name);
             overlay.Show(text, targets, false);
             SetSlowMotion();
             float held = 0f, start = Time.unscaledTime;

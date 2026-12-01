@@ -18,13 +18,15 @@ namespace RaceUI
         [SerializeField] private GameObject readyFrame;
         [SerializeField] private Sprite coinSprite;
         [SerializeField] private Sprite shardSprite;
+        [SerializeField] private Sprite gemSprite;
         [SerializeField] private Color shardColor = RaceUITheme.ClassA;
         [SerializeField] private Color normalColor = new Color32(0xF2, 0xF5, 0xFA, 0xFF);
         [SerializeField] private Color lockedColor = new Color32(0xD9, 0xDF, 0xE8, 0xFF);
 
         public Button ClaimButton => claimButton;
 
-        public void Set(int tier, SeasonConfig.Tier reward, PaintConfig paints, bool reached, bool claimed)
+        /// unlocked: false on premium cards while the premium pass is not bought (shown locked even when reached).
+        public void Set(int tier, SeasonConfig.Tier reward, PaintConfig paints, bool reached, bool claimed, bool unlocked = true)
         {
             tierText.text = "TIER " + (tier + 1);
             bool paint = reward.type == SeasonRewardType.Paint;
@@ -39,17 +41,18 @@ namespace RaceUI
             }
             else
             {
-                bool coins = reward.type == SeasonRewardType.Coins;
-                icon.sprite = coins ? coinSprite : shardSprite;
-                icon.color = coins ? Color.white : shardColor;
-                amountText.text = (coins ? "" : "+") + reward.amount.ToString("N0");
-                nameText.text = coins ? "COINS" : "RARE SHARDS";
+                bool coins = reward.type == SeasonRewardType.Coins, gems = reward.type == SeasonRewardType.Gems;
+                icon.sprite = coins ? coinSprite : gems ? gemSprite : shardSprite;
+                icon.color = coins || gems ? Color.white : shardColor;
+                amountText.text = (coins || gems ? "" : "+") + reward.amount.ToString("N0");
+                nameText.text = coins ? "COINS" : gems ? "GEMS" : "RARE SHARDS";
             }
-            lockMark.SetActive(!reached);
-            claimButton.gameObject.SetActive(reached && !claimed);
+            bool open = reached && unlocked;
+            lockMark.SetActive(!open && !claimed);
+            claimButton.gameObject.SetActive(open && !claimed);
             doneMark.SetActive(claimed);
-            readyFrame.SetActive(reached && !claimed);
-            background.color = reached ? normalColor : lockedColor;
+            readyFrame.SetActive(open && !claimed);
+            background.color = open ? normalColor : lockedColor;
         }
     }
 }

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "294700110589",
+    "project_id": "offroad-rush",
+    "storage_bucket": "offroad-rush.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:294700110589:android:2af05a410cda5cef92a494",
+        "android_client_info": {
+          "package_name": "com.c2t.offroadrush"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDLthBPu0_Wc8ZrHXwpo7pTAE6i914oO7o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

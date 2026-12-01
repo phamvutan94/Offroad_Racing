@@ -86,7 +86,7 @@ namespace RaceUI
             int price = prices[selected];
             dialog.Show("UNLOCK " + titles[selected], "Unlock this track for " + price.ToString("N0") + " coins?", "UNLOCK", () =>
             {
-                if (GameSave.TrySpend(price)) { GameSave.SetLevelUnlocked(selected); Refresh(); }
+                if (GameSave.TrySpend(price)) { GameSave.SetLevelUnlocked(selected); Refresh(); GameAnalytics.TrackUnlock(selected + 1, price); }
                 else dialog.ShowInfo("NOT ENOUGH COINS", "You need " + (price - GameSave.Coins).ToString("N0") + " more coins. Win races to earn more.");
             });
         }

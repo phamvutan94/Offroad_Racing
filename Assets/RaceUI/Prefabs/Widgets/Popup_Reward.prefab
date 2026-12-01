@@ -271,11 +271,14 @@ MonoBehaviour:
   message: {fileID: 7847505225420050732}
   amountGroup: {fileID: 671509439665803538}
   amount: {fileID: 652696701461364612}
+  amountIcon: {fileID: 3696904775514641593}
   primaryButton: {fileID: 168815019323662408}
   primaryLabel: {fileID: 6580497830631196228}
   secondaryButton: {fileID: 3649718051329893157}
   secondaryLabel: {fileID: 695823489411221727}
   coinSprite: {fileID: 21300000, guid: d255e08da6b3baf43b57dbbc45910a3b, type: 3}
+  gemSprite: {fileID: 21300000, guid: ca0f6b3eafebd8e41a39644a352d0ddc, type: 3}
+  gemColor: {r: 0.54509807, g: 0.36078432, b: 0.9647059, a: 1}
   successColor: {r: 0.12156863, g: 0.81960785, b: 0.3529412, a: 1}
   warningColor: {r: 1, g: 0.1764706, b: 0.43529412, a: 1}
   rewardColor: {r: 1, g: 0.78431374, b: 0.22745098, a: 1}

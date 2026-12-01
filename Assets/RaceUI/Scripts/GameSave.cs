@@ -29,6 +29,23 @@ namespace RaceUI
             return true;
         }
 
+        // ---- gems (premium currency, bought in the shop) ----
+        public const string GemsKey = "Gems";
+        public static event Action<int> GemsChanged;
+
+        public static int Gems
+        {
+            get => PlayerPrefs.GetInt(GemsKey, 0);
+            set { PlayerPrefs.SetInt(GemsKey, Mathf.Max(0, value)); PlayerPrefs.Save(); GemsChanged?.Invoke(Gems); }
+        }
+
+        public static bool TrySpendGems(int amount)
+        {
+            if (amount > Gems) return false;
+            Gems -= amount;
+            return true;
+        }
+
         // Coins won somewhere else (race result) that the garage announces with the "coins received" popup.
         public static int PendingReward => PlayerPrefs.GetInt("PendingReward", 0);
         public static string PendingRewardSource => PlayerPrefs.GetString("PendingRewardSource", "");

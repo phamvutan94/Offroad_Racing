@@ -20,7 +20,11 @@ namespace RaceUI
             Switch(startScreen, false, false);
         }
 
-        public void Show(UIScreen screen) => Switch(screen, true, true);
+        public void Show(UIScreen screen)
+        {
+            Switch(screen, true, true);
+            if (screen != null) GameAnalytics.FeatureOpen(screen.name.Replace("Screen_", ""));
+        }
 
         public void Back() => Switch(history.Count > 0 ? history.Pop() : startScreen, false, true);
 

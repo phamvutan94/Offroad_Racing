@@ -75,6 +75,7 @@ namespace RaceUI
 
         public void Open()
         {
+            GameAnalytics.FeatureOpen("free_pack");
             Listen();
             StopAllCoroutines();
             opened = busy = false;

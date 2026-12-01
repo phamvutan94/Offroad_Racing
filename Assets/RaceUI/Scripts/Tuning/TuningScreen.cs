@@ -97,6 +97,7 @@ namespace RaceUI
                     var result = CarTuning.TryUpgrade(config, car, partIndex, out int cost);
                     if (result == CarTuning.UpgradeResult.NotEnoughCoins) { popup.ShowNotEnoughCoins(cost - GameSave.Coins); return; }
                     if (result != CarTuning.UpgradeResult.Upgraded) return;
+                    GameAnalytics.CarUpgrade(car, part.id.ToString(), level + 1, cost);
                     var after = config.Stats(car, CarTuning.Levels(config, car));
                     Refresh();
                     popup.ShowUpgradeSuccess(TierSprite(part, level + 1), "UPGRADE COMPLETE",

@@ -62,6 +62,7 @@ namespace RaceUI
 
         public void Open()
         {
+            GameAnalytics.FeatureOpen("daily_rewards");
             Listen();
             Refresh();
             root.SetActive(true);
