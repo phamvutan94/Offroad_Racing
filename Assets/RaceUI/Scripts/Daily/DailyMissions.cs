@@ -79,6 +79,7 @@ namespace RaceUI
         /// Adds progress to today's missions of this type (called from the race and the garage).
         public static void Report(MissionType type, int amount = 1)
         {
+            if (amount > 0) PlayerStats.FromMission(type, amount); // lifetime counters for the achievements
             if (!IsToday || amount <= 0) return;
             bool changed = false;
             for (int i = 0; i < Count; i++)
@@ -98,6 +99,7 @@ namespace RaceUI
             int coins = Reward(slot);
             GameSave.Coins += coins;
             PlayerPrefs.SetInt(K(slot, "Claimed"), 1);
+            PlayerStats.Add(PlayerStats.Counter.MissionsDone);
             PlayerPrefs.Save();
             Changed?.Invoke();
             return coins;

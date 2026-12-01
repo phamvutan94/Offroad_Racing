@@ -1,0 +1,143 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 134e4bbe6ec25fe48b79ed9242b9b5b9, type: 3}
+  m_Name: AchievementConfig
+  m_EditorClassIdentifier: 
+  achievements:
+  - id: first_race
+    title: FIRST LAP
+    description: Finish {0} race
+    stat: 0
+    target: 1
+    reward: 200
+    icon: {fileID: 21300000, guid: bb479e7f19e5b984a8a0a1676ec654a6, type: 3}
+  - id: first_win
+    title: FIRST VICTORY
+    description: Win {0} race
+    stat: 1
+    target: 1
+    reward: 500
+    icon: {fileID: 21300000, guid: 66a898e1bc17a264ea97263d3f31ba3c, type: 3}
+  - id: races_25
+    title: ROAD WARRIOR
+    description: Finish {0} races
+    stat: 0
+    target: 25
+    reward: 1500
+    icon: {fileID: 21300000, guid: bb479e7f19e5b984a8a0a1676ec654a6, type: 3}
+  - id: wins_10
+    title: CHAMPION
+    description: Win {0} races
+    stat: 1
+    target: 10
+    reward: 2500
+    icon: {fileID: 21300000, guid: 66a898e1bc17a264ea97263d3f31ba3c, type: 3}
+  - id: podiums_25
+    title: PODIUM REGULAR
+    description: Finish in the top 3 {0} times
+    stat: 2
+    target: 25
+    reward: 2000
+    icon: {fileID: 21300000, guid: eebed4c89121cc0479ea9ac013aa7385, type: 3}
+  - id: stars_10
+    title: STAR COLLECTOR
+    description: Earn {0} track stars
+    stat: 3
+    target: 10
+    reward: 1500
+    icon: {fileID: 21300000, guid: a020819e7eedd244c8efe23c9910883b, type: 3}
+  - id: stars_30
+    title: STAR HUNTER
+    description: Earn {0} track stars
+    stat: 3
+    target: 30
+    reward: 4000
+    icon: {fileID: 21300000, guid: a020819e7eedd244c8efe23c9910883b, type: 3}
+  - id: stars_51
+    title: PERFECTIONIST
+    description: Earn all {0} track stars
+    stat: 3
+    target: 51
+    reward: 10000
+    icon: {fileID: 21300000, guid: a020819e7eedd244c8efe23c9910883b, type: 3}
+  - id: nitro_100
+    title: NITRO JUNKIE
+    description: Use nitro {0} times
+    stat: 4
+    target: 100
+    reward: 1000
+    icon: {fileID: 21300000, guid: 1e74f5218155b8147b4070142ad4be77, type: 3}
+  - id: upgrades_10
+    title: MECHANIC
+    description: Buy {0} car upgrades
+    stat: 5
+    target: 10
+    reward: 1500
+    icon: {fileID: 21300000, guid: 596bd228571ccc242baaebd2a7ddfcc3, type: 3}
+  - id: cars_5
+    title: COLLECTOR
+    description: Own {0} cars
+    stat: 6
+    target: 5
+    reward: 2500
+    icon: {fileID: 21300000, guid: b04185e07db1e8646b9d7102e62be933, type: 3}
+  - id: cars_15
+    title: FULL GARAGE
+    description: Own all {0} cars
+    stat: 6
+    target: 15
+    reward: 10000
+    icon: {fileID: 21300000, guid: b04185e07db1e8646b9d7102e62be933, type: 3}
+  - id: tracks_10
+    title: EXPLORER
+    description: Unlock {0} tracks
+    stat: 7
+    target: 10
+    reward: 2000
+    icon: {fileID: 21300000, guid: 6d767fa2877bdb445afb130a1e485539, type: 3}
+  - id: daily_7
+    title: LOYAL DRIVER
+    description: Claim the daily reward {0} times
+    stat: 8
+    target: 7
+    reward: 1500
+    icon: {fileID: 21300000, guid: 59d0bc9ba86643c46a183a15a671dafd, type: 3}
+  - id: missions_20
+    title: TASK MASTER
+    description: Complete {0} daily missions
+    stat: 9
+    target: 20
+    reward: 2000
+    icon: {fileID: 21300000, guid: 5347ab74c3e5a9a4188b0c4352c2083c, type: 3}
+  - id: coins_50k
+    title: MONEY MAKER
+    description: Earn {0} coins in races
+    stat: 10
+    target: 50000
+    reward: 2000
+    icon: {fileID: 21300000, guid: d255e08da6b3baf43b57dbbc45910a3b, type: 3}
+  - id: races_100
+    title: VETERAN
+    description: Finish {0} races
+    stat: 0
+    target: 100
+    reward: 5000
+    icon: {fileID: 21300000, guid: bb479e7f19e5b984a8a0a1676ec654a6, type: 3}
+  - id: wins_50
+    title: LEGEND
+    description: Win {0} races
+    stat: 1
+    target: 50
+    reward: 8000
+    icon: {fileID: 21300000, guid: 66a898e1bc17a264ea97263d3f31ba3c, type: 3}
+  carCount: 15
+  trackCount: 17

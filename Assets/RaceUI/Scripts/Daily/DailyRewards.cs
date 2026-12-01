@@ -48,6 +48,7 @@ namespace RaceUI
             GameSave.Coins += coins;
             PlayerPrefs.SetInt(LastKey, DailyClock.Today);
             PlayerPrefs.SetInt(StreakKey, day + 1);
+            PlayerStats.Add(PlayerStats.Counter.DailyClaims);
             PlayerPrefs.Save();
             Changed?.Invoke();
             return coins;
