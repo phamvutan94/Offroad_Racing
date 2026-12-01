@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Demo cửa hàng & Gem — OFFROAD RUSH</title>
+<style>
+  :root { --navy:#1B2236; --navy2:#141a2b; --pink:#FF2D6F; --cyan:#1FB6E8; --green:#22C35E; --gold:#F7C232; --violet:#8B5CF6; --card:#E9EDF5; --muted:#8a94b0; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#0e1220; color:#e8ecf5; font-family:"Segoe UI", Arial, sans-serif; }
+  header { padding:14px 24px; display:flex; align-items:baseline; gap:16px; border-bottom:1px solid #263050; }
+  header h1 { margin:0; font-size:20px; font-style:italic; }
+  header span { color:var(--muted); font-size:13px; }
+  .wrap { display:grid; grid-template-columns: 280px 1fr; gap:20px; padding:20px 24px; }
+  .steps { list-style:none; margin:0; padding:0; }
+  .steps .grp { margin:14px 0 6px; color:var(--cyan); font-size:12px; font-weight:700; letter-spacing:1px; text-transform:uppercase; }
+  .steps li.s { padding:7px 10px; border-radius:8px; cursor:pointer; font-size:14px; color:#b9c2da; display:flex; gap:8px; }
+  .steps li.s b { color:#6c7799; min-width:20px; }
+  .steps li.s:hover { background:#1a2138; }
+  .steps li.s.on { background:var(--pink); color:#fff; } .steps li.s.on b { color:#fff; }
+  .main { min-width:0; }
+  .stageBox { position:relative; width:100%; aspect-ratio:1200/542; border-radius:12px; overflow:hidden; background:#000; box-shadow:0 10px 40px #0008; }
+  .stage { position:absolute; left:0; top:0; width:1200px; height:542px; transform-origin:0 0; font-family:"Segoe UI", Arial, sans-serif; }
+  .abs { position:absolute; }
+  .shot { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .dimbg { position:absolute; inset:0; background:rgba(6,9,20,.78); }
+  .screenbg { position:absolute; inset:0; background:linear-gradient(160deg,#1d2640 0%,#10162a 60%,#0b1020 100%); }
+  .screenbg::after { content:""; position:absolute; inset:0; background:repeating-linear-gradient(115deg, rgba(255,255,255,.025) 0 14px, transparent 14px 28px); }
+  i.b { font-style:italic; font-weight:800; }
+  .chip { position:absolute; height:40px; display:flex; align-items:center; padding:0 18px; font-weight:800; font-style:italic; font-size:19px; color:#fff; clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%); }
+  .pill { position:absolute; height:40px; border-radius:22px; background:#11182b; border:3px solid var(--gold); display:flex; align-items:center; gap:8px; padding:0 14px 0 4px; font-weight:800; font-style:italic; font-size:19px; color:#fff; }
+  .pill img { width:32px; height:32px; }
+  .pill.gem { border-color:var(--violet); }
+  .pill .plus { width:22px; height:22px; border-radius:50%; background:var(--green); color:#fff; font-size:18px; line-height:22px; text-align:center; font-style:normal; margin-left:2px; }
+  .tabs { position:absolute; left:28px; right:28px; top:76px; height:44px; display:flex; gap:8px; }
+  .tab { flex:1; background:#16203a; border-radius:8px; display:flex; align-items:center; justify-content:center; gap:8px; font-weight:800; font-style:italic; font-size:16px; color:var(--muted); position:relative; }
+  .tab img { width:22px; height:22px; }
+  .tab.on { background:var(--pink); color:#fff; }
+  .tab .dot { position:absolute; top:-5px; right:-4px; width:14px; height:14px; border-radius:50%; background:var(--pink); border:2px solid #0e1220; }
+  .content { position:absolute; left:28px; right:28px; top:134px; bottom:22px; display:flex; gap:14px; }
+  .card { position:relative; flex:1; background:var(--card); border-radius:12px; display:flex; flex-direction:column; align-items:center; padding:14px 10px 12px; color:var(--navy); overflow:hidden; }
+  .card .art { width:150px; height:150px; object-fit:contain; margin-top:8px; }
+  .card .amt { font-weight:900; font-style:italic; font-size:30px; margin-top:4px; display:flex; align-items:center; gap:6px; }
+  .card .amt img { width:30px; height:30px; }
+  .card .sub { font-size:13px; font-weight:700; color:var(--pink); height:18px; }
+  .card .name { font-weight:900; font-style:italic; font-size:20px; text-align:center; }
+  .price { margin-top:auto; width:100%; height:48px; border-radius:8px; display:flex; align-items:center; justify-content:center; gap:6px; font-weight:900; font-style:italic; font-size:21px; color:#fff; box-shadow:0 5px 0 rgba(0,0,0,.25); cursor:pointer; }
+  .price img { width:26px; height:26px; }
+  .price.money { background:var(--green); }
+  .price.gem { background:var(--violet); }
+  .price.free { background:var(--cyan); }
+  .price.owned { background:#9aa4bb; box-shadow:none; }
+  .ribbon { position:absolute; top:12px; right:-34px; transform:rotate(35deg); width:140px; text-align:center; font-size:12px; font-weight:900; padding:4px 0; color:#fff; }
+  .ribbon.pink { background:var(--pink); } .ribbon.gold { background:#e8a800; } .ribbon.cyan { background:var(--cyan); }
+  .bonus { position:absolute; top:10px; left:10px; background:var(--navy); color:#fff; border-radius:6px; padding:3px 8px; font-size:13px; font-weight:900; font-style:italic; }
+  .big { flex:2.2; background:linear-gradient(135deg,#ff2d6f 0%,#a01a8c 55%,#3b1f7a 100%); color:#fff; align-items:flex-start; padding:20px 24px; }
+  .big h2 { margin:0; font-size:34px; font-style:italic; font-weight:900; }
+  .big .tagline { font-size:15px; font-weight:700; opacity:.9; }
+  .big .items { display:flex; gap:14px; margin-top:16px; }
+  .big .item { background:rgba(255,255,255,.14); border-radius:10px; padding:8px 12px; display:flex; align-items:center; gap:8px; font-weight:900; font-style:italic; font-size:20px; }
+  .big .item img { width:34px; height:34px; }
+  .big .art2 { position:absolute; right:18px; top:40px; width:190px; height:190px; object-fit:contain; filter:drop-shadow(0 8px 14px #0007); }
+  .big .price { width:240px; }
+  .big .timer { position:absolute; right:22px; top:16px; font-size:14px; font-weight:800; background:rgba(0,0,0,.25); padding:3px 10px; border-radius:12px; }
+  .car .art { width:100%; height:120px; object-fit:cover; border-radius:8px; margin-top:6px; }
+  .cls { position:absolute; top:12px; left:12px; width:30px; height:30px; border-radius:50%; background:var(--violet); color:#fff; font-weight:900; display:grid; place-items:center; }
+  .stat { font-size:12px; font-weight:700; color:#5a6480; margin:4px 0 8px; }
+  .dialog { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:520px; background:#F1F4FA; border-radius:10px; overflow:hidden; color:var(--navy); text-align:center; box-shadow:0 20px 60px #000c; }
+  .dialog .bar { height:6px; background:var(--pink); }
+  .dialog h3 { margin:22px 0 6px; font-size:28px; font-style:italic; font-weight:900; }
+  .dialog p { margin:0 30px; color:#5a6480; font-size:16px; }
+  .dialog .row { display:flex; gap:14px; padding:22px 26px 24px; }
+  .dialog .row .price { flex:1; }
+  .dialog .cancel { background:var(--navy); }
+  .dialog .icon { width:110px; height:110px; margin-top:16px; object-fit:contain; }
+  .dialog .amtbox { display:inline-flex; align-items:center; gap:8px; background:var(--navy); color:#ffcf33; font-weight:900; font-style:italic; font-size:26px; padding:6px 20px; border-radius:22px; margin-top:12px; }
+  .dialog .amtbox img { width:28px; height:28px; }
+  .storebar { position:absolute; left:0; right:0; bottom:0; height:200px; background:#fff; color:#202124; border-radius:16px 16px 0 0; padding:18px 26px; font-family:Roboto, Arial, sans-serif; box-shadow:0 -10px 40px #0009; }
+  .storebar .t { font-size:13px; color:#5f6368; } .storebar .n { font-size:20px; font-weight:600; margin-top:2px; }
+  .storebar .p { position:absolute; right:26px; top:30px; font-size:20px; font-weight:600; }
+  .storebar .btn { position:absolute; right:26px; bottom:22px; background:#01875f; color:#fff; padding:12px 34px; border-radius:6px; font-weight:600; }
+  .storebar .test { position:absolute; left:26px; bottom:26px; font-size:13px; color:#b3261e; font-weight:600; }
+  .season { position:absolute; inset:0; }
+  .tier { position:absolute; width:120px; border-radius:8px; text-align:center; color:var(--navy); }
+  .tier.free { background:#DCE1EC; height:160px; }
+  .tier img.w, .card:not(.big) img.w { filter:brightness(.22); }
+  .tier.prem { background:linear-gradient(180deg,#fff6d8,#f5d77a); height:160px; border:3px solid #e8a800; }
+  .tier .h { font-weight:900; font-style:italic; font-size:15px; margin-top:8px; }
+  .tier img { width:44px; height:44px; margin-top:8px; }
+  .tier .v { font-weight:900; font-size:20px; } .tier .k { font-size:11px; font-weight:800; color:var(--pink); }
+  .tier .lock { position:absolute; left:10px; right:10px; bottom:8px; height:24px; border-radius:5px; background:#9aa4bb; color:#fff; font-size:13px; line-height:24px; }
+  .tier.prem .lock { background:#b98a00; }
+  .rowlabel { position:absolute; left:34px; width:110px; height:160px; border-radius:8px; display:flex; flex-direction:column; align-items:center; justify-content:center; font-weight:900; font-style:italic; color:#fff; font-size:16px; text-align:center; }
+  .rowlabel img { width:46px; height:46px; }
+  .hl { position:absolute; border:3px solid var(--cyan); border-radius:12px; box-shadow:0 0 0 4px rgba(31,182,232,.25), 0 0 24px rgba(31,182,232,.6); pointer-events:none; animation:pulse 1.2s ease-in-out infinite; }
+  @keyframes pulse { 50% { box-shadow:0 0 0 8px rgba(31,182,232,.12), 0 0 30px rgba(31,182,232,.8); } }
+  .nav { display:flex; align-items:center; gap:12px; margin-top:14px; }
+  .nav button { background:var(--navy); color:#fff; border:1px solid #39446a; padding:9px 18px; border-radius:8px; font-weight:700; cursor:pointer; font-size:14px; }
+  .nav button.pri { background:var(--pink); border-color:var(--pink); }
+  .nav .cnt { color:var(--muted); font-size:13px; }
+  .note { margin-top:14px; background:#151b2e; border-left:4px solid var(--cyan); padding:12px 16px; border-radius:8px; font-size:14px; line-height:1.6; color:#c6cee3; }
+  .note b { color:#fff; }
+  h2.sec { font-size:16px; margin:26px 0 10px; }
+  table { border-collapse:collapse; width:100%; font-size:13.5px; }
+  td, th { border-bottom:1px solid #263050; padding:8px 10px; text-align:left; vertical-align:middle; }
+  th { color:var(--muted); font-weight:600; }
+  td img.t { width:56px; height:56px; object-fit:contain; background:repeating-conic-gradient(#2a3150 0 25%, #1f2540 0 50%) 0 0/12px 12px; border-radius:6px; }
+</style>
+</head>
+<body>
+<header><h1>OFFROAD RUSH — Demo cửa hàng, Gem và vé season pass Premium</h1><span>Bấm ◀ ▶ hoặc phím mũi tên để chuyển màn · bấm các nút giá trong demo cũng được</span></header>
+<div class="wrap">
+  <ul class="steps" id="steps"></ul>
+  <div class="main">
+    <div class="stageBox" id="box"><div class="stage" id="stage"></div></div>
+    <div class="nav">
+      <button id="prev">◀ Trước</button><button id="next" class="pri">Tiếp ▶</button><span class="cnt" id="cnt"></span>
+    </div>
+    <div class="note" id="note"></div>
+
+    <h2 class="sec">Kinh tế Gem (đề xuất)</h2>
+    <div class="note">
+      <b>Tiền thật chỉ dùng để mua Gem</b> (và gói khởi đầu một lần). Mọi thứ khác trong cửa hàng đều trả bằng Gem: gói xu, xe hiếm, vé Premium. Đổi giá chỉ cần sửa một file cấu hình (<code>ShopConfig</code>).<br>
+      <b>Gem miễn phí:</b> quà Gem mỗi ngày trong cửa hàng (10 Gem), vé Premium hoàn lại 600 Gem trong mùa, và thành tích lớn có thể thưởng Gem.<br>
+      <b>Thanh toán:</b> làm trước một lớp mua hàng giả (Editor và bản test hiện hộp "TEST PURCHASE"). Lớp này có sẵn chỗ để cắm Unity IAP thật sau, khi bạn tạo sản phẩm trên Google Play / App Store.<br>
+      <b>Lưu dữ liệu:</b> Gem lưu trong PlayerPrefs <code>Gems</code>, cùng kiểu với xu hiện tại.
+    </div>
+
+    <h2 class="sec">Ảnh mới (Codex / ChatGPT tạo)</h2>
+    <table id="arts"></table>
+  </div>
+</div>
+
+<script>
+const A = "../Assets/RaceUI/Art/";
+const IMG = {
+  garage:"shop_garage.jpg", season:"shop_season.jpg",
+  coin:"../Assets/RaceUI/Art/Icons/icon_coin.png", gem:"../Assets/RaceUI/Art/Shop/icon_gem.png", crown:"../Assets/RaceUI/Art/Shop/icon_crown.png",
+  g1:"../Assets/RaceUI/Art/Shop/gems_pack_1.png", g2:"../Assets/RaceUI/Art/Shop/gems_pack_2.png", g3:"../Assets/RaceUI/Art/Shop/gems_pack_3.png", g4:"../Assets/RaceUI/Art/Shop/gems_pack_4.png", g5:"../Assets/RaceUI/Art/Shop/gems_pack_5.png",
+  c1:"../Assets/RaceUI/Art/Shop/coins_pack_1.png", c2:"../Assets/RaceUI/Art/Shop/coins_pack_2.png", c3:"../Assets/RaceUI/Art/Shop/coins_pack_3.png", starter:"../Assets/RaceUI/Art/Shop/starter_pack.png",
+  store:"../Assets/RaceUI/Art/Icons/icon_store.png", star:"../Assets/RaceUI/Art/Icons/icon_star.png", car:"../Assets/RaceUI/Art/Icons/icon_car.png", gift:"../Assets/RaceUI/Art/Icons/icon_gift.png", puzzle:"../Assets/RaceUI/Art/Icons/icon_puzzle.png", paint:"../Assets/RaceUI/Art/Icons/icon_paint.png", lock:"../Assets/RaceUI/Art/Icons/icon_lock.png",
+  car6:"../Assets/RaceUI/Art/Cars/car6_title.png", car8:"../Assets/RaceUI/Art/Cars/car8_title.png", car9:"../Assets/RaceUI/Art/Cars/car9_title.png", car10:"../Assets/RaceUI/Art/Cars/car10_title.png", car15:"../Assets/RaceUI/Art/Cars/car15_title.png",
+};
+const WHITE = ['puzzle','paint','star','car','store','gift','lock'];
+const im = (k, cls) => `<img class="${cls||''} ${WHITE.includes(k)?'w':''}" src="${IMG[k]}" alt="">`;
+const gemI = () => im('gem'); const coinI = () => im('coin');
+
+function topbar(title, gems=1250, coins='123,950') {
+  return `<div class="screenbg"></div>
+  <div class="chip" style="left:28px;top:22px;background:#1b2440;width:120px">← BACK</div>
+  <div class="chip" style="left:158px;top:22px;background:var(--pink);width:200px">${title}</div>
+  <div class="pill gem" style="right:200px;top:22px">${gemI()}${gems.toLocaleString('en-US')}<span class="plus">+</span></div>
+  <div class="pill" style="right:28px;top:22px">${coinI()}${coins}</div>`;
+}
+function tabs(on) {
+  const t = [['FEATURED','star',true],['GEMS','gem'],['COINS','coin'],['CARS','car'],['SEASON PASS','crown']];
+  return `<div class="tabs">${t.map(([n,i,dot],k)=>`<div class="tab ${k===on?'on':''}">${im(i)}${n}${dot&&k!==on?'<span class="dot"></span>':''}</div>`).join('')}</div>`;
+}
+function gemCard(art, amt, bonus, price, ribbon) {
+  return `<div class="card">${bonus?`<div class="bonus">${bonus}</div>`:''}${ribbon||''}${im(art,'art')}
+    <div class="amt">${gemI()}${amt}</div><div class="sub">GEMS</div>
+    <div class="price money">${price}</div></div>`;
+}
+function coinCard(art, amt, bonus, gems, ribbon) {
+  return `<div class="card">${bonus?`<div class="bonus">${bonus}</div>`:''}${ribbon||''}${im(art,'art')}
+    <div class="amt">${coinI()}${amt}</div><div class="sub">COINS</div>
+    <div class="price gem">${gemI()}${gems}</div></div>`;
+}
+function carCard(art, name, gems, shards, owned) {
+  return `<div class="card car"><div class="cls">A</div>${im(art,'art')}
+    <div class="name">${name}</div><div class="stat">RARE · ${shards}</div>
+    ${owned?'<div class="price owned">OWNED</div>':`<div class="price gem">${gemI()}${gems}</div>`}</div>`;
+}
+
+const V = {
+  garage: () => `${im('garage','shot')}
+    <div class="abs" style="left:768px;top:20px;width:256px;height:46px;background:#0e1424"></div>
+    <div class="chip" style="left:770px;top:22px;background:#1b2440;width:52px;padding:0 0 0 14px">⚙</div>
+    <div class="chip" style="left:826px;top:22px;background:var(--pink);width:96px">🛒 SHOP</div>
+    <div class="pill gem" style="left:926px;top:22px;padding-right:10px">${gemI()}1,250</div>
+    <div class="hl" style="left:822px;top:16px;width:205px;height:52px"></div>`,
+  featured: () => `${topbar('SHOP')}${tabs(0)}<div class="content">
+    <div class="card big"><div class="timer">ONE-TIME OFFER</div>
+      <h2>STARTER PACK</h2><div class="tagline">Everything you need for your first A-class car</div>
+      <div class="items"><div class="item">${gemI()}500</div><div class="item">${coinI()}50,000</div><div class="item">${im('puzzle')}+5</div></div>
+      ${im('starter','art2')}
+      <div style="margin-top:auto;display:flex;align-items:center;gap:14px"><div class="price money">$1.99</div><span style="font-weight:900;font-style:italic;font-size:22px">x5 VALUE</span></div></div>
+    <div class="card"><div class="ribbon cyan">FREE</div>${im('g1','art')}<div class="name">DAILY GIFT</div><div class="stat">Come back every day</div>
+      <div class="amt">${gemI()}10</div><div class="price free">CLAIM</div></div>
+    <div class="card" style="background:linear-gradient(180deg,#fff6d8,#f5d77a)">${im('crown','art')}<div class="name">PREMIUM PASS</div><div class="stat">Season 1 · 30 extra rewards</div>
+      <div class="price gem">${gemI()}950</div></div>
+  </div>`,
+  gems: () => `${topbar('SHOP')}${tabs(1)}<div class="content">
+    ${gemCard('g1','80','', '$0.99')}
+    ${gemCard('g2','500','+10%','$4.99')}
+    ${gemCard('g3','1,200','+20%','$9.99','<div class="ribbon pink">POPULAR</div>')}
+    ${gemCard('g4','2,600','+30%','$19.99')}
+    ${gemCard('g5','7,000','+40%','$49.99','<div class="ribbon gold">BEST VALUE</div>')}
+  </div>`,
+  coins: () => `${topbar('SHOP')}${tabs(2)}<div class="content">
+    ${coinCard('c1','10,000','',50)}
+    ${coinCard('c2','60,000','+20%',250,'<div class="ribbon pink">POPULAR</div>')}
+    ${coinCard('c3','150,000','+40%',550,'<div class="ribbon gold">BEST VALUE</div>')}
+  </div>`,
+  cars: () => `${topbar('SHOP')}${tabs(3)}<div class="content">
+    ${carCard('car6','STORM HOPPER',1100,'0 / 14 SHARDS')}
+    ${carCard('car8','GRAVEL FURY',1300,'0 / 20 SHARDS')}
+    ${carCard('car9','RAT RAIDER',900,'0 / 10 SHARDS')}
+    ${carCard('car10','SAFARI GT',1250,'4 / 20 SHARDS')}
+    ${carCard('car15','MOON FLARE',950,'0 / 12 SHARDS')}
+  </div>`,
+  pass: () => `${topbar('SHOP')}${tabs(4)}<div class="content">
+    <div class="card big" style="background:linear-gradient(135deg,#f5b400 0%,#d9781a 55%,#8c2f6e 100%)">
+      <h2>SEASON 1 PREMIUM PASS</h2><div class="tagline">Ends in 26d 08:35 · keeps everything you already reached</div>
+      <div class="items" style="flex-direction:column;gap:8px">
+        <div class="item">${im('crown')}A premium reward on all 30 tiers</div>
+        <div class="item">${gemI()}600 gems back during the season</div>
+        <div class="item">${im('paint')}4 exclusive chrome paints</div>
+      </div>
+      ${im('crown','art2')}
+      <div style="position:absolute;right:24px;bottom:20px;width:240px"><div class="price gem">${gemI()}950</div></div>
+    </div>
+  </div>`,
+  confirmGem: () => `${V.coins()}<div class="dimbg"></div><div class="dialog"><div class="bar"></div>
+    <h3>BUY 60,000 COINS</h3><p>Spend 250 gems for 60,000 coins?</p>
+    <div class="row"><div class="price cancel">✕ CANCEL</div><div class="price gem">${gemI()}250</div></div></div>`,
+  received: () => `${topbar('SHOP',1000,'183,950')}${tabs(2)}<div class="dimbg"></div><div class="dialog"><div class="bar" style="background:var(--green)"></div>
+    ${im('c2','icon')}<h3>COINS RECEIVED</h3><p>60,000 coins added to your wallet.</p>
+    <div class="amtbox">${coinI()}+60,000</div><div class="row"><div class="price money">✓ COLLECT</div></div></div>`,
+  notEnough: () => `${V.cars()}<div class="dimbg"></div><div class="dialog"><div class="bar"></div>
+    ${im('gem','icon')}<h3>NOT ENOUGH GEMS</h3><p>You need 50 more gems for GRAVEL FURY.</p>
+    <div class="row"><div class="price cancel">✕ CLOSE</div><div class="price gem">${gemI()}GET GEMS</div></div></div>`,
+  iap: () => `${V.gems()}<div class="dimbg"></div>
+    <div class="storebar"><div class="t">OFFROAD RUSH</div><div class="n">1,200 Gems</div><div class="p">$9.99</div>
+    <div class="test">TEST PURCHASE — no money is charged in the Editor / test builds</div><div class="btn">Buy</div></div>`,
+  season: () => {
+    const free = [['coin','300','COINS'],['coin','350','COINS'],['paint','PAINT','RACING RED'],['coin','450','COINS'],['puzzle','+2','RARE SHARDS'],['coin','550','COINS'],['paint','PAINT','ELECTRIC BLUE'],['coin','650','COINS']];
+    const prem = [['gem','50','GEMS'],['coin','1,000','COINS'],['puzzle','+3','RARE SHARDS'],['gem','50','GEMS'],['paint','CHROME','GOLD CHROME'],['coin','1,500','COINS'],['gem','75','GEMS'],['puzzle','+4','RARE SHARDS']];
+    const row = (list, y, cls) => list.map((t,i)=>`<div class="tier ${cls}" style="left:${156+i*130}px;top:${y}px"><div class="h">TIER ${i+1}</div>${im(t[0])}<div class="v">${t[1]}</div><div class="k">${t[2]}</div><div class="lock">🔒</div></div>`).join('');
+    return `${im('season','shot')}
+      <div class="abs" style="left:0;right:0;top:182px;bottom:0;background:rgba(10,14,28,.92)"></div>
+      <div class="abs" style="left:874px;top:105px;width:286px;height:52px;background:#F1F4FA"></div>
+      <div class="price" style="position:absolute;left:878px;top:106px;width:276px;height:50px;background:linear-gradient(90deg,#f5b400,#d9781a)">${im('crown')}UNLOCK PREMIUM</div>
+      <div class="hl" style="left:872px;top:100px;width:288px;height:62px"></div>
+      <div class="rowlabel" style="top:192px;background:#2d3a5e">FREE</div>
+      <div class="rowlabel" style="top:364px;background:linear-gradient(180deg,#f5b400,#d9781a)">${im('crown')}PREMIUM</div>
+      ${row(free,192,'free')}${row(prem,364,'prem')}`;
+  },
+};
+
+const S = [
+  { g:"Garage", t:"Nút SHOP và ô Gem", v:"garage", note:"Thanh trên cùng có thêm <b>ô Gem</b> (màu tím) cạnh ô xu. Bấm ô Gem hoặc nút <b>SHOP</b> đều mở cửa hàng. Nút cài đặt thu gọn thành biểu tượng ⚙ cho đủ chỗ." },
+  { g:"Cửa hàng", t:"Nổi bật", v:"featured", note:"Tab mặc định. <b>Starter Pack</b> chỉ mua được một lần ($1.99: 500 Gem, 50,000 xu, 5 mảnh xe hiếm). Thêm <b>quà Gem miễn phí mỗi ngày</b> và lối tắt tới vé Premium. Chấm đỏ báo có quà miễn phí chưa nhận." },
+  { g:"Cửa hàng", t:"Gói Gem (tiền thật)", v:"gems", note:"5 gói Gem từ $0.99 đến $49.99, gói lớn được thưởng thêm 10–40%. Đây là chỗ <b>duy nhất</b> dùng tiền thật (cùng với Starter Pack)." },
+  { g:"Cửa hàng", t:"Gói xu (trả bằng Gem)", v:"coins", note:"Đổi Gem lấy xu để nâng cấp xe và mua xe thường. Gói lớn có lợi hơn." },
+  { g:"Cửa hàng", t:"Xe hiếm", v:"cars", note:"5 xe hạng A trước đây chỉ mở được bằng mảnh xe nay <b>mua thẳng được bằng Gem</b>. Mảnh đang có vẫn giữ. Xe đã sở hữu hiện OWNED. Ảnh xe lấy từ ảnh tên xe có sẵn trong game." },
+  { g:"Cửa hàng", t:"Vé Premium", v:"pass", note:"Vé Premium của mùa hiện tại: 950 Gem. Mở thêm một hàng quà ở mọi tier, kể cả các tier đã đạt (nhận ngay)." },
+  { g:"Luồng mua", t:"Mua bằng Gem: xác nhận", v:"confirmGem", note:"Dùng lại hộp xác nhận có sẵn trong game, nút xác nhận có biểu tượng Gem." },
+  { g:"Luồng mua", t:"Nhận xu", v:"received", note:"Dùng lại popup <b>COINS RECEIVED</b> có sẵn. Ô Gem và ô xu ở trên cập nhật ngay." },
+  { g:"Luồng mua", t:"Không đủ Gem", v:"notEnough", note:"Nút <b>GET GEMS</b> chuyển thẳng sang tab Gem." },
+  { g:"Luồng mua", t:"Mua bằng tiền thật", v:"iap", note:"Mô phỏng bảng thanh toán của cửa hàng. Ở bước này làm <b>mua hàng giả</b> để chạy thử: hiện chữ TEST PURCHASE và không trừ tiền. Khi bạn có sản phẩm trên Google Play / App Store thì cắm Unity IAP vào cùng chỗ." },
+  { g:"Season pass", t:"Hàng quà Premium", v:"season", note:"Bảng season pass có thêm <b>hàng PREMIUM</b> (vàng) dưới hàng FREE hiện có, và nút <b>UNLOCK PREMIUM</b> thay chỗ CLAIM ALL. Khi chưa mua, quà Premium hiện khoá. Mua xong, CLAIM ALL nhận cả hai hàng." },
+];
+
+const ARTS = [
+  ['gem','icon_gem.png','128×128','Biểu tượng Gem: ô Gem, giá, nút mua'],
+  ['g1','gems_pack_1 … 5.png','256×256','5 gói Gem: nắm nhỏ → đống → túi → rương → két sắt'],
+  ['c1','coins_pack_1 … 3.png','256×256','3 gói xu: chồng → bao → rương'],
+  ['starter','starter_pack.png','256×256','Ảnh Starter Pack'],
+  ['crown','icon_crown.png','128×128','Huy hiệu vé Premium'],
+];
+
+const stage = document.getElementById('stage'), box = document.getElementById('box'), list = document.getElementById('steps');
+let cur = 0, lastG = null;
+S.forEach((s,i)=>{
+  if (s.g !== lastG) { const h=document.createElement('li'); h.className='grp'; h.textContent=s.g; list.appendChild(h); lastG=s.g; }
+  const li=document.createElement('li'); li.className='s'; li.dataset.i=i; li.innerHTML=`<b>${i+1}</b>${s.t}`; li.onclick=()=>go(i); list.appendChild(li);
+});
+document.getElementById('arts').innerHTML = '<tr><th>Ảnh</th><th>File</th><th>Cỡ</th><th>Dùng cho</th></tr>' +
+  ARTS.map(a=>`<tr><td><img class="t" src="${IMG[a[0]]}"></td><td><code>${a[1]}</code></td><td>${a[2]}</td><td>${a[3]}</td></tr>`).join('');
+function fit(){ stage.style.transform = `scale(${box.clientWidth/1200})`; }
+addEventListener('resize', fit);
+function go(i){
+  cur = Math.max(0, Math.min(S.length-1, i));
+  stage.innerHTML = V[S[cur].v]();
+  document.querySelectorAll('.steps li.s').forEach(li=>li.classList.toggle('on', +li.dataset.i===cur));
+  document.getElementById('cnt').textContent = `Màn ${cur+1} / ${S.length}`;
+  document.getElementById('note').innerHTML = `<b>${S[cur].t}.</b> ${S[cur].note}`;
+  // clickable prices inside the demo
+  stage.querySelectorAll('.price.gem').forEach(p=>p.onclick=()=>go(S.findIndex(s=>s.v==='confirmGem')));
+  stage.querySelectorAll('.price.money').forEach(p=>{ if (S[cur].v==='gems'||S[cur].v==='featured') p.onclick=()=>go(S.findIndex(s=>s.v==='iap')); });
+  fit();
+}
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{ if(e.key==='ArrowRight') go(cur+1); if(e.key==='ArrowLeft') go(cur-1); });
+go(0);
+</script>
+</body>
+</html>

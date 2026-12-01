@@ -13094,8 +13094,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: -16, y: -89}
-  m_SizeDelta: {x: 509.1478, y: 93.9316}
+  m_AnchoredPosition: {x: -16, y: -76}
+  m_SizeDelta: {x: 509.1478, y: 90}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!222 &7894092578237596400
 CanvasRenderer:
@@ -15335,7 +15335,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 0}
   m_AnchoredPosition: {x: 0, y: 36}
-  m_SizeDelta: {x: -96, y: 326.1651}
+  m_SizeDelta: {x: -96, y: 280}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!1 &5658739808620945151
 GameObject:
@@ -24550,7 +24550,7 @@ RectTransform:
   m_GameObject: {fileID: 8486600776237781636}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.65, y: 1.65, z: 1.65}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 7986364323065319523}
@@ -26427,7 +26427,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4004156042467452707, guid: 5cdc20d2a21d9694d955d8edaeb17af7, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 157.6632
+      value: 130
       objectReference: {fileID: 0}
     - target: {fileID: 4004156042467452707, guid: 5cdc20d2a21d9694d955d8edaeb17af7, type: 3}
       propertyPath: m_LocalPosition.x
@@ -26463,7 +26463,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4004156042467452707, guid: 5cdc20d2a21d9694d955d8edaeb17af7, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 56.83162
+      value: 52
       objectReference: {fileID: 0}
     - target: {fileID: 4004156042467452707, guid: 5cdc20d2a21d9694d955d8edaeb17af7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x

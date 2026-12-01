@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Demo hướng dẫn người mới — OFFROAD RUSH</title>
+<style>
+  :root { --navy:#1B2236; --pink:#FF2D6F; --cyan:#1FB6E8; --green:#22C35E; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#0e1220; color:#e8ecf5; font-family:"Segoe UI", Arial, sans-serif; }
+  header { padding:14px 24px; display:flex; align-items:baseline; gap:16px; border-bottom:1px solid #263050; }
+  header h1 { margin:0; font-size:20px; font-style:italic; letter-spacing:.5px; }
+  header span { color:#8a94b0; font-size:13px; }
+  .wrap { display:grid; grid-template-columns: 300px 1fr; gap:20px; padding:20px 24px; }
+  .steps { list-style:none; margin:0; padding:0; }
+  .steps .grp { margin:14px 0 6px; color:var(--cyan); font-size:12px; font-weight:700; letter-spacing:1px; text-transform:uppercase; }
+  .steps li.s { padding:7px 10px; border-radius:8px; cursor:pointer; font-size:14px; color:#b9c2da; display:flex; gap:8px; }
+  .steps li.s b { color:#6c7799; min-width:20px; }
+  .steps li.s:hover { background:#1a2138; }
+  .steps li.s.on { background:var(--pink); color:#fff; }
+  .steps li.s.on b { color:#fff; }
+  .main { min-width:0; }
+  .stage { position:relative; width:100%; aspect-ratio:1200/542; border-radius:12px; overflow:hidden; background:#000; box-shadow:0 10px 40px #0008; }
+  .stage > img.shot { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .dim { position:absolute; inset:0; background:rgba(5,8,18,.72); transition:opacity .25s; }
+  .hole { position:absolute; border-radius:14px; box-shadow:0 0 0 4000px rgba(5,8,18,.72); transition:all .35s cubic-bezier(.3,1.3,.5,1); }
+  .hole::after { content:""; position:absolute; inset:-6px; border-radius:18px; border:3px solid var(--cyan); animation:pulse 1.1s ease-out infinite; }
+  @keyframes pulse { 0%{opacity:1; transform:scale(1);} 100%{opacity:0; transform:scale(1.18);} }
+  .hand { position:absolute; width:9%; transition:all .35s; pointer-events:none; animation:tap 1s ease-in-out infinite; transform-origin:15% 15%; filter:drop-shadow(0 4px 6px #0008); }
+  @keyframes tap { 0%,100%{ transform:translate(0,0) scale(1);} 50%{ transform:translate(-6%,-6%) scale(.92);} }
+  .hand.fallback { font-size:48px; width:auto; }
+  .coach { position:absolute; display:flex; align-items:center; gap:0; transition:all .35s; max-width:56%; }
+  .coach img { width:120px; height:120px; object-fit:contain; flex:none; filter:drop-shadow(0 6px 10px #000a); }
+  .coach .ph { width:110px; height:110px; flex:none; border-radius:50%; background:var(--navy); border:3px dashed var(--cyan); display:grid; place-items:center; font-size:11px; text-align:center; color:var(--cyan); }
+  .bubble { position:relative; background:#fff; color:var(--navy); border-radius:14px; padding:12px 16px 12px 16px; font-weight:600; font-size:clamp(12px,1.35vw,17px); line-height:1.35; box-shadow:0 6px 0 #c9d0e2; margin-left:10px; }
+  .bubble::before { content:""; position:absolute; left:-12px; top:50%; margin-top:-10px; border:10px solid transparent; border-right:12px solid #fff; border-left:0; }
+  .bubble .who { display:block; color:var(--pink); font-size:.8em; font-style:italic; font-weight:800; letter-spacing:.5px; margin-bottom:2px; }
+  .bubble .tap { display:block; margin-top:6px; font-size:.75em; color:#7a849f; font-weight:500; }
+  .badge { position:absolute; top:3%; left:50%; transform:translateX(-50%); background:var(--cyan); color:#fff; padding:5px 14px; border-radius:20px; font-weight:800; font-style:italic; font-size:13px; letter-spacing:.5px; }
+  .skip { position:absolute; top:3%; right:2%; background:rgba(27,34,54,.9); border:1px solid #39446a; color:#fff; padding:6px 14px; border-radius:8px; font-size:13px; font-weight:700; }
+  .reward { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); background:var(--navy); border:3px solid var(--pink); border-radius:16px; padding:22px 40px; text-align:center; }
+  .reward .big { font-size:40px; font-weight:900; font-style:italic; color:#ffcf33; }
+  .reward .t { font-weight:800; font-style:italic; font-size:22px; }
+  .nav { display:flex; align-items:center; gap:12px; margin-top:14px; }
+  .nav button { background:var(--navy); color:#fff; border:1px solid #39446a; padding:9px 18px; border-radius:8px; font-weight:700; cursor:pointer; font-size:14px; }
+  .nav button.pri { background:var(--pink); border-color:var(--pink); }
+  .nav .cnt { color:#8a94b0; font-size:13px; }
+  .note { margin-top:14px; background:#151b2e; border-left:4px solid var(--cyan); padding:12px 16px; border-radius:8px; font-size:14px; line-height:1.55; color:#c6cee3; }
+  .note b { color:#fff; }
+  h2 { font-size:16px; margin:26px 0 10px; }
+  table { border-collapse:collapse; width:100%; font-size:13.5px; }
+  td, th { border-bottom:1px solid #263050; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { color:#8a94b0; font-weight:600; }
+  td img { width:64px; height:64px; object-fit:contain; background:repeating-conic-gradient(#2a3150 0 25%, #1f2540 0 50%) 0 0/12px 12px; border-radius:6px; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; font-weight:700; }
+  .tag.new { background:var(--pink); color:#fff; } .tag.have { background:#2d3a5e; color:#cfe; }
+</style>
+</head>
+<body>
+<header><h1>OFFROAD RUSH — Demo hướng dẫn người mới</h1><span>Ảnh nền là ảnh chụp thật từ game · bấm ◀ ▶ hoặc phím mũi tên để chuyển bước</span></header>
+<div class="wrap">
+  <ul class="steps" id="steps"></ul>
+  <div class="main">
+    <div class="stage" id="stage"></div>
+    <div class="nav">
+      <button id="prev">◀ Trước</button>
+      <button id="next" class="pri">Tiếp ▶</button>
+      <span class="cnt" id="cnt"></span>
+    </div>
+    <div class="note" id="note"></div>
+
+    <h2>Cách hoạt động</h2>
+    <div class="note">
+      <b>Lần mở game đầu tiên</b> → vào thẳng trận đua hướng dẫn trên <b>Race_Track_1</b> (1 vòng, AI chạy chậm), không qua Garage.<br>
+      Mỗi gợi ý trong trận: game <b>chạy chậm (slow-motion)</b>, làm tối màn hình, chỉ sáng đúng nút cần bấm và có bàn tay chỉ vào. Người chơi bấm đúng nút thì game chạy lại bình thường.<br>
+      Về Garage: được thưởng <b>600 xu</b>, vừa đủ nâng cấp động cơ lần đầu (500 xu). Huấn luyện viên dẫn lần lượt qua <b>Tuning → Missions → Race</b>, và nhiệm vụ "Nâng cấp 2 phụ tùng" tăng lên 1/2 ngay lúc đó.<br>
+      Lúc nào cũng có nút <b>BỎ QUA</b>. Tiến độ được lưu theo từng bước (PlayerPrefs <code>Tutorial_Step</code>), nên thoát game giữa chừng thì lần sau chạy tiếp từ bước đó. Trong phần Garage, các nút khác bị khoá cho đến khi xong bước.
+    </div>
+
+    <h2>Ảnh cần thêm (Codex / ChatGPT tạo)</h2>
+    <table>
+      <tr><th>Ảnh</th><th>File</th><th>Dùng để</th></tr>
+      <tr><td><img src="../Assets/RaceUI/Art/Tutorial/tut_hand.png" alt=""></td><td><code>tut_hand.png</code> 256×256 <span class="tag new">MỚI</span></td><td>Bàn tay chỉ "bấm vào đây", nhấp nhô</td></tr>
+      <tr><td><img src="../Assets/RaceUI/Art/Tutorial/tut_coach.png" alt=""></td><td><code>tut_coach.png</code> 512×512 <span class="tag new">MỚI</span></td><td>Chân dung huấn luyện viên cạnh khung thoại</td></tr>
+      <tr><td><img src="../Assets/RaceUI/Art/Tutorial/tut_hole.png" alt=""></td><td><code>tut_hole.png</code> 256×256, Sliced border 112 <span class="tag new">MỚI</span></td><td>Lớp tối có lỗ bo góc, co giãn theo nút được chỉ</td></tr>
+      <tr><td><img src="../Assets/RaceUI/Art/Tutorial/tut_bubble_tail.png" alt=""></td><td><code>tut_bubble_tail.png</code> 64×64 <span class="tag new">MỚI</span></td><td>Đuôi khung thoại (tint trắng)</td></tr>
+      <tr><td></td><td><code>ui_panel.png</code>, <code>ui_ring.png</code>, <code>ui_button.png</code> <span class="tag have">ĐÃ CÓ</span></td><td>Khung thoại, vòng nhấp nháy quanh nút, nút BỎ QUA / TIẾP</td></tr>
+    </table>
+  </div>
+</div>
+
+<script>
+const IMG = { race:"tut_race-1.jpg", garage:"tut_garage.jpg", tuning:"tut_tuning.jpg", missions:"tut_missions.jpg" };
+const COACH = "../Assets/RaceUI/Art/Tutorial/tut_coach.png";
+const HAND  = "../Assets/RaceUI/Art/Tutorial/tut_hand.png";
+// rects in screenshot pixels (1200x542): [x, y, w, h]
+const S = [
+ { g:"Trận đua đầu tiên", t:"Chào mừng", img:"race", hole:null, coach:"c", text:"Chào tay đua mới! Mình là <b>huấn luyện viên</b>. Cùng chạy thử một vòng để làm quen nhé!", tap:"Chạm để tiếp tục",
+   note:"Vào thẳng trận đua đầu tiên. Đếm ngược tạm dừng, khung thoại chào hiện giữa màn hình." },
+ { g:"Trận đua đầu tiên", t:"Giữ GA", img:"race", hole:[1022,342,114,180], coach:"l", text:"Giữ nút <b>GA</b> để xe lao đi!", slow:true,
+   note:"Sáng nút ga, tay chỉ vào. Giữ ga 1 giây là xong bước." },
+ { g:"Trận đua đầu tiên", t:"Đánh lái", img:"race", hole:[58,378,274,132], coach:"r", text:"Sắp vào cua! Giữ <b>◀ ▶</b> để đánh lái theo đường.", slow:true,
+   note:"Hiện khi xe tới gần khúc cua đầu (dùng trigger/checkpoint trên đường). Đánh lái 0,5 giây là xong." },
+ { g:"Trận đua đầu tiên", t:"Phanh", img:"race", hole:[850,420,104,102], coach:"l", text:"Cua gắt phía trước. Chạm <b>PHANH</b> để giảm tốc, không thì văng ra ngoài!", slow:true,
+   note:"Hiện trước khúc cua gắt nhất của Track 1." },
+ { g:"Trận đua đầu tiên", t:"Nitro", img:"race", hole:[848,274,108,108], coach:"l", text:"Đoạn thẳng rồi! Bấm <b>NITRO</b> để tăng tốc vượt lên.", slow:true,
+   note:"Hiện trên đoạn thẳng dài. Bình nitro được nạp đầy trước bước này." },
+ { g:"Trận đua đầu tiên", t:"Phanh tay (drift)", img:"race", hole:[1033,241,90,90], coach:"l", text:"Mẹo hay: giữ <b>PHANH TAY</b> khi vào cua để drift.", slow:true,
+   note:"Gợi ý cuối trong trận. Sau bước này người chơi tự đua hết vòng, AI ở chế độ dễ để người mới dễ thắng." },
+ { g:"Trận đua đầu tiên", t:"Về đích", img:"race", hole:null, coach:null, reward:true,
+   note:"Màn kết quả thưởng +600 xu, rồi về Garage." },
+ { g:"Garage", t:"Nhận xu", img:"garage", hole:[1026,20,150,46], coach:"l", text:"Giỏi lắm! Bạn vừa nhận <b>600 xu</b>. Dùng xu để nâng cấp xe nhé.", tap:"Chạm để tiếp tục",
+   note:"Lần đầu vào Garage: sáng ô xu." },
+ { g:"Garage", t:"Mở Tuning", img:"garage", hole:[250,194,170,42], coach:"r", text:"Bấm <b>TUNING</b> để vào xưởng độ xe.",
+   note:"Các nút khác trong Garage bị khoá đến khi bấm TUNING." },
+ { g:"Tuning", t:"Nâng cấp động cơ", img:"tuning", hole:[652,336,104,92], coach:"l", text:"Nâng cấp <b>ĐỘNG CƠ</b> lên cấp 1 với giá 500 xu.",
+   note:"Mở sẵn tab ENGINE. Bấm + rồi xác nhận ở popup nâng cấp có sẵn." },
+ { g:"Tuning", t:"Chỉ số tăng", img:"tuning", hole:[22,186,380,236], coach:"r", text:"Xem này: <b>tăng tốc</b> và <b>tốc độ</b> đã tăng. Nâng cấp càng nhiều, xe càng mạnh!", tap:"Chạm để tiếp tục",
+   note:"Sáng biểu đồ radar khi nó đang chạy hiệu ứng tăng." },
+ { g:"Tuning", t:"Quay lại", img:"tuning", hole:[26,20,124,44], coach:"r", text:"Bấm <b>BACK</b> để về Garage.",
+   note:"" },
+ { g:"Missions", t:"Mở Missions", img:"garage", hole:[164,386,136,134], coach:"r", text:"Mỗi ngày có <b>nhiệm vụ</b> mới với thưởng lớn. Mở xem nào!",
+   note:"Sáng ô MISSIONS." },
+ { g:"Missions", t:"Tiến độ nhiệm vụ", img:"missions", hole:[170,170,208,270], coach:"r", text:"Bạn vừa nâng cấp 1 phụ tùng, nhiệm vụ này đã <b>1/2</b>! Xong hết nhiệm vụ còn được thưởng mảnh xe hiếm.", tap:"Chạm để tiếp tục",
+   note:"Tiến độ đã tính từ lần nâng cấp vừa rồi, người chơi thấy ngay kết quả của mình." },
+ { g:"Hoàn thành", t:"Đua tiếp", img:"garage", hole:[912,402,264,118], coach:"l", text:"Xong rồi! Bấm <b>RACE</b> để chọn map trong World Tour. Chúc đua vui!",
+   note:"Bấm RACE là kết thúc hướng dẫn (lưu <code>Tutorial_Done = 1</code>). Daily, Free Pack, Season Pass sẽ có chấm đỏ báo mới, không cần dẫn thêm." },
+];
+
+const stage = document.getElementById('stage');
+const list = document.getElementById('steps');
+let cur = 0;
+
+let lastG = null;
+S.forEach((s,i)=>{
+  if (s.g !== lastG) { const h=document.createElement('li'); h.className='grp'; h.textContent=s.g; list.appendChild(h); lastG=s.g; }
+  const li=document.createElement('li'); li.className='s'; li.innerHTML=`<b>${i+1}</b>${s.t}`; li.onclick=()=>go(i); li.dataset.i=i; list.appendChild(li);
+});
+
+const pct = (v, total) => (v/total*100)+'%';
+function coachEl(s){
+  const c=document.createElement('div'); c.className='coach';
+  const img=new Image(); img.src=COACH;
+  img.onerror=()=>{ const p=document.createElement('div'); p.className='ph'; p.textContent='ảnh HLV (đang tạo)'; img.replaceWith(p); };
+  c.appendChild(img);
+  const b=document.createElement('div'); b.className='bubble';
+  b.innerHTML=`<span class="who">HUẤN LUYỆN VIÊN</span>${s.text}${s.tap?`<span class="tap">${s.tap}</span>`:''}`;
+  c.appendChild(b);
+  // place the coach where it does not cover the hole
+  if (s.coach==='c') { c.style.left='22%'; c.style.top='34%'; }
+  else if (s.coach==='l') { c.style.left='22%'; c.style.top= s.hole && s.hole[1] < 150 ? '30%' : '20%'; }
+  else { c.style.left= s.hole && s.hole[0] > 300 ? '6%' : '38%'; c.style.top='20%'; }
+  return c;
+}
+function go(i){
+  cur=Math.max(0,Math.min(S.length-1,i));
+  const s=S[cur];
+  stage.innerHTML='';
+  const shot=new Image(); shot.className='shot'; shot.src=IMG[s.img]; stage.appendChild(shot);
+  if (s.hole) {
+    const [x,y,w,h]=s.hole;
+    const ho=document.createElement('div'); ho.className='hole';
+    Object.assign(ho.style,{left:pct(x,1200),top:pct(y,542),width:pct(w,1200),height:pct(h,542)});
+    stage.appendChild(ho);
+    const hand=new Image(); hand.className='hand'; hand.src=HAND;
+    hand.onerror=()=>{ const f=document.createElement('div'); f.className='hand fallback'; f.textContent='👆'; Object.assign(f.style,{left:hand.style.left,top:hand.style.top}); hand.replaceWith(f); };
+    // fingertip (top-left of the hand image) lands on the centre-right of the hole
+    Object.assign(hand.style,{left:pct(x+w*0.55,1200),top:pct(y+h*0.55,542)});
+    if (x+w*0.55 > 1100) hand.style.left=pct(x+w*0.3,1200);
+    if (y+h*0.55 > 470) hand.style.top=pct(y+h*0.25,542);
+    stage.appendChild(hand);
+  } else {
+    const d=document.createElement('div'); d.className='dim'; stage.appendChild(d);
+  }
+  if (s.slow) { const b=document.createElement('div'); b.className='badge'; b.textContent='SLOW-MOTION'; stage.appendChild(b); }
+  if (s.reward) { const r=document.createElement('div'); r.className='reward'; r.innerHTML='<div class="t">VỀ ĐÍCH — HẠNG 1</div><div class="big">+600 ⚡</div><div style="color:#8a94b0;font-size:13px">Thưởng trận đua đầu tiên</div>'; stage.appendChild(r); }
+  if (s.coach) stage.appendChild(coachEl(s));
+  const sk=document.createElement('div'); sk.className='skip'; sk.textContent='BỎ QUA ▸▸'; stage.appendChild(sk);
+  document.querySelectorAll('.steps li.s').forEach(li=>li.classList.toggle('on', +li.dataset.i===cur));
+  document.getElementById('cnt').textContent=`Bước ${cur+1} / ${S.length}`;
+  document.getElementById('note').innerHTML=`<b>${s.t}.</b> ${s.note||''}`;
+}
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{ if(e.key==='ArrowRight') go(cur+1); if(e.key==='ArrowLeft') go(cur-1); });
+go(0);
+</script>
+</body>
+</html>

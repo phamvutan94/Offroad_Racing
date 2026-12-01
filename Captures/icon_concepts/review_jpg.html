@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>OFFROAD RUSH — 10 mẫu icon</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; background:#0e1220; color:#e8ecf5; font-family:"Segoe UI", Arial, sans-serif; }
+  header { padding:16px 28px; border-bottom:1px solid #263050; }
+  header h1 { margin:0; font-size:22px; font-style:italic; }
+  header p { margin:6px 0 0; color:#8a94b0; font-size:14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:22px; padding:24px 28px; }
+  .card { background:#151b2e; border-radius:16px; padding:16px; border:2px solid transparent; }
+  .card.cur { border-color:#39446a; }
+  .card h3 { margin:0 0 10px; font-size:16px; display:flex; gap:8px; align-items:baseline; }
+  .card h3 b { color:#FF2D6F; font-size:20px; }
+  .card h3 span { color:#8a94b0; font-weight:500; font-size:13px; }
+  .big { width:100%; aspect-ratio:1; border-radius:22%; display:block; box-shadow:0 10px 30px #0008; }
+  .sizes { display:flex; align-items:flex-end; justify-content:space-between; gap:6px; margin-top:14px; }
+  .sizes img { display:block; }
+  .s96 { width:96px; height:96px; border-radius:22px; }
+  .s64 { width:64px; height:64px; border-radius:15px; }
+  .s48 { width:48px; height:48px; border-radius:11px; }
+  .s32 { width:32px; height:32px; border-radius:50%; }
+  .cap { font-size:11px; color:#6c7799; text-align:center; margin-top:3px; }
+  .desc { font-size:13px; color:#b9c2da; margin-top:10px; line-height:1.45; }
+  h2 { padding:0 28px; margin:30px 0 0; font-size:18px; }
+  .phones { display:flex; gap:28px; padding:20px 28px 40px; flex-wrap:wrap; }
+  .phone { width:300px; border-radius:36px; padding:26px 18px; background:linear-gradient(160deg,#5b6cff,#c04bd6 55%,#ff8a5b); box-shadow:0 20px 50px #000a; }
+  .phone.dark { background:linear-gradient(160deg,#111,#2a2f45); }
+  .phone .row { display:grid; grid-template-columns:repeat(4,1fr); gap:14px 10px; }
+  .app { text-align:center; font-size:10.5px; color:#fff; text-shadow:0 1px 2px #0008; }
+  .app img, .app .fake { width:56px; height:56px; border-radius:14px; display:block; margin:0 auto 4px; }
+  .fake { background:linear-gradient(135deg,var(--a),var(--b)); }
+  .app.me img { outline:3px solid #fff; outline-offset:2px; }
+  .pick { font-size:13px; color:#8a94b0; padding:0 28px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>OFFROAD RUSH — 10 mẫu icon mới</h1>
+  <p>Mỗi mẫu xem ở cỡ to (đã bo góc như trên điện thoại), các cỡ nhỏ 96 / 64 / 48 / 32 px, và đặt giữa các app khác trên màn hình chính. Ô đầu tiên là icon hiện tại để so sánh.</p>
+</header>
+<div class="grid" id="grid"></div>
+<h2>Trên màn hình điện thoại</h2>
+<p class="pick">Mỗi màn hình đặt 5 mẫu (viền trắng) giữa các app giả, trên nền sáng và nền tối — nhìn xem mẫu nào bắt mắt nhất.</p>
+<div class="phones" id="phones"></div>
+<script>
+const items = [
+  ["current","preview/icon_1024.jpg","Icon hiện tại","Buggy hồng trên nền tím đậm."],
+  ["01","preview/icon_01_jump.jpg","Buggy bay về phía người xem","Bánh trước to, bùn bắn, nền xanh trời có tia nắng."],
+  ["02","preview/icon_02_grille.jpg","Đầu xe tải lao tới","Cận cảnh đèn pha, cản trước, nền vàng chói."],
+  ["03","preview/icon_03_tyre.jpg","Bánh xe phá bùn","Một bánh gai khổng lồ, tia sét vàng, nền hồng."],
+  ["04","preview/icon_04_dune.jpg","Bay qua đồi cát","Hoàng hôn cam, bóng xanh ngọc, hình khối mạnh."],
+  ["05","preview/icon_05_coach.jpg","Huấn luyện viên giơ ngón cái","Nhân vật của game trên buggy, nền xanh cyan."],
+  ["06","preview/icon_06_badge.jpg","Huy hiệu chữ R","Chữ R kim loại có vân lốp, nền hồng tím, tia sét."],
+  ["07","preview/icon_07_duel.jpg","Hai xe đua song song","Hồng và cyan, bụi bay, nền cam."],
+  ["08","preview/icon_08_snow.jpg","Drift trên tuyết","Xe rally văng tuyết trắng, nền xanh băng."],
+  ["09","preview/icon_09_popout.jpg","Lao ra khỏi khung","Hiệu ứng 3D xé khung, nền xanh chanh."],
+  ["10","preview/icon_10_nitro.jpg","Phóng nitro","Lửa nitro xanh, góc thấp, nền tím có quầng hồng."],
+];
+const grid = document.getElementById('grid');
+grid.innerHTML = items.map(([n,src,t,d]) => `
+  <div class="card ${n==='current'?'cur':''}">
+    <h3><b>${n==='current'?'—':n}</b>${t}</h3>
+    <img class="big" src="${src}" alt="">
+    <div class="sizes">
+      <div><img class="s96" src="${src}"><div class="cap">96</div></div>
+      <div><img class="s64" src="${src}"><div class="cap">64</div></div>
+      <div><img class="s48" src="${src}"><div class="cap">48</div></div>
+      <div><img class="s32" src="${src}"><div class="cap">32</div></div>
+    </div>
+    <div class="desc">${d}</div>
+  </div>`).join('');
+const fakes = [["Photos","#ffb347","#ff5e62"],["Maps","#43e97b","#38f9d7"],["Music","#fa709a","#fee140"],["Mail","#4facfe","#00f2fe"],["Chat","#30cfd0","#330867"],["Shop","#f6d365","#fda085"],["Video","#ff0844","#ffb199"],["Notes","#fddb92","#d1fdff"],["Bank","#667eea","#764ba2"],["Fit","#c471f5","#fa71cd"],["Games","#48c6ef","#6f86d6"]];
+function phone(list, dark) {
+  const cells = []; let f = 0;
+  for (let i = 0; i < 16; i++) {
+    const it = list[[1,4,6,11,14].indexOf(i)];
+    if (it) cells.push(`<div class="app me"><img src="${it[1]}">Mẫu ${it[0]}</div>`);
+    else { const x = fakes[f++ % fakes.length]; cells.push(`<div class="app"><div class="fake" style="--a:${x[1]};--b:${x[2]}"></div>${x[0]}</div>`); }
+  }
+  return `<div class="phone ${dark?'dark':''}"><div class="row">${cells.join('')}</div></div>`;
+}
+const a = items.slice(1,6), b = items.slice(6,11);
+document.getElementById('phones').innerHTML = phone(a,false) + phone(b,false) + phone(a,true) + phone(b,true);
+</script>
+</body>
+</html>
