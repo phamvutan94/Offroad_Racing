@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: GoogleAdsSettings
   m_EditorClassIdentifier: 
   autoInitializeSdkOnStart: 1
-  useTestAds: 1
+  useTestAds: 0
   bannerAutoPreloadIntervalSeconds: 45
   nativeOverlayAutoReloadIntervalSeconds: 45
   interstitialCooldownSeconds: 30

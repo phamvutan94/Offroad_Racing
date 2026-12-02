@@ -32,8 +32,6 @@ namespace RaceUI
         [SerializeField] private RectTransform pulse;
         [SerializeField] private Image pulseImage;
         [SerializeField] private RectTransform hand;
-        [Tooltip("Fingertip position from the hole centre towards its lower-right corner (fraction of the hole size)")]
-        [SerializeField] private float handOffset = 0.3f;
 
         [Header("Coach")]
         [SerializeField] private RectTransform coach;
@@ -143,13 +141,13 @@ namespace RaceUI
             Place(dimRight, Rect.MinMaxRect(frame.xMax, frame.yMin, Mathf.Max(area.xMax, frame.xMax), frame.yMax));
             Place(pulse, hole);
 
-            // fingertip (the hand's pivot) just inside the lower right of the hole; mirrored when it would leave the screen
-            Vector2 tip = hole.center + new Vector2(hole.width * handOffset, -hole.height * handOffset);
+            // the fingertip (the hand's pivot) sits on the centre of the control to press; mirrored sideways when the
+            // hand would leave the screen, never turned upside down
+            Vector2 tip = hole.center;
             Vector2 size = hand.rect.size;
             float sx = tip.x + size.x > area.xMax ? -1f : 1f;
-            float sy = tip.y - size.y < area.yMin ? -1f : 1f;
             hand.anchoredPosition = tip - area.center;
-            hand.localScale = new Vector3(sx, sy, 1f);
+            hand.localScale = new Vector3(sx, 1f, 1f);
 
             PlaceCoach(area, hole);
         }

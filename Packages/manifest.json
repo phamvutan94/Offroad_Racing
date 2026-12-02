@@ -10,6 +10,7 @@
     "com.google.firebase.crashlytics": "file:../GooglePackages/com.google.firebase.crashlytics-13.11.0.tgz",
     "com.google.firebase.firestore": "file:../GooglePackages/com.google.firebase.firestore-13.11.0.tgz",
     "com.google.firebase.remote-config": "file:../GooglePackages/com.google.firebase.remote-config-13.11.0.tgz",
+    "com.google.play.assetdelivery": "1.9.5",
     "com.unity.ai.navigation": "2.0.12",
     "com.unity.collab-proxy": "2.12.4",
     "com.unity.ide.rider": "3.0.39",
@@ -55,5 +56,17 @@
     "com.unity.modules.vr": "1.0.0",
     "com.unity.modules.wind": "1.0.0",
     "com.unity.modules.xr": "1.0.0"
-  }
+  },
+  "scopedRegistries": [
+    {
+      "name": "package.openupm.com",
+      "url": "https://package.openupm.com",
+      "scopes": [
+        "com.google.play.common",
+        "com.google.play.core",
+        "com.google.play.assetdelivery",
+        "com.google.android.appbundle"
+      ]
+    }
+  ]
 }

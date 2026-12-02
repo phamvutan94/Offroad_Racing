@@ -8,69 +8,70 @@ using UnityEngine.SceneManagement;
 namespace RaceUI
 {
     /// <summary>
-    /// Connects the shop's real-money products to the store (Core.Services.IAP.IAPManager): gem packs (consumable)
-    /// and the starter pack (one-time). Sits next to IAPManager in the Boot scene and fills its catalog before the
-    /// store connects. Same flow as Ant Colony's GameStore.
+    /// Connects everything the game sells to the store (IAPManager). Same as Ant Colony's GameStore: a static class that
+    /// creates the "@IAPManager" object itself before the first scene loads. The product list comes from ShopConfig
+    /// (Resources/ShopConfig). In the Editor Unity IAP uses its test store.
     /// </summary>
-    public sealed class GameStore : MonoBehaviour
+    public static class GameStore
     {
-        [SerializeField] private IAPManager iap;
-        [SerializeField] private ShopConfig config;
+        static ShopConfig config;
+        static string waitingProduct;
+        static Action<bool> waitingDone;
 
-        private static GameStore instance;
-        private string waitingProduct;
-        private Action<bool> waitingDone;
-
-        private void Awake()
+        static ShopConfig Config
         {
-            if (instance != null && instance != this) { Destroy(gameObject); return; }
-            instance = this;
-            // before IAPManager.Start connects to the store
+            get
+            {
+                if (!config) config = Resources.Load<ShopConfig>("ShopConfig");
+                if (!config) config = ScriptableObject.CreateInstance<ShopConfig>();
+                return config;
+            }
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        static void Init()
+        {
             IAPManager.Catalog = BuildCatalog();
             IAPManager.Deliver = Deliver;
             IAPManager.Restored = Restore;
-            iap.OnPurchaseFailedEvent += (id, reason) => { if (id == waitingProduct) Finish(false, reason); };
-            iap.PurchaseStarted += id => GameAnalytics.PurchaseStart(id, iap.IsReady);
-            SceneManager.sceneLoaded += (scene, mode) => iap.RetryDeferred();
+
+            var manager = new GameObject("@IAPManager").AddComponent<IAPManager>();
+            manager.OnPurchaseFailedEvent += (id, reason) => { if (id == waitingProduct) Finish(false); };
+            SceneManager.sceneLoaded += (scene, mode) => manager.RetryDeferred();
         }
 
-        private List<IAPManager.ProductConfig> BuildCatalog()
+        static List<IAPManager.ProductConfig> BuildCatalog()
         {
             var catalog = new List<IAPManager.ProductConfig>();
-            foreach (var pack in config.gemPacks)
+            foreach (var pack in Config.gemPacks)
                 catalog.Add(new IAPManager.ProductConfig { id = pack.productId, type = ProductType.Consumable });
-            catalog.Add(new IAPManager.ProductConfig { id = config.starterProductId, type = ProductType.NonConsumable });
+            catalog.Add(new IAPManager.ProductConfig { id = Config.starterProductId, type = ProductType.NonConsumable });
             return catalog;
         }
 
         // ---- API for the shop ----
 
-        public static bool Ready => instance != null && instance.iap.IsReady;
-
         /// The store's localized price, or the price written in ShopConfig while the store is not ready.
-        public static string Price(string productId, string fallback) =>
-            instance != null ? instance.iap.PriceOr(productId, fallback) : fallback;
+        public static string Price(string productId, string fallback) => IAPManager.PriceOr(productId, fallback);
 
-        /// Always calls the store's purchase API (opens the system purchase sheet). done(true) when paid; the shop then
-        /// gives the rewards itself. done(false, reason): cancelled or failed, as the store reports it.
-        public static void Buy(string productId, Action<bool, string> done)
+        // One purchase at a time; done(true) runs when it is paid and the shop then gives the rewards itself.
+        public static void Buy(string productId, Action<bool> done)
         {
-            GameStore s = instance;
-            if (s == null) { done(false, "NoStoreObject"); return; }
-            // a purchase the store never answered does not block a new one
-            if (s.waitingDone != null) s.Finish(false, "Superseded");
-            s.waitingProduct = productId;
-            s.waitingDone = ok => done(ok, s.lastReason);
-            s.lastReason = null;
-            if (!s.iap.BuyProduct(productId)) s.Finish(false, "StoreNotStarted");
+            var manager = UnityEngine.Object.FindAnyObjectByType<IAPManager>();
+            if (waitingDone != null || manager == null)
+            {
+                done(false);
+                return;
+            }
+            waitingProduct = productId;
+            waitingDone = done;
+            GameAnalytics.PurchaseStart(productId, manager.IsReady);
+            if (!manager.BuyProduct(productId)) Finish(false);
         }
 
-        private string lastReason;
-
-        private void Finish(bool paid, string reason = null)
+        static void Finish(bool paid)
         {
-            Action<bool> done = waitingDone;
-            lastReason = reason;
+            var done = waitingDone;
             waitingDone = null;
             waitingProduct = null;
             done?.Invoke(paid);
@@ -78,20 +79,29 @@ namespace RaceUI
 
         // ---- store callbacks ----
 
-        private bool Deliver(string productId)
+        static bool Deliver(string productId)
         {
-            if (productId == waitingProduct) { Finish(true); return true; }
-            // paid in an earlier session (the game closed before delivery): give it without the shop popup
-            foreach (var pack in config.gemPacks)
+            if (productId == waitingProduct)
+            {
+                Finish(true);
+                return true;
+            }
+            return DeliverWithoutPopup(productId);
+        }
+
+        // A payment from an earlier session (the game closed before it was delivered). False = try again later.
+        static bool DeliverWithoutPopup(string productId)
+        {
+            foreach (var pack in Config.gemPacks)
                 if (pack.productId == productId) { Shop.GrantGems(pack.gems, "shop_" + productId); return true; }
-            if (productId == config.starterProductId) { if (!Shop.StarterBought) Shop.GrantStarter(config); return true; }
+            if (productId == Config.starterProductId) { if (!Shop.StarterBought) Shop.GrantStarter(Config); return true; }
             return false;
         }
 
-        /// The starter pack was bought before (reinstall, new device): it stays sold out, the rewards are not given again.
-        private void Restore(string productId)
+        // One-time purchases the player already owns (reinstall, new device).
+        static void Restore(string productId)
         {
-            if (productId == config.starterProductId) Shop.MarkStarterBought();
+            if (productId == Config.starterProductId) Shop.MarkStarterBought();
         }
     }
 }

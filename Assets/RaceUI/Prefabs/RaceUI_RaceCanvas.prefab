@@ -3676,126 +3676,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8384568351057319747}
     m_Modifications:
-    - target: {fileID: 117557892204119614, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 194
-      objectReference: {fileID: 0}
-    - target: {fileID: 117557892204119614, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 313
-      objectReference: {fileID: 0}
-    - target: {fileID: 117557892204119614, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: -120
-      objectReference: {fileID: 0}
-    - target: {fileID: 117557892204119614, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 40
-      objectReference: {fileID: 0}
-    - target: {fileID: 283826394510268431, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 70
-      objectReference: {fileID: 0}
-    - target: {fileID: 283826394510268431, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 70
-      objectReference: {fileID: 0}
-    - target: {fileID: 448716644849763194, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 493167113382685924, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 148
-      objectReference: {fileID: 0}
-    - target: {fileID: 493167113382685924, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 148
-      objectReference: {fileID: 0}
-    - target: {fileID: 493167113382685924, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: -143
-      objectReference: {fileID: 0}
-    - target: {fileID: 493167113382685924, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 383
-      objectReference: {fileID: 0}
-    - target: {fileID: 772635682108433268, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1052208301734285049, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 1
-      objectReference: {fileID: 0}
+    - target: {fileID: 9289820155160024, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
+      propertyPath: m_Delegates.Array.data[0].callback.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 8557540202146803281}
+    - target: {fileID: 9289820155160024, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
+      propertyPath: m_Delegates.Array.data[1].callback.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 8557540202146803281}
     - target: {fileID: 1052208301734285049, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 8557540202146803281}
-    - target: {fileID: 1052208301734285049, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: Pause
-      objectReference: {fileID: 0}
-    - target: {fileID: 1052208301734285049, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: RaceUI.RaceSceneLinks, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 1052208301734285049, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 1621379633127156917, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: -300
-      objectReference: {fileID: 0}
-    - target: {fileID: 1669140721560053906, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1706907393297350883, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2024936400923692463, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 2024936400923692463, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 8557540202146803281}
-    - target: {fileID: 2024936400923692463, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: SwitchCamera
-      objectReference: {fileID: 0}
-    - target: {fileID: 2024936400923692463, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: RaceUI.RaceSceneLinks, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 2164011507955788363, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2292839902166840039, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 350
-      objectReference: {fileID: 0}
-    - target: {fileID: 2292839902166840039, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 350
-      objectReference: {fileID: 0}
-    - target: {fileID: 2292839902166840039, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 60
-      objectReference: {fileID: 0}
-    - target: {fileID: 3034949292596448543, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 90
-      objectReference: {fileID: 0}
-    - target: {fileID: 3034949292596448543, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 90
-      objectReference: {fileID: 0}
     - target: {fileID: 3484156726922970353, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -3876,242 +3772,67 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3505942346752726608, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
+      propertyPath: m_Delegates.Array.data[0].callback.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 8557540202146803281}
+    - target: {fileID: 3505942346752726608, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
+      propertyPath: m_Delegates.Array.data[1].callback.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 8557540202146803281}
+    - target: {fileID: 4088063254311490541, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
+      propertyPath: m_Delegates.Array.data[0].callback.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 8557540202146803281}
+    - target: {fileID: 4088063254311490541, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
+      propertyPath: m_Delegates.Array.data[1].callback.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 8557540202146803281}
+    - target: {fileID: 4639906023287643963, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
+      propertyPath: m_Delegates.Array.data[0].callback.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 8557540202146803281}
+    - target: {fileID: 4639906023287643963, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
+      propertyPath: m_Delegates.Array.data[1].callback.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 8557540202146803281}
     - target: {fileID: 4969860593841681684, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
       propertyPath: links
+      value: 
+      objectReference: {fileID: 8557540202146803281}
+    - target: {fileID: 5393337131068025992, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
+      propertyPath: m_Delegates.Array.data[0].callback.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 8557540202146803281}
+    - target: {fileID: 5393337131068025992, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
+      propertyPath: m_Delegates.Array.data[1].callback.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 8557540202146803281}
+    - target: {fileID: 6442502585844308786, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
+      propertyPath: m_Delegates.Array.data[0].callback.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 8557540202146803281}
+    - target: {fileID: 6442502585844308786, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
+      propertyPath: m_Delegates.Array.data[1].callback.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 8557540202146803281}
     - target: {fileID: 6730922486468421704, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
       propertyPath: links
       value: 
       objectReference: {fileID: 8557540202146803281}
-    - target: {fileID: 6970899550198160787, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 175
-      objectReference: {fileID: 0}
-    - target: {fileID: 6970899550198160787, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 175
-      objectReference: {fileID: 0}
-    - target: {fileID: 6970899550198160787, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 110
-      objectReference: {fileID: 0}
-    - target: {fileID: 6970899550198160787, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 110
-      objectReference: {fileID: 0}
-    - target: {fileID: 7319988007996729720, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 70
-      objectReference: {fileID: 0}
-    - target: {fileID: 7319988007996729720, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 70
-      objectReference: {fileID: 0}
-    - target: {fileID: 7456402068218694558, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 7456402068218694558, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 4893254238067362661}
-    - target: {fileID: 7456402068218694558, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: Show
-      objectReference: {fileID: 0}
-    - target: {fileID: 7456402068218694558, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: RaceUI.UIComingSoon, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 7512777716589790673, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_Pivot.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7512777716589790673, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7512777716589790673, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_AnchorMin.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7512777716589790673, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 380
-      objectReference: {fileID: 0}
-    - target: {fileID: 7512777716589790673, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -80
-      objectReference: {fileID: 0}
-    - target: {fileID: 7610093336661843786, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 163
-      objectReference: {fileID: 0}
-    - target: {fileID: 7610093336661843786, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 163
-      objectReference: {fileID: 0}
-    - target: {fileID: 7610093336661843786, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: -450
-      objectReference: {fileID: 0}
-    - target: {fileID: 7610093336661843786, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 300
-      objectReference: {fileID: 0}
     - target: {fileID: 7679948812441647792, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
       propertyPath: m_Name
       value: Screen_HUD
       objectReference: {fileID: 0}
-    - target: {fileID: 7679948812441647792, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7832944938457607073, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 70
-      objectReference: {fileID: 0}
-    - target: {fileID: 7832944938457607073, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 70
-      objectReference: {fileID: 0}
-    - target: {fileID: 8164026057978042853, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8191572701754127995, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 175
-      objectReference: {fileID: 0}
-    - target: {fileID: 8191572701754127995, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 175
-      objectReference: {fileID: 0}
-    - target: {fileID: 8191572701754127995, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: -444
-      objectReference: {fileID: 0}
-    - target: {fileID: 8191572701754127995, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 40
-      objectReference: {fileID: 0}
-    - target: {fileID: 8396400216381129360, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 70
-      objectReference: {fileID: 0}
-    - target: {fileID: 8396400216381129360, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 70
-      objectReference: {fileID: 0}
-    - target: {fileID: 8648280059769463454, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 70
-      objectReference: {fileID: 0}
-    - target: {fileID: 8648280059769463454, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 70
-      objectReference: {fileID: 0}
-    - target: {fileID: 8793519592233712072, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 150
-      objectReference: {fileID: 0}
-    - target: {fileID: 8793519592233712072, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 150
-      objectReference: {fileID: 0}
-    - target: {fileID: 9019745364208080501, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 175
-      objectReference: {fileID: 0}
-    - target: {fileID: 9019745364208080501, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 175
-      objectReference: {fileID: 0}
-    - target: {fileID: 9019745364208080501, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 410
-      objectReference: {fileID: 0}
-    - target: {fileID: 9019745364208080501, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 60
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 7679948812441647792, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 5359571317891224843}
-    - targetCorrespondingSourceObject: {fileID: 7204841656900007651, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 6226133636044883189}
-    - targetCorrespondingSourceObject: {fileID: 9110135515181661445, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 7076384579435298706}
-    - targetCorrespondingSourceObject: {fileID: 6351382730164873313, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 3774975359369031304}
-    - targetCorrespondingSourceObject: {fileID: 8281959863968111883, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 6112348631618622082}
-    - targetCorrespondingSourceObject: {fileID: 403412487109576596, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 629572009492473400}
-    - targetCorrespondingSourceObject: {fileID: 7700410944832156730, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2314121428234149922}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
---- !u!1 &842287550798850392 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6351382730164873313, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-  m_PrefabInstance: {fileID: 6022663871395676473}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &3774975359369031304
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 842287550798850392}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Delegates:
-  - eventID: 2
-    callback:
-      m_PersistentCalls:
-        m_Calls:
-        - m_Target: {fileID: 8557540202146803281}
-          m_TargetAssemblyTypeName: RaceUI.RaceSceneLinks, Assembly-CSharp
-          m_MethodName: Throttle
-          m_Mode: 1
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: 
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 2
-  - eventID: 3
-    callback:
-      m_PersistentCalls:
-        m_Calls:
-        - m_Target: {fileID: 8557540202146803281}
-          m_TargetAssemblyTypeName: RaceUI.RaceSceneLinks, Assembly-CSharp
-          m_MethodName: ThrottleRelease
-          m_Mode: 1
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: 
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 2
 --- !u!114 &1080237976408942961 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6730922486468421704, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
@@ -4123,177 +3844,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 64109aeb19d624140bec9eef65c1bdf1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!1 &2412700680587500594 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8281959863968111883, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-  m_PrefabInstance: {fileID: 6022663871395676473}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &6112348631618622082
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2412700680587500594}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Delegates:
-  - eventID: 2
-    callback:
-      m_PersistentCalls:
-        m_Calls:
-        - m_Target: {fileID: 8557540202146803281}
-          m_TargetAssemblyTypeName: RaceUI.RaceSceneLinks, Assembly-CSharp
-          m_MethodName: Brake
-          m_Mode: 6
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: 
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 1
-          m_CallState: 2
-  - eventID: 3
-    callback:
-      m_PersistentCalls:
-        m_Calls:
-        - m_Target: {fileID: 8557540202146803281}
-          m_TargetAssemblyTypeName: RaceUI.RaceSceneLinks, Assembly-CSharp
-          m_MethodName: Brake
-          m_Mode: 6
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: 
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 2
 --- !u!224 &2466427889869469506 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 8191572701754127995, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
   m_PrefabInstance: {fileID: 6022663871395676473}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &3312818752534150204 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 9110135515181661445, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-  m_PrefabInstance: {fileID: 6022663871395676473}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &7076384579435298706
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3312818752534150204}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Delegates:
-  - eventID: 2
-    callback:
-      m_PersistentCalls:
-        m_Calls:
-        - m_Target: {fileID: 8557540202146803281}
-          m_TargetAssemblyTypeName: RaceUI.RaceSceneLinks, Assembly-CSharp
-          m_MethodName: Steer
-          m_Mode: 6
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: 
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 1
-          m_CallState: 2
-  - eventID: 3
-    callback:
-      m_PersistentCalls:
-        m_Calls:
-        - m_Target: {fileID: 8557540202146803281}
-          m_TargetAssemblyTypeName: RaceUI.RaceSceneLinks, Assembly-CSharp
-          m_MethodName: SteerRelease
-          m_Mode: 1
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: 
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 2
 --- !u!224 &3366544621248649036 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 9019745364208080501, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
   m_PrefabInstance: {fileID: 6022663871395676473}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &3488162920018769882 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7204841656900007651, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-  m_PrefabInstance: {fileID: 6022663871395676473}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &6226133636044883189
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3488162920018769882}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Delegates:
-  - eventID: 2
-    callback:
-      m_PersistentCalls:
-        m_Calls:
-        - m_Target: {fileID: 8557540202146803281}
-          m_TargetAssemblyTypeName: RaceUI.RaceSceneLinks, Assembly-CSharp
-          m_MethodName: Steer
-          m_Mode: 6
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: 
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 2
-  - eventID: 3
-    callback:
-      m_PersistentCalls:
-        m_Calls:
-        - m_Target: {fileID: 8557540202146803281}
-          m_TargetAssemblyTypeName: RaceUI.RaceSceneLinks, Assembly-CSharp
-          m_MethodName: SteerRelease
-          m_Mode: 1
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: 
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 2
---- !u!114 &3637236208993951106 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7056793093531212987, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-  m_PrefabInstance: {fileID: 6022663871395676473}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6294d20f4aba74841b99c809060cee7a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!224 &3686566644368514218 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 6970899550198160787, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
@@ -4304,70 +3864,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 7679948812441647792, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
   m_PrefabInstance: {fileID: 6022663871395676473}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &5359571317891224843
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4107392951093181321}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8d29a5133e3c0ad47a0c75bdbcbba57b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  safeArea: {fileID: 3637236208993951106}
-  gapPixels: 8
---- !u!1 &4127995550926533891 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7700410944832156730, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-  m_PrefabInstance: {fileID: 6022663871395676473}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &2314121428234149922
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4127995550926533891}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Delegates:
-  - eventID: 2
-    callback:
-      m_PersistentCalls:
-        m_Calls:
-        - m_Target: {fileID: 8557540202146803281}
-          m_TargetAssemblyTypeName: RaceUI.RaceSceneLinks, Assembly-CSharp
-          m_MethodName: NitroPress
-          m_Mode: 1
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: 
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 2
-  - eventID: 3
-    callback:
-      m_PersistentCalls:
-        m_Calls:
-        - m_Target: {fileID: 8557540202146803281}
-          m_TargetAssemblyTypeName: RaceUI.RaceSceneLinks, Assembly-CSharp
-          m_MethodName: NitroRelease
-          m_Mode: 1
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: 
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 2
 --- !u!224 &4181793947411390067 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7610093336661843786, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
@@ -4383,56 +3879,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 493167113382685924, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
   m_PrefabInstance: {fileID: 6022663871395676473}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &6200886472938210989 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 403412487109576596, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
-  m_PrefabInstance: {fileID: 6022663871395676473}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &629572009492473400
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6200886472938210989}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Delegates:
-  - eventID: 2
-    callback:
-      m_PersistentCalls:
-        m_Calls:
-        - m_Target: {fileID: 8557540202146803281}
-          m_TargetAssemblyTypeName: RaceUI.RaceSceneLinks, Assembly-CSharp
-          m_MethodName: HandBrake
-          m_Mode: 6
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: 
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 1
-          m_CallState: 2
-  - eventID: 3
-    callback:
-      m_PersistentCalls:
-        m_Calls:
-        - m_Target: {fileID: 8557540202146803281}
-          m_TargetAssemblyTypeName: RaceUI.RaceSceneLinks, Assembly-CSharp
-          m_MethodName: HandBrake
-          m_Mode: 6
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: 
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 2
 --- !u!224 &7191961584629335496 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3484156726922970353, guid: 675a4b69995db274289389bde2ec2f38, type: 3}
