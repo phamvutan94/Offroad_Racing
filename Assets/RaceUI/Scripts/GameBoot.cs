@@ -19,7 +19,7 @@ namespace RaceUI
 
         [Header("First launch (same values as MainUtility in the Garage scene)")]
         [SerializeField] private ALIyerEdon.Quality_Level defaultQualityLevel = ALIyerEdon.Quality_Level.Low;
-        [SerializeField] private int startingCoins = 123000;
+        [SerializeField] private int startingCoins = 500;
 
         private static bool loadedAdditively;
 

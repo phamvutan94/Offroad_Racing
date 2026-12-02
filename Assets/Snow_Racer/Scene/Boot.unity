@@ -340,7 +340,7 @@ MonoBehaviour:
   firstScene: Garage
   tutorialLabel: PRACTICE LAP
   defaultQualityLevel: 1
-  startingCoins: 123000
+  startingCoins: 500
 --- !u!4 &1996058146
 Transform:
   m_ObjectHideFlags: 0

@@ -5327,7 +5327,7 @@ MonoBehaviour:
   clickSound: {fileID: 1670789830}
   Loading: {fileID: 0}
   exitMenu: {fileID: 2128012960}
-  startingScore: 123000
+  startingScore: 500
 --- !u!4 &741232366
 Transform:
   m_ObjectHideFlags: 0
