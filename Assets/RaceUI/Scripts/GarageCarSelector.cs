@@ -127,7 +127,11 @@ namespace RaceUI
         {
             if (!GameSave.IsCarOwned(index)) { Buy(); return; }
             GameSave.SelectedCar = index;
-            SceneNavigation.Load(levelSelector.SelectedSceneName, levelSelector.SelectedThumbnail, levelSelector.SelectedTitle, levelSelector.SelectedTitleArt);
+            // scene info read now: the selection must not change while an interstitial is open
+            string scene = levelSelector.SelectedSceneName, title = levelSelector.SelectedTitle;
+            var thumbnail = levelSelector.SelectedThumbnail;
+            var titleArt = levelSelector.SelectedTitleArt;
+            GameAds.ShowInterstitialOnPlay(() => SceneNavigation.Load(scene, thumbnail, title, titleArt));
         }
 
         private void ShowCar()

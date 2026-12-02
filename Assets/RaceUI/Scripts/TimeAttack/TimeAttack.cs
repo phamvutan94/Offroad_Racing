@@ -39,7 +39,7 @@ namespace RaceUI
         public static void Start(string scene, Sprite preview, string label, Sprite titleArt)
         {
             Active = true;
-            SceneNavigation.Load(scene, preview, label, titleArt);
+            GameAds.ShowInterstitialOnPlay(() => SceneNavigation.Load(scene, preview, label, titleArt));
         }
 
         /// Saves the run if it beats the record; returns true for a new record.

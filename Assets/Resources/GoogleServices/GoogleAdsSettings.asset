@@ -16,15 +16,15 @@ MonoBehaviour:
   useTestAds: 0
   bannerAutoPreloadIntervalSeconds: 45
   nativeOverlayAutoReloadIntervalSeconds: 45
-  interstitialCooldownSeconds: 30
+  interstitialCooldownSeconds: 90
   enableBanner: 1
-  enableInterstitial: 0
+  enableInterstitial: 1
   enableRewarded: 1
   enableAppOpen: 0
   enableNativeOverlay: 1
   nativeBannerPortrait: 0
   androidBannerAdUnitId: ca-app-pub-8631355813688480/4813575379
-  androidInterstitialAdUnitId: 
+  androidInterstitialAdUnitId: ca-app-pub-8631355813688480/6569510174
   androidRewardedAdUnitId: ca-app-pub-8631355813688480/8752820381
   androidAppOpenAdUnitId: 
   androidNativeOverlayAdUnitId: ca-app-pub-8631355813688480/3021534443

@@ -77,6 +77,9 @@ namespace Core.Services.Google.Ads
             Rewarded =
                 new GoogleRewardedService(this);
 
+            // a rewarded ad counts for the interstitial cooldown too
+            Rewarded.OnClosed += Interstitial.StartCooldown;
+
             AppOpen =
                 new GoogleAppOpenService(this);
 

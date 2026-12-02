@@ -19,11 +19,29 @@ public sealed class GoogleInterstitialService
         Time.realtimeSinceStartupAsDouble,
         InterstitialCooldownSeconds());
 
-    private double InterstitialCooldownSeconds()
+    /// Starts the same cooldown as after an interstitial (Remote Config "interstitialCooldown"). GoogleAdsService
+    /// calls it when a rewarded ad closes, so an interstitial never follows a rewarded ad straight away.
+    public void StartCooldown()
+    {
+        cooldown.RecordDisplay(Time.realtimeSinceStartupAsDouble);
+    }
+
+    // A number from the JSON parameter "Remote_config" (Ant Colony layout), else the plain Remote Config key, else fallback.
+    private static double RemoteNumber(string key, double fallback)
     {
         RemoteConfigService remoteConfig = GoogleServicesManager.Instance?.RemoteConfig;
-        double seconds = remoteConfig?.GetDouble("interstitialCooldown",
-            owner.Settings.InterstitialCooldownSeconds) ?? owner.Settings.InterstitialCooldownSeconds;
+        if (remoteConfig == null) return fallback;
+        var json = remoteConfig.GetJson<System.Collections.Generic.Dictionary<string, object>>("Remote_config");
+        if (json != null && json.TryGetValue(key, out object value) && value != null
+            && double.TryParse(Convert.ToString(value, System.Globalization.CultureInfo.InvariantCulture),
+                System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double fromJson))
+            return fromJson;
+        return remoteConfig.GetDouble(key, fallback);
+    }
+
+    private double InterstitialCooldownSeconds()
+    {
+        double seconds = RemoteNumber("interstitialCooldown", owner.Settings.InterstitialCooldownSeconds);
         return !double.IsNaN(seconds) && !double.IsInfinity(seconds)
             ? Math.Max(0d, seconds)
             : owner.Settings.InterstitialCooldownSeconds;

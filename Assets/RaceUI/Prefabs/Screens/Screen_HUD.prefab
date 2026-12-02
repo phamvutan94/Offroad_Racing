@@ -148,8 +148,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 1071.5223, y: -912.59546}
-  m_SizeDelta: {x: 100, y: 110}
+  m_AnchoredPosition: {x: 1071.5223, y: -905.09546}
+  m_SizeDelta: {x: 100, y: 135}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &618987572265901482
 GameObject:
@@ -4695,7 +4695,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8661423238268209183, guid: ea15dad6fed577147a52df0f7174733e, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 60
+      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 8661423238268209183, guid: ea15dad6fed577147a52df0f7174733e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -5689,7 +5689,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8661423238268209183, guid: ea15dad6fed577147a52df0f7174733e, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 110
+      value: 90
       objectReference: {fileID: 0}
     - target: {fileID: 8661423238268209183, guid: ea15dad6fed577147a52df0f7174733e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -6261,7 +6261,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8661423238268209183, guid: ea15dad6fed577147a52df0f7174733e, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 383
+      value: 399
       objectReference: {fileID: 0}
     - target: {fileID: 8661423238268209183, guid: ea15dad6fed577147a52df0f7174733e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x

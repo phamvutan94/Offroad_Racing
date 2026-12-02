@@ -374,19 +374,12 @@ namespace Core.Services.Google.Ads
                 onDisplayed?.Invoke();
                 return;
             }
-            int adWidthDp = Display.main.systemWidth;
-            int sysHeight = Display.main.systemHeight;
-            float ratioY = sysHeight / Screen.height;
             float scale = MobileAds.Utils.GetDeviceScale();
             if (scale <= 0) scale = 1f;
-            Debug.Log(scale);
-            
+
             int adHeightDp = Mathf.RoundToInt(baseHeight * scale);
-            if (!owner.Settings.NativeBannerPortrait)
-            {
-                adWidthDp = Display.main.systemHeight;
-            }
-            AdSize dynamicAdSize = new AdSize(adWidthDp, adHeightDp);
+            // FullWidth: the SDK stretches the banner over the whole screen width (a width in dp/px was too narrow)
+            AdSize dynamicAdSize = new AdSize(AdSize.FullWidth, adHeightDp);
 
 
             NativeTemplateStyle style = new NativeTemplateStyle()

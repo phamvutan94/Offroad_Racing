@@ -289,7 +289,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   settings: {fileID: 11400000, guid: a8b9d3a39e356d8459abe9e5b280acd3, type: 2}
-  interStartRace: 3
+  interStartRace: 1
   interCooldown: 90
   interOpenTimeout: 5
 --- !u!4 &1608785589

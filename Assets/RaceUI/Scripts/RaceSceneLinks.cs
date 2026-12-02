@@ -92,13 +92,14 @@ namespace RaceUI
         public void Restart()
         {
             LogLeft(true);
-            SceneNavigation.ReloadActive(null, trackTitle);
+            GameAds.ShowInterstitial("race_restart", () => SceneNavigation.ReloadActive(null, trackTitle));
         }
 
         public void ExitToGarage()
         {
             LogLeft(false);
-            SceneNavigation.Load(SceneNavigation.GarageScene, null, "GARAGE");
+            // an interstitial first when GameAds says one is due (after the finish or leaving mid-race)
+            GameAds.ShowInterstitial("race_to_garage", () => SceneNavigation.Load(SceneNavigation.GarageScene, null, "GARAGE"));
         }
 
         /// Leaving before the finish line (the result screen's buttons use the same proxies, after the finish).

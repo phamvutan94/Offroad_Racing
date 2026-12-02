@@ -25,13 +25,11 @@ namespace RaceUI
 
         [Header("Interstitial defaults (overridden by Remote Config 'Remote_config')")]
         [Tooltip("Races the player must have finished before the first interstitial")]
-        [SerializeField] private int interStartRace = 3;
-        [Tooltip("Seconds between two interstitials")]
-        [SerializeField] private float interCooldown = 90f;
+        [SerializeField] private int interStartRace = 1;
         [Tooltip("An interstitial that never opens stops blocking the game after this many seconds")]
         [SerializeField] private float interOpenTimeout = 5f;
 
-        private const string InterStartKey = "inter_start_race", InterCooldownKey = "interstitialCooldown";
+        private const string InterStartKey = "inter_start_race", InterOnPlayKey = "inter_on_play";
 
         private static GameAds instance;
         private GoogleAdsService ads;
@@ -40,7 +38,7 @@ namespace RaceUI
         private bool rewardEarned;
         private Action interDone;
         private bool interOpened;
-        private float interAskedAt, interTimeScale = 1f, lastInterAt = float.NegativeInfinity;
+        private float interAskedAt, interTimeScale = 1f;
         private bool bannerShown;
         private string bannerScene;
 
@@ -120,14 +118,21 @@ namespace RaceUI
             a.interOpened = false;
             a.interAskedAt = Time.realtimeSinceStartup;
             a.interTimeScale = Time.timeScale;
-            if (a.ads.Interstitial.Show(placement)) a.lastInterAt = Time.realtimeSinceStartup;
-            else a.FinishInter();
+            // the cooldown (after an interstitial or a rewarded ad) is Core's: Show refuses while it runs
+            if (!a.ads.Interstitial.Show(placement)) a.FinishInter();
+        }
+
+        /// The interstitial when the player taps PLAY to start a race. Off unless Remote Config "inter_on_play" is
+        /// true (default false); with it off, then runs at once.
+        public static void ShowInterstitialOnPlay(Action then)
+        {
+            if (ConfigBool(InterOnPlayKey, false)) ShowInterstitial("race_play", then);
+            else then();
         }
 
         private bool InterDue() =>
             interDone == null && Tutorial.IsDone
-            && GameSave.RacesPlayed >= (int)ConfigNumber(InterStartKey, interStartRace)
-            && Time.realtimeSinceStartup - lastInterAt >= ConfigNumber(InterCooldownKey, interCooldown);
+            && GameSave.RacesPlayed >= (int)ConfigNumber(InterStartKey, interStartRace);
 
         private void CheckInterTimeout()
         {
@@ -180,6 +185,14 @@ namespace RaceUI
         }
 
         // ---- remote config ----
+
+        /// A true/false inside the JSON parameter "Remote_config" (a JSON boolean; "true"/"false" text also works).
+        private static bool ConfigBool(string key, bool fallback)
+        {
+            var values = GoogleServicesManager.Instance?.RemoteConfig?.GetJson<Dictionary<string, object>>("Remote_config");
+            if (values == null || !values.TryGetValue(key, out object value) || value == null) return fallback;
+            return bool.TryParse(Convert.ToString(value, CultureInfo.InvariantCulture), out bool flag) ? flag : fallback;
+        }
 
         /// A number inside the JSON parameter "Remote_config" (same layout as Ant Colony).
         private static double ConfigNumber(string key, double fallback)

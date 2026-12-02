@@ -198,7 +198,10 @@ namespace RaceUI
             if (ev == null || allowed.Count == 0 || !WeekendEvent.IsLive(config) || levels == null) return;
             GameSave.SelectedCar = allowed[pick];
             WeekendEvent.BeginRace();
-            SceneNavigation.Load(levels.SceneNameAt(ev.track), levels.ThumbnailAt(ev.track), ev.title, levels.TitleArtAt(ev.track));
+            string scene = levels.SceneNameAt(ev.track), title = ev.title;
+            var thumbnail = levels.ThumbnailAt(ev.track);
+            var titleArt = levels.TitleArtAt(ev.track);
+            GameAds.ShowInterstitialOnPlay(() => SceneNavigation.Load(scene, thumbnail, title, titleArt));
         }
 
         private void Claim(int goal)
