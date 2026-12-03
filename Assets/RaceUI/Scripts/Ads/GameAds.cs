@@ -35,7 +35,8 @@ namespace RaceUI
         private GoogleAdsService ads;
         private volatile bool consentAnswered; // set by consent callbacks, which may run off the main thread
         private Action<bool> rewardDone;
-        private bool rewardEarned;
+        private bool rewardEarned, rewardOpened;
+        private string rewardPlacement;
         private Action interDone;
         private bool interOpened;
         private float interAskedAt, interTimeScale = 1f;
@@ -52,6 +53,7 @@ namespace RaceUI
             DontDestroyOnLoad(gameObject);
 
             ads = new GoogleAdsService(settings, GoogleServicesManager.Instance?.Analytics);
+            ads.Rewarded.OnOpened += () => rewardOpened = true;
             ads.Rewarded.OnClosed += FinishReward;
             ads.Rewarded.OnShowFailed += error => FinishReward();
             ads.Interstitial.OnOpened += () => interOpened = true;
@@ -94,9 +96,11 @@ namespace RaceUI
         /// Plays a rewarded ad; done(true) only when it was watched to the reward. done(false) at once when no ad.
         public static void ShowRewarded(string placement, Action<bool> done)
         {
-            if (instance == null || instance.rewardDone != null) { done(false); return; }
+            if (instance == null) { ShowNoAd(placement); done(false); return; }
+            if (instance.rewardDone != null) { done(false); return; } // already showing one: this tap is ignored
             instance.rewardDone = done;
-            instance.rewardEarned = false;
+            instance.rewardPlacement = placement;
+            instance.rewardEarned = instance.rewardOpened = false;
             if (!instance.ads.Rewarded.Show(reward => instance.rewardEarned = true, placement)) instance.FinishReward();
         }
 
@@ -104,7 +108,17 @@ namespace RaceUI
         {
             Action<bool> done = rewardDone;
             rewardDone = null;
+            // never opened (none loaded, or the SDK refused it): the player is told, not left with a dead button
+            if (done != null && !rewardOpened && !rewardEarned) ShowNoAd(rewardPlacement);
             done?.Invoke(rewardEarned);
+        }
+
+        /// The "No ad available" message, for a rewarded ad that cannot open. Logs what Android says about the app,
+        /// which tells why the SDK refused one that was loaded.
+        public static void ShowNoAd(string placement)
+        {
+            Debug.LogWarning($"[GameAds] Rewarded did not open | placement={placement} | {AppForeground.Describe()}");
+            AdToast.Show(instance != null && instance.settings != null ? instance.settings.NoAdToast : null);
         }
 
         // ---- interstitial ----

@@ -17,6 +17,7 @@ MonoBehaviour:
   bannerAutoPreloadIntervalSeconds: 45
   nativeOverlayAutoReloadIntervalSeconds: 45
   interstitialCooldownSeconds: 90
+  noAdToast: {fileID: 6411878624898956048, guid: 1d9e3c2946b546daa94ee37d2dfedc3a, type: 3}
   enableBanner: 1
   enableInterstitial: 1
   enableRewarded: 1

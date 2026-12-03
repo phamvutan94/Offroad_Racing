@@ -47,6 +47,15 @@ public sealed class GoogleAdsSettings : ScriptableObject
     // ENABLED FORMATS
     // =========================================================
 
+    [Header("UI")]
+
+    [Tooltip("Shown when a rewarded ad the player asked for could not open (an AdToast prefab).")]
+    [SerializeField]
+    private AdToast noAdToast;
+
+    public AdToast NoAdToast =>
+        noAdToast;
+
     [Header("Enabled Ad Formats")]
 
     [SerializeField]

@@ -7,7 +7,7 @@ namespace RaceUI
 {
     /// <summary>
     /// A "watch an ad" button. Plays a rewarded ad for its placement and raises <see cref="Rewarded"/> only when the
-    /// ad was watched to the reward. No ad ready: the button shakes and nothing is given (same as Ant Colony).
+    /// ad was watched to the reward. No ad ready: the button shakes, "No ad available" shows and nothing is given.
     /// </summary>
     public sealed class RewardedAdButton : MonoBehaviour
     {
@@ -39,7 +39,7 @@ namespace RaceUI
             if (waiting) return;
             bool ready = GameAds.RewardedReady;
             GameAnalytics.AdRewardClick(placement, ready);
-            if (!ready) { StartCoroutine(Shake()); return; }
+            if (!ready) { StartCoroutine(Shake()); GameAds.ShowNoAd(placement); return; }
             waiting = true;
             GameAds.ShowRewarded(placement, watched =>
             {
